@@ -141,9 +141,9 @@ async function openApp(){
  $("role-line").textContent=roles[user.role]+" · الرقم الوظيفي "+user.employee_code;
  $("head-actions").innerHTML='<span style="font-size:13px;font-weight:900;color:#0f385a">'+escapeHtml(user.full_name)+'</span><button class="btn tiny secondary" id="logout">تسجيل الخروج</button>';
  $("logout").onclick=logout;
- let items=[["overview","الرئيسية"],["attendance","الحضور"],["tasks","المهام"],["leaves","الإجازات"],["projects","المشاريع"],["kpis","المؤشرات"],["messages","الرسائل"],["account","حسابي"]];
+ let items=[["overview","الرئيسية"],["attendance","الحضور"],["tasks","المهام"],["leaves","الإجازات"],["projects","المشاريع"],["goals","الأهداف"],["kpis","المؤشرات"],["announcements","التعاميم"],["meetings","الاجتماعات"],["policies","السياسات"],["messages","الرسائل"],["account","حسابي"]];
  if(user.role!=="employee")items.splice(1,0,["people","الموظفون"]);
- if(user.role!=="employee")items.push(["governance","الحوكمة"]);
+ if(user.role!=="employee")items.push(["governance","الحوكمة"],["risks","المخاطر"],["reports","التقارير"]);if(user.role==="admin")items.push(["audit","سجل التدقيق"]);
  $("tabs").innerHTML=items.map(i=>'<button class="tab" data-tab="'+i[0]+'">'+i[1]+'</button>').join("");
  $("tabs").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTo(b.dataset.tab));
  await refresh();const dir=await api("directory");directory=dir.people||[];switchTo("overview");
@@ -169,11 +169,37 @@ function showLeaves(){return section("طلبات الإجازات","leave_add","
 function showProjects(){return section("البرامج والمشاريع",user.role!=="employee"?"project_add":"","مشروع جديد")+'<div class="grid">'+(data.projects.length?data.projects.map(p=>card(p.name,"<p>"+escapeHtml(p.description)+"</p><p>نسبة الإنجاز: "+escapeHtml(p.completion_pct)+"%</p><p>"+badge(p.state)+"</p>")).join(""):empty())+"</div>"}
 function showKpis(){return section("مؤشرات الأداء",user.role!=="employee"?"kpi_add":"","مؤشر جديد")+'<div class="grid">'+(data.kpis.length?data.kpis.map(k=>card(k.label,'<p>المستهدف: <b>'+escapeHtml(k.target)+" "+escapeHtml(k.unit)+'</b></p><p>المتحقق: <b>'+escapeHtml(k.actual)+" "+escapeHtml(k.unit)+"</b></p>")).join(""):empty())+"</div>"}
 function showGovernance(){return section("الحوكمة والامتثال","governance_add","متطلب جديد")+'<div class="grid">'+(data.governance.length?data.governance.map(g=>card(g.name,"<p>"+badge(g.status)+"</p><p>"+escapeHtml(g.evidence||"لا توجد شواهد مضافة")+"</p>")).join(""):empty())+"</div>"}
+
+function showGoals(){return section("الأهداف الاستراتيجية",user.role!=="employee"?"goal_add":"","إضافة هدف")+'<div class="grid">'+(data.goals?.length?data.goals.map(g=>card(g.title,'<p>'+escapeHtml(g.description)+'</p><p>المستهدف: '+escapeHtml(dateOnly(g.target_date))+'</p><p>الإنجاز: '+escapeHtml(g.progress_pct)+"%</p>")).join(""):empty())+"</div>"}
+function showRisks(){return section("سجل المخاطر","risk_add","تسجيل خطر")+'<div class="grid">'+(data.risks?.length?data.risks.map(r=>card(r.title,'<p>'+escapeHtml(r.details)+'</p><p>الدرجة: '+escapeHtml(r.severity)+'</p><p>المعالجة: '+escapeHtml(r.mitigation)+'</p><p>'+badge(r.status)+"</p>")).join(""):empty())+"</div>"}
+function showMeetings(){return section("الاجتماعات ومحاضرها",user.role!=="employee"?"meeting_add":"","إضافة اجتماع")+'<div class="grid">'+(data.meetings?.length?data.meetings.map(m=>card(m.subject,'<p>التاريخ: '+escapeHtml(formatDate(m.held_on))+'</p><p>المحضر: '+escapeHtml(m.minutes)+'</p><p>القرارات: '+escapeHtml(m.decisions)+"</p>")).join(""):empty())+"</div>"}
+function showAnnouncements(){return section("التعاميم والإعلانات",user.role!=="employee"?"announcement_add":"","نشر تعميم")+'<div class="grid">'+(data.announcements?.length?data.announcements.map(a=>card(a.title,'<p>'+escapeHtml(a.body)+'</p><p class="meta">'+escapeHtml(formatDate(a.created_at))+"</p>")).join(""):empty())+"</div>"}
+function showPolicies(){return section("السياسات والإجراءات",user.role!=="employee"?"policy_add":"","إضافة سياسة")+'<div class="grid">'+(data.policies?.length?data.policies.map(p=>card(p.title,'<p>'+escapeHtml(p.content)+'</p><p>الإصدار: '+escapeHtml(p.version)+'</p><p>'+badge(p.status)+'</p>',user.role==="admin"&&p.status==="draft"?button("اعتماد السياسة","policy_approve",p.id,"teal"):"")).join(""):empty())+"</div>"}
+function showReports(){
+ const b=button("تنزيل تقرير Excel/CSV","report_csv")+" "+button("طباعة تقرير PDF","report_print");
+ const entries=[["الموظفون",people.length],["المهام",data.tasks.length],["الإجازات",data.leave.length],["الحضور",data.attendance.length],["المشاريع",data.projects.length],["المؤشرات",data.kpis.length],["المخاطر",data.risks.length],["الاجتماعات",data.meetings.length]];
+ return section("التقارير التشغيلية")+'<div class="card"><h3>تقرير مؤسسي مباشر</h3><p>ملخص من قاعدة البيانات المركزية الحالية، وليس بيانات افتراضية.</p><div class="actions">'+b+"</div></div><div class='grid' style='margin-top:16px'>"+entries.map(x=>card(x[0],'<strong class="stat">'+x[1]+"</strong>")).join("")+"</div>";
+}
+async function showAudit(){const r=await api("audit");$("content").innerHTML=section("سجل التدقيق الإداري")+'<div class="grid">'+(r.logs?.length?r.logs.map(a=>card(a.action,'<p>'+escapeHtml(a.object_type)+' · '+escapeHtml(a.object_id)+'</p><p class="meta">'+escapeHtml(formatDate(a.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
+function downloadCSV(){
+ const rows=[["الوحدة","الوصف","القيمة","الحالة","التاريخ"]];
+ const push=(label,list,title,value,status,date)=>list.forEach(v=>rows.push([label,v[title]||"",v[value]??"",v[status]||"",v[date]||""]));
+ push("المهام",data.tasks,"title","description","status","due_date");
+ push("الإجازات",data.leave,"reason","starts_on","status","ends_on");
+ push("المشاريع",data.projects,"name","completion_pct","state","created_at");
+ push("المؤشرات",data.kpis,"label","actual","unit","updated_at");
+ push("الأهداف",data.goals,"title","progress_pct","", "target_date");
+ push("المخاطر",data.risks,"title","severity","status","created_at");
+ push("الاجتماعات",data.meetings,"subject","minutes","", "held_on");
+ const txt="\ufeff"+rows.map(row=>row.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([txt],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="ruaad-report-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
 function showAccount(){return section("الملف الشخصي")+'<div class="grid">'+card(user.full_name,"<p>الرقم الوظيفي: "+escapeHtml(user.employee_code)+"</p><p>المسمى الوظيفي: "+escapeHtml(user.position)+"</p><p>الجوال: "+escapeHtml(user.phone)+"</p><p>"+badge(user.status)+"</p>",button("تغيير رقم المرور","pin_change"))+"</div>"}
 async function showMessages(){const r=await api("messages");$("content").innerHTML=section("الرسائل الداخلية","message_add","رسالة جديدة")+'<div class="grid">'+(r.messages?.length?r.messages.map(m=>card("رسالة داخلية",'<p>'+escapeHtml(m.message)+'</p><p class="meta">'+escapeHtml(formatDate(m.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
 function switchTo(tab){view=tab;$("tabs").querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
- const views={overview:showOverview,people:showPeople,attendance:showAttendance,tasks:showTasks,leaves:showLeaves,projects:showProjects,kpis:showKpis,governance:showGovernance,account:showAccount};
- if(tab==="messages"){showMessages().catch(e=>stateNotice(e.message,true));return}
+ const views={overview:showOverview,people:showPeople,attendance:showAttendance,tasks:showTasks,leaves:showLeaves,projects:showProjects,goals:showGoals,kpis:showKpis,governance:showGovernance,announcements:showAnnouncements,meetings:showMeetings,policies:showPolicies,risks:showRisks,reports:showReports,account:showAccount};
+ if(tab==="messages"){showMessages().catch(e=>stateNotice(e.message,true));return}if(tab==="audit"){showAudit().catch(e=>stateNotice(e.message,true));return}
  $("content").innerHTML=(views[tab]||showOverview)();wire()}
 function wire(){$("content").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>dispatch(b.dataset.act,b.dataset.id))}
 const forms={
@@ -182,6 +208,11 @@ const forms={
  project_add:{title:"إضافة مشروع",fields:[["name","اسم المشروع","text"],["description","الوصف","textarea"]],action:"project_create"},
  kpi_add:{title:"مؤشر أداء",fields:[["label","اسم المؤشر","text"],["target","المستهدف","number"],["actual","المتحقق","number"],["unit","الوحدة","text"]],action:"kpi_create"},
  governance_add:{title:"متطلب حوكمة",fields:[["name","عنوان المتطلب","text"]],action:"governance_create"},
+ goal_add:{title:"إضافة هدف استراتيجي",fields:[["title","عنوان الهدف","text"],["description","الوصف","textarea"],["target_date","التاريخ المستهدف","date"]],action:"goal_create"},
+ risk_add:{title:"إضافة خطر مؤسسي",fields:[["title","عنوان الخطر","text"],["details","وصف الخطر","textarea"],["severity","الدرجة: low أو medium أو high أو critical","text"],["mitigation","إجراء المعالجة","textarea"]],action:"risk_create"},
+ meeting_add:{title:"محضر اجتماع",fields:[["subject","موضوع الاجتماع","text"],["held_on","موعد الاجتماع","datetime-local"],["minutes","المحضر","textarea"],["decisions","القرارات","textarea"]],action:"meeting_create"},
+ announcement_add:{title:"نشر تعميم",fields:[["title","العنوان","text"],["body","التفاصيل","textarea"]],action:"announcement_create"},
+ policy_add:{title:"سياسة جديدة",fields:[["title","عنوان السياسة","text"],["content","النص","textarea"],["version","رقم الإصدار","text"]],action:"policy_create"},
  message_add:{title:"إرسال رسالة",fields:[["recipient_id","المرسل إليه","people"],["message","الرسالة","textarea"]],action:"message_send"},
  pin_change:{title:"تغيير رقم المرور",fields:[["old_pin","الرقم الحالي","password"],["new_pin","الرقم الجديد (خمسة أرقام)","password"]],action:"change_pin"}
 };
@@ -199,7 +230,7 @@ async function saveForm(){const btn=$("dialog-submit");submitBusy(btn,true);$("d
 async function dispatch(action,id){try{
  if(forms[action]){openForm(action);return}
  if(action==="clock"){const r=await api("attendance");stateNotice(r.message)}
- if(action==="approve"||action==="suspend")await api(action,{id});
+ if(action==="report_csv"){downloadCSV();return}if(action==="report_print"){window.print();return}if(action==="policy_approve")await api("policy_approve",{id});if(action==="approve"||action==="suspend")await api(action,{id});
  if(action==="task_done"||action==="task_doing")await api("task_status",{id,status:action==="task_done"?"done":"doing"});
  if(action==="leave_approve"||action==="leave_reject")await api("leave_decide",{id,status:action==="leave_approve"?"approved":"rejected"});
  await refresh();switchTo(view)
