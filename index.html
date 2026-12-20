@@ -1,970 +1,244 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة روّاد | البوابة المؤسسية</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: { DEFAULT: '#0F385A', dark: '#0A253D', light: '#1B4F7B' },
-                        teal: { DEFAULT: '#2BB8BA', dark: '#1F9395', light: '#5FD0D2' }
-                    },
-                    fontFamily: { tajawal: ['Tajawal', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Tajawal', sans-serif; background-color: #F8FAFC; text-align: right; direction: rtl; }
-        .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #CBD5E1; border-radius: 9999px; }
-        @media print { .no-print { display: none !important; } }
-    </style>
-
-<style id="ruaad-identity-v7">
-:root{--rd-ink:#0F385A;--rd-aqua:#2BB8BA;--rd-gold:#E5B879}
-html{scroll-behavior:smooth}body{background:#f1f6f9!important}
-header{background:#fff!important;box-shadow:0 8px 35px rgba(15,56,90,.07)!important;border-bottom:3px solid #2BB8BA!important}
-#authSection{max-width:1150px;margin:1rem auto 3rem}
-.rd-auth{display:grid;grid-template-columns:1fr 1.02fr;min-height:575px;overflow:hidden;border-radius:34px;background:white;box-shadow:0 28px 85px rgba(15,56,90,.16);border:1px solid #dce9ed}
-.rd-story{background:radial-gradient(circle at 12% 7%,#246486 0%,#0F385A 50%,#09243d 100%);color:white;position:relative;padding:52px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
-.rd-story:before{content:"";position:absolute;top:-95px;left:-125px;width:380px;height:380px;border:75px solid rgba(43,184,186,.12);border-radius:50%;z-index:-1}
-.rd-story:after{content:"";position:absolute;bottom:-170px;right:-140px;width:380px;height:380px;border:2px solid rgba(255,255,255,.18);border-radius:50%;z-index:-1}
-.rd-brand-frame{border-radius:22px;background:#fff;padding:18px 25px;box-shadow:0 20px 60px #071f3559;max-width:390px;width:100%}
-.rd-brand-frame img{display:block;width:100%;height:auto;aspect-ratio:1200/390;object-fit:contain}
-.rd-kicker{color:#72e3d8;font-weight:800;letter-spacing:.02em;font-size:14px;margin-bottom:14px}
-.rd-story h2{font-size:clamp(30px,4vw,53px);font-weight:900;line-height:1.25;max-width:400px}
-.rd-story p{color:#d5e9ee;font-weight:500;margin-top:15px;font-size:16px}
-.rd-compact{display:flex;align-items:center;gap:12px;color:#c4d9e7;font-size:13px;font-weight:700}
-.rd-compact .rd-dash{display:block;width:33px;height:3px;background:#49d2c6;border-radius:5px}
-.rd-form{padding:56px 60px;display:flex;flex-direction:column;justify-content:center}
-.rd-form h1{font-size:31px;font-weight:900;color:#0F385A;letter-spacing:-.025em;margin-bottom:7px}
-.rd-sub{color:#718195;font-size:14px;margin-bottom:30px}
-.rd-field{display:block;margin-bottom:18px}.rd-field span{display:block;color:#28475d;font-size:14px;font-weight:800;margin-bottom:8px}
-.rd-field input,.rd-field select{width:100%;border:1.5px solid #d8e5ea;background:#f9fcfd;padding:14px 16px;border-radius:14px;font-size:16px;outline:0;color:#133d5a;min-height:52px;transition:box-shadow .2s,border-color .2s}
-.rd-field input:focus,.rd-field select:focus{border-color:#2BB8BA;box-shadow:0 0 0 4px rgba(43,184,186,.13);background:white}
-.rd-btn{display:block;width:100%;padding:15px 18px;border-radius:14px;font-size:16px;font-weight:900;background:linear-gradient(105deg,#155d80,#0F385A);color:#fff;box-shadow:0 12px 22px #0f385a22;transition:transform .2s,filter .2s}
-.rd-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.rd-action{text-align:center;color:#4e7183;font-size:14px;font-weight:700;margin-top:19px}
-.rd-action button{font-weight:900;color:#087d83;text-decoration:underline;text-underline-offset:4px}
-.rd-note{font-size:12px;color:#61798a;background:#eaf7f8;border:1px solid #c4e9e9;border-radius:12px;padding:11px 13px;margin-bottom:18px}
-.rd-message{min-height:20px;font-size:13px;margin:10px 0;color:#a13c3c;font-weight:800}
-.rd-portal-logo{width:185px;max-width:49vw;height:auto;display:block;object-fit:contain}
-#viewDashboard{animation:rd-slide .35s ease}
-@keyframes rd-slide{from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-#portalContentBox .rounded-3xl{border-radius:22px}
-#enterpriseModuleNav{background:#fff!important}
-footer{font-size:12px!important;color:#506a7d!important}
-@media(max-width:800px){.rd-auth{grid-template-columns:1fr;min-height:0;border-radius:23px}.rd-story{padding:25px;min-height:205px;gap:12px}.rd-story h2{font-size:24px}.rd-story p{font-size:12px;margin-top:5px}.rd-compact{display:none}.rd-brand-frame{max-width:230px;padding:8px 14px;border-radius:13px}.rd-form{padding:29px 24px 34px}.rd-form h1{font-size:27px}.rd-sub{margin-bottom:22px}#authSection{margin:0 auto 2rem}main{padding:16px!important}}
-@media(max-width:370px){.rd-form{padding:23px 18px 28px}.rd-story{padding:20px}.rd-story h2{font-size:22px}}
-</style>
-</head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-teal selection:text-white">
-
-    <!-- الترويسة الرئيسية -->
-    <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
-                <img class="rd-portal-logo" src="./logo.svg" alt="شعار جمعية رواد العطاء للتنمية الذاتية" />
-            </div>
-
-            <div id="headerUserNav" class="flex items-center gap-3">
-                <span class="text-xs text-slate-400 font-bold hidden sm:inline">نظام الحوكمة وإدارة الموارد</span>
-            </div>
-        </div>
-
-        <!-- شريط التنقل الشامل -->
-        <nav id="enterpriseModuleNav" class="hidden border-t border-slate-100 bg-slate-50/90 px-4 sm:px-8 py-2 overflow-x-auto custom-scrollbar">
-            <div class="max-w-7xl mx-auto flex items-center gap-2 text-xs font-bold text-slate-600">
-                <button onclick="switchView('dashboard')" id="navBtnDashboard" class="px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition"><i class="fa-solid fa-chart-pie text-teal"></i> لوحة القيادة العليا</button>
-                <button onclick="switchView('hr')" id="navBtnHR" class="px-3 py-1.5 rounded-lg hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition"><i class="fa-solid fa-users-gear"></i> شؤون الموظفين والتنفيذ</button>
-                <button onclick="switchView('kpis')" id="navBtnKPIs" class="px-3 py-1.5 rounded-lg hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition"><i class="fa-solid fa-bullseye text-emerald-600"></i> الخطة والمؤشرات</button>
-                <button onclick="switchView('tasks')" id="navBtnTasks" class="px-3 py-1.5 rounded-lg hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition"><i class="fa-solid fa-list-check text-indigo-600"></i> المهام وتقييم الأداء</button>
-                <button onclick="switchView('projects')" id="navBtnProjects" class="px-3 py-1.5 rounded-lg hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition"><i class="fa-solid fa-diagram-project text-teal-dark"></i> البرامج والمشاريع</button>
-                <button onclick="switchView('donors')" id="navBtnDonors" class="px-3 py-1.5 rounded-lg hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition"><i class="fa-solid fa-hand-holding-dollar text-amber-600"></i> الجهات المانحة</button>
-                <button onclick="switchView('governance')" id="navBtnGov" class="px-3 py-1.5 rounded-lg hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition"><i class="fa-solid fa-scale-balanced text-rose-600"></i> الحوكمة والشواهد</button>
-                <button onclick="switchView('dev_command')" id="navBtnDev" class="px-3 py-1.5 rounded-lg hover:bg-teal hover:text-white text-teal-dark font-black flex items-center gap-1.5 border border-teal/30 bg-teal/5 transition"><i class="fa-solid fa-wand-magic-sparkles"></i> أوامر تطوير المنصة</button>
-            </div>
-        </nav>
-    </header>
-
-    <!-- المحتوى الرئيسي -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow">
-        <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
-
-        <!-- البوابات الرئيسية للدخول -->
-        <section id="authSection" aria-label="بوابة الدخول الموحدة">
-<div class="rd-auth">
- <div class="rd-story">
-   <div><div class="rd-kicker">الهوية المؤسسية</div><div class="rd-brand-frame"><img src="./logo.svg" alt="شعار جمعية رواد العطاء للتنمية الذاتية ورقم الترخيص 1000617200"></div></div>
-   <div><h2>روّاد<br>الإدارة والأداء المؤسسي</h2><p>بوابة واحدة. تجربة عمل أكثر كفاءة.</p></div>
-   <div class="rd-compact"><span class="rd-dash"></span><span>جمعية رواد العطاء للتنمية الذاتية</span></div>
- </div>
- <div class="rd-form">
-  <div id="rd-login-mode">
-    <div class="rd-kicker" style="color:#168b90">أهلاً بك في روّاد</div>
-    <h1>تسجيل الدخول</h1><p class="rd-sub">اختر بوابتك للوصول إلى مساحة العمل.</p>
-    <label class="rd-field"><span>البوابة</span><select id="rd-role" onchange="rdRoleChanged()"><option value="Employee">بوابة الموظف</option><option value="Executive">المدير التنفيذي</option><option value="Admin">الإدارة العامة والتطوير</option></select></label>
-    <label class="rd-field"><span>اسم المستخدم (الاسم الثلاثي)</span><input id="rd-login-name" autocomplete="username" type="text" maxlength="100" placeholder="الاسم الثلاثي كما سُجّل" dir="rtl"></label>
-    <label class="rd-field"><span>رقم المرور (٥ أرقام)</span><input id="rd-login-password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="•••••" onkeydown="if(event.key==='Enter')rdLogin()"></label>
-    <div id="rd-role-note" class="rd-note hidden"></div>
-    <button class="rd-btn" onclick="rdLogin()">دخول <i class="fa-solid fa-arrow-left mr-2"></i></button>
-    <div id="rd-login-msg" class="rd-message" role="status"></div>
-    <div id="rd-register-link" class="rd-action"><span id="rd-register-prompt">موظف جديد؟</span> <button id="rd-register-open" onclick="rdSetMode('register')">إنشاء حساب</button></div>
-  </div>
-  <div id="rd-register-mode" class="hidden">
-    <div class="rd-kicker" style="color:#168b90">حساب الموظف</div>
-    <h1 id="rd-register-title">إنشاء حساب جديد</h1><p class="rd-sub" id="rd-register-sub">اسمك الثلاثي للدخول، ورقمك الوظيفي يُنشأ تلقائيًا.</p>
-    <label class="rd-field"><span>الاسم الثلاثي (إلزامي)</span><input id="rd-name" type="text" autocomplete="name" maxlength="100" placeholder="الاسم الأول واسم الأب واسم العائلة" dir="rtl"></label>
-    <label class="rd-field"><span>رقم الجوال</span><input id="rd-phone" onblur="rdPrefillPrevious()" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx"></label>
-    <label class="rd-field"><span>المسمى الوظيفي</span><input id="rd-job" type="text" maxlength="100" placeholder="المسمى الوظيفي"></label>
-    <label class="rd-field"><span>اختر رقم المرور (٥ أرقام)</span><input id="rd-password" type="password" inputmode="numeric" autocomplete="new-password" maxlength="5" minlength="5" pattern="[0-9]{5}" placeholder="•••••"></label>
-    <button class="rd-btn" onclick="rdRegister()">إنشاء حسابي</button>
-    <div id="rd-register-msg" class="rd-message" role="status"></div><p class="rd-action" style="color:#607a8c;font-size:12px">حسابات هذا المتصفح فقط حتى تفعيل قاعدة البيانات المركزية.</p>
-    <div class="rd-action">لديك حساب؟ <button onclick="rdSetMode('login')">تسجيل الدخول</button></div>
-  </div>
- </div>
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F385A"><meta name="description" content="منصة روّاد للإدارة والأداء المؤسسي - جمعية رواد العطاء للتنمية الذاتية">
+<title>منصة روّاد | الإدارة والأداء المؤسسي</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg"><link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f385a;--deep:#08263e;--teal:#2bb8ba;--cream:#f6fafc;--line:#dce9ed;--soft:#617b8c;--gold:#e9c48c}
+*{box-sizing:border-box}body{font-family:'Tajawal',sans-serif;margin:0;color:#163c53;background:linear-gradient(155deg,#eaf5f7,#f8fbfc 52%,#e8f0f6);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}
+header{background:#fff;border-bottom:4px solid var(--teal);box-shadow:0 8px 30px #0c355117;position:relative;z-index:3}
+.head-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 22px;flex-wrap:wrap}
+.logo{width:min(390px,75vw);max-width:100%;height:112px;object-fit:contain;object-position:right center;display:block}
+.head-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--ink);border:0;color:#fff;padding:13px 20px;border-radius:13px;font-weight:900;box-shadow:0 9px 23px #0f385a21;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.teal{background:#098f93}.btn.secondary{background:white;color:var(--ink);border:1px solid #bfd5dd;box-shadow:none}.btn.tiny{padding:8px 12px;font-size:12px}
+main{max-width:1320px;margin:0 auto;padding:28px 22px 60px}
+.auth-layout{display:grid;grid-template-columns:.95fr 1.05fr;min-height:590px;overflow:hidden;border-radius:33px;border:1px solid #dbe9ee;background:white;box-shadow:0 29px 90px #0c35512d;max-width:1160px;margin:16px auto}
+.brand-panel{background:radial-gradient(circle at 5% 7%,#216b87,#0f385a 51%,#07243b 100%);color:white;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden}
+.brand-panel:before{content:"";position:absolute;width:410px;height:410px;top:-130px;left:-115px;border-radius:50%;border:72px solid #40c2c21b;z-index:-1}
+.brand-card{background:#fff;border-radius:22px;padding:12px 22px;width:100%;max-width:390px;box-shadow:0 15px 46px #031c2e55}
+.brand-card img{display:block;width:100%;height:120px;object-fit:contain}
+.brand-panel h1{font-size:clamp(30px,3.5vw,51px);line-height:1.27;font-weight:900;letter-spacing:-.04em;margin:0 0 15px}
+.brand-panel p{color:#d5eef1;margin:0;font-size:17px}.smallcaps{font-weight:900;color:#6ce4df;font-size:14px;margin:0 0 13px}
+.form-panel{padding:44px 58px;display:flex;justify-content:center;flex-direction:column}
+h2{font-size:29px;color:var(--ink);font-weight:900;margin:0 0 5px}
+.sub{color:#668092;margin:0 0 23px;font-size:14px}.field{display:block;margin:0 0 16px;font-weight:800;font-size:14px}
+.field span{display:block;margin:0 0 7px}.field input,.field select,.field textarea{display:block;width:100%;border:1.5px solid var(--line);background:#f8fcfd;color:var(--ink);border-radius:12px;padding:13px 15px;min-height:50px;outline:0;font-weight:600;font-size:16px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #2bb8ba24}
+.field textarea{min-height:100px;resize:vertical}
+.auth-foot{margin:18px 0 0;color:#607a8c;text-align:center;font-weight:700}.auth-foot button{color:#078d91;text-decoration:underline;border:0;background:none;font-weight:900}
+.notice{border:1px solid #c4e3e5;border-radius:12px;background:#eaf7f7;padding:12px 15px;font-size:13px;line-height:1.6;color:#255c69}
+.warning{background:#fff8eb;border-color:#eed7ab;color:#815c23}.error{color:#aa3636;font-weight:800;margin:10px 0;min-height:20px}.success{color:#137c63}
+.dashboard-head{background:linear-gradient(110deg,#0f385a,#155b7b);color:white;border-radius:25px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 22px 38px #092d4b20}
+.dashboard-head h1{font-size:30px;margin:0 0 8px}.dashboard-head p{margin:0;color:#d4e9ef}.dashboard-head img{background:white;border-radius:15px;padding:6px;width:270px;max-width:75vw;height:98px;object-fit:contain}
+.tabs{display:flex;align-items:center;gap:10px;overflow:auto;padding:19px 0 22px;scrollbar-width:thin}
+.tab{border:1px solid #d6e5ec;border-radius:12px;background:white;color:var(--ink);padding:11px 17px;font-weight:900;white-space:nowrap}
+.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.card{background:white;border:1px solid #dce7ed;box-shadow:0 9px 23px #113b5a0a;border-radius:20px;padding:22px;min-width:0}
+.card h3{font-size:17px;color:var(--ink);margin:0 0 10px;font-weight:900}
+.card p{margin:8px 0;color:#486577;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.card strong.stat{font-size:29px;color:var(--ink);font-weight:900}
+.card .meta{font-size:12px;color:#738996}.card .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}.section-head h2{font-size:22px}
+.pill{border-radius:100px;background:#e7f6f5;color:#146971;padding:5px 11px;font-weight:900;font-size:12px}
+.pill.pending{background:#fff4da;color:#896218}.pill.suspended{background:#ffecec;color:#ad4242}
+.modal-back{position:fixed;inset:0;background:#031f35a9;z-index:20;display:grid;place-items:center;padding:20px}
+.modal{background:#fff;max-width:500px;width:100%;border-radius:24px;padding:28px;max-height:92vh;overflow:auto}
+.modal h2{margin-bottom:18px}
+.toast{position:fixed;bottom:20px;left:20px;z-index:25;background:var(--ink);color:white;border-radius:14px;padding:13px 20px;box-shadow:0 15px 30px #092d4b54;max-width:min(380px,90vw);font-weight:800}
+.empty{border:1px dashed #c5dce4;border-radius:17px;background:#ffffffad;padding:30px;text-align:center;color:#738c99;line-height:1.7}
+.footer{text-align:center;font-size:12px;color:#708592;padding:0 20px 30px}
+@media(max-width:850px){.auth-layout{grid-template-columns:1fr;min-height:0}.brand-panel{min-height:235px;padding:23px 28px;gap:18px}.brand-panel h1{font-size:26px}.brand-panel p{font-size:13px}.brand-card{max-width:290px;padding:7px 15px;border-radius:14px}.brand-card img{height:80px}.form-panel{padding:30px 25px 35px}main{padding:17px 13px 44px}.head-inner{justify-content:center;padding:9px 12px}.logo{width:min(310px,88vw);height:95px;object-position:center}.head-actions{justify-content:center}.dashboard-head{padding:22px}.dashboard-head h1{font-size:24px}.dashboard-head img{width:230px;height:80px}}
+@media(max-width:360px){.form-panel{padding:26px 19px}.brand-panel{padding:19px}.logo{height:86px}}
+</style></head>
+<body>
+<header><div class="head-inner"><img class="logo" src="./logo.svg" alt="شعار جمعية رواد العطاء للتنمية الذاتية"><div class="head-actions" id="head-actions"><span style="font-size:13px;font-weight:800;color:#557180">الإدارة والأداء المؤسسي</span></div></div></header>
+<main>
+<section id="auth" class="auth-layout">
+<div class="brand-panel"><div><p class="smallcaps">الهوية المؤسسية</p><div class="brand-card"><img src="./logo.svg" alt="شعار جمعية رواد العطاء"></div></div><div><h1>روّاد<br>للإدارة والأداء المؤسسي</h1><p>بوابة واحدة. منظومة عمل متكاملة.</p></div><div style="font-size:12px;color:#9cc6d4">جمعية رواد العطاء للتنمية الذاتية</div></div>
+<div class="form-panel">
+<div id="login-box"><div class="smallcaps" style="color:#098f93">أهلاً بك في روّاد</div><h2>تسجيل الدخول</h2><p class="sub">اختر بوابتك للدخول إلى حسابك.</p>
+<label class="field"><span>البوابة</span><select id="login-role"><option value="employee">بوابة الموظف</option><option value="executive">المدير التنفيذي</option><option value="admin">الإدارة العامة والتطوير</option></select></label>
+<label class="field"><span>الاسم الثلاثي</span><input type="text" id="login-name" autocomplete="username" placeholder="اسمك الثلاثي المسجل"></label>
+<label class="field"><span>رقم المرور (خمسة أرقام)</span><input id="login-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="current-password" placeholder="•••••"></label>
+<button class="btn" style="width:100%" id="login-go">دخول للمنصة</button><p id="login-error" class="error" role="status"></p>
+<div class="auth-foot">أول مرة؟ <button id="go-register">تسجيل حساب جديد</button></div>
+<div id="owner-entry" class="auth-foot hidden"><button id="go-owner">تفعيل حساب الإدارة العامة</button></div>
 </div>
+<div id="register-box" class="hidden"><h2>إنشاء الحساب</h2><p class="sub">تُحفظ بياناتك مركزيًا، ويعتمد الحساب بعد مراجعة الإدارة.</p>
+<label class="field"><span>نوع الحساب</span><select id="register-role"><option value="employee">موظف</option><option value="executive">المدير التنفيذي</option></select></label>
+<label class="field"><span>الاسم العربي الثلاثي</span><input id="register-name" maxlength="150" placeholder="الاسم الأول، اسم الأب، اسم العائلة"></label>
+<label class="field"><span>رقم الجوال</span><input id="register-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
+<label class="field"><span>المسمى الوظيفي</span><input id="register-position" placeholder="المسمى الوظيفي"></label>
+<label class="field"><span>اختر رقم المرور (٥ أرقام)</span><input id="register-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="new-password" placeholder="•••••"></label>
+<button class="btn teal" style="width:100%" id="register-go">إرسال التسجيل</button><p class="error" id="register-error"></p>
+<div class="auth-foot"><button class="back-login">العودة لتسجيل الدخول</button></div>
+</div>
+<div id="owner-box" class="hidden"><h2>تفعيل الإدارة العامة</h2><p class="sub">تأسيس الحساب الإداري الخاص بمالك المنصة.</p>
+<div class="notice warning" style="margin-bottom:15px">لا يُفتح هذا الحساب إلا برابط تفعيل شخصي لمرة واحدة، حفاظًا على صلاحيات الإدارة.</div>
+<label class="field"><span>الاسم العربي الثلاثي</span><input id="owner-name" placeholder="الاسم الثلاثي"></label>
+<label class="field"><span>رقم الجوال</span><input id="owner-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
+<label class="field"><span>اختر رقم مرور الإدارة (٥ أرقام)</span><input id="owner-pin" type="password" inputmode="numeric" maxlength="5" placeholder="•••••"></label>
+<button class="btn" style="width:100%" id="owner-create">تأسيس حساب الإدارة العامة</button>
+<p class="error" id="owner-error"></p><div class="auth-foot"><button class="back-login">عودة للدخول</button></div>
+</div>
+</div></section>
+<section id="app" class="hidden">
+<div class="dashboard-head"><div><h1 id="hello">مرحبًا</h1><p id="role-line"></p></div><img src="./logo.svg" alt="هوية الجمعية"></div>
+<div id="app-note" class="notice hidden" style="margin-top:15px"></div><nav class="tabs" id="tabs"></nav><div id="content"></div>
 </section>
-
-<!-- لوحة التحكم بعد الدخول -->
-        <section id="viewDashboard" class="hidden space-y-6"><div id="rd-local-scope" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 font-bold">الحسابات والبيانات في هذا الإصدار خاصة بالمتصفح الحالي؛ لا تظهر بعد على أجهزة الموظفين الأخرى. يلزم تشغيل قاعدة بيانات دائمة قبل الاستخدام الرسمي.</div>
-            <div class="bg-gradient-to-l from-navy via-navy to-navy-light text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h1 class="text-xl sm:text-2xl font-black" id="dashWelcomeTitle">أهلاً بك</h1>
-                    <p class="text-xs text-slate-200 mt-1" id="dashRoleSubtitle">جمعية رواد العطاء للتنمية الذاتية</p>
-                </div>
-                <div class="rd-dashboard-brand bg-white rounded-2xl p-2"><img src="./logo.svg" alt="شعار جمعية رواد العطاء" style="width:200px;max-width:54vw;height:auto;display:block"></div><div class="text-left bg-white/10 px-4 py-2.5 rounded-2xl border border-white/10">
-                    <div class="text-[10px] text-teal-light font-bold">توقيت الرياض الرسمي</div>
-                    <div id="liveClock" class="text-lg font-mono font-bold">--:--:--</div>
-                </div>
-            </div>
-
-            <div id="portalContentBox" class="space-y-6"></div>
-        </section>
-    </main>
-
-    <footer class="no-print bg-white border-t border-slate-200 py-3 text-center text-xs text-slate-500">
-        منصة روّاد • جمعية رواد العطاء للتنمية الذاتية (ترخيص رقم: 1000617200)
-    </footer>
-
-    <!-- المنطق البرمجي -->
-    <script>
-        const STORAGE_KEY = 'rowwad_v6_db';
-        const SESSION_KEY = 'rowwad_v6_session';
-
-        function getDB() {
-            let data = localStorage.getItem(STORAGE_KEY);
-            if (!data) {
-                const initial = {
-                    executive: { name: "سعادة المدير التنفيذي", role: "المدير التنفيذي", phone: "0500007200", code: "7200", registered: true },
-                    employees: [
-                        { name: "أحمد عبدالله السالم", phone: "0551122334", role: "أخصائي برامج وتطوير", code: "1122", attendanceDays: 20, hoursWorked: 158, complianceRate: 99.2, status: "حاضر", checkIn: "07:54 ص", checkOut: null },
-                        { name: "سارة محمد الدوسري", phone: "0544332211", role: "مسؤولة الشراكات التنموية", code: "3344", attendanceDays: 19, hoursWorked: 150, complianceRate: 98.1, status: "حاضر", checkIn: "08:05 ص", checkOut: null },
-                        { name: "فهد خالد العتيبي", phone: "0566778899", role: "منسق المبادرات", code: "5566", attendanceDays: 18, hoursWorked: 144, complianceRate: 100.0, status: "انصرف", checkIn: "07:45 ص", checkOut: "04:02 م" }
-                    ],
-                    kpis: [
-                        { id: 1, name: "نسبة رضا المستفيدين من البرامج التدريبية", target: 90, actual: 88, unit: "%", status: "green", owner: "أحمد السالم" },
-                        { id: 2, name: "عدد المستفيدين من برامج تمكين الشباب", target: 2200, actual: 1840, unit: "مستفيد", status: "green", owner: "فهد العتيبي" }
-                    ],
-                    tasks: [
-                        { id: 101, title: "إعداد تقرير الربع الأول لمشروع رواد المستقبل", assigneeName: "أحمد السالم", priority: "عالية", status: "قيد التنفيذ" }
-                    ],
-                    projects: [
-                        { id: 1, name: "مشروع رواد المستقبل لتمكين الشباب", targetBeneficiaries: 1200, actualBeneficiaries: 1140, budget: 160000, actualExpense: 124000, completionRate: 85, donor: "مؤسسة العطاء التنموية" }
-                    ],
-                    donors: [
-                        { id: 1, name: "مؤسسة العطاء التنموية", grantAmount: 160000, project: "مشروع رواد المستقبل", reportDue: "2026-11-18" }
-                    ],
-                    governanceItems: [
-                        { standard: "نشر القوائم المالية المدققة وتقرير المراجع الخارجي", owner: "المسؤول المالي", status: "مكتمل", evidence: "Financial_Report_2025.pdf" }
-                    ],
-                    devPrompts: [
-                        { id: 1, target: "المنصة بالكامل", prompt: "توحيد كافة الصلاحيات التنفيذية بين الإدارة والمدير التنفيذي", date: "2026-11-04", status: "مطبق بنجاح" }
-                    ]
-                };
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
-                return initial;
-            }
-            return JSON.parse(data);
-        }
-
-        function saveDB(db) { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-        function getSession() { const s = localStorage.getItem(SESSION_KEY); return s ? JSON.parse(s) : null; }
-        function setSession(u) { localStorage.setItem(SESSION_KEY, JSON.stringify(u)); }
-        function clearSession() { localStorage.removeItem(SESSION_KEY); location.reload(); }
-
-        function openLoginModal(role) {
-            document.getElementById('regEmpBox').classList.add('hidden');
-            document.getElementById('regExecBox').classList.add('hidden');
-            document.getElementById('loginFormBox').classList.remove('hidden');
-
-            if (role === 'Executive') {
-                document.getElementById('loginModalTitle').innerText = "دخول سعادة المدير التنفيذي (٧٢٠٠)";
-                document.getElementById('loginName').value = "سعادة المدير التنفيذي";
-                document.getElementById('loginCode').value = "7200";
-            } else {
-                document.getElementById('loginModalTitle').innerText = "دخول بوابة الموظف";
-                document.getElementById('loginName').value = "";
-                document.getElementById('loginCode').value = "";
-            }
-        }
-
-        function openRegisterModal(role) {
-            document.getElementById('loginFormBox').classList.add('hidden');
-            if (role === 'Employee') {
-                document.getElementById('regEmpBox').classList.remove('hidden');
-                document.getElementById('regExecBox').classList.add('hidden');
-            } else {
-                document.getElementById('regExecBox').classList.remove('hidden');
-                document.getElementById('regEmpBox').classList.add('hidden');
-            }
-        }
-
-        function quickLoginAdmin() {
-            loginSuccess({ name: "الإدارة العامة والتطوير", role: "Admin", code: "1000" });
-        }
-
-        function performLogin() {
-            const name = document.getElementById('loginName').value.trim();
-            const code = document.getElementById('loginCode').value.trim();
-
-            if (!code || code.length !== 4) {
-                notify("يرجى إدخال رمز مكون من ٤ أرقام", "error");
-                return;
-            }
-
-            const db = getDB();
-
-            if (code === "1000") {
-                loginSuccess({ name: "الإدارة العامة والتطوير", role: "Admin", code: "1000" });
-                return;
-            }
-
-            if (code === "7200") {
-                loginSuccess({ name: (db.executive && db.executive.name) || "سعادة المدير التنفيذي", role: "Executive", code: "7200" });
-                return;
-            }
-
-            const emp = db.employees.find(e => e.code === code);
-            if (emp) {
-                loginSuccess({ ...emp, role: "Employee" });
-            } else {
-                notify("رمز الدخول غير مسجل بالنظام!", "error");
-            }
-        }
-
-        function handleRegisterEmployee() {
-            const name = document.getElementById('regEmpName').value.trim();
-            const phone = document.getElementById('regEmpPhone').value.trim();
-            const role = document.getElementById('regEmpRole').value.trim();
-            const code = document.getElementById('regEmpCustomCode').value.trim();
-
-            if (!name || !phone || !role || !code) {
-                notify("جميع الحقول إلزامية", "error");
-                return;
-            }
-
-            if (code.length !== 4 || isNaN(code)) {
-                notify("يجب أن يكون الرمز مكوناً من ٤ أرقام فقط", "error");
-                return;
-            }
-
-            const db = getDB();
-            if (code === "7200" || code === "1000" || db.employees.some(e => e.code === code)) {
-                notify("هذا الرمز محجوز مسبقاً، يرجى اختيار رمز آخر", "error");
-                return;
-            }
-
-            const newEmp = {
-                name, phone, role, code,
-                attendanceDays: 0, hoursWorked: 0, complianceRate: 100,
-                status: "لم يتم التسجيل", checkIn: null, checkOut: null
-            };
-
-            db.employees.push(newEmp);
-            saveDB(db);
-
-            notify("تم تسجيلك بنجاح واعتماد رمزك السري!", "success");
-            loginSuccess({ ...newEmp, role: "Employee" });
-        }
-
-        function handleRegisterExec() {
-            const name = document.getElementById('regExecName').value.trim();
-            const phone = document.getElementById('regExecPhone').value.trim();
-            const role = document.getElementById('regExecRole').value.trim();
-
-            if (!name || !phone) {
-                notify("يرجى إكمال البيانات", "error");
-                return;
-            }
-
-            const db = getDB();
-            db.executive = { name, phone, role, code: "7200", registered: true };
-            saveDB(db);
-
-            notify("تم تثبيت حساب سعادة المدير التنفيذي", "success");
-            loginSuccess({ name, role, code: "7200" });
-        }
-
-        function loginSuccess(user) {
-            setSession(user);
-            document.getElementById('authSection').classList.add('hidden');
-            document.getElementById('viewDashboard').classList.remove('hidden');
-
-            const isPowerUser = (user.role === 'Executive' || user.role === 'Admin');
-
-            document.getElementById('dashWelcomeTitle').innerText = user.role === 'Executive' ? `أهلاً بسعادة المدير: ${user.name}` : (user.role === 'Admin' ? `أهلاً بالإدارة العامة والتطوير` : `أهلاً بك: ${user.name}`);
-            document.getElementById('dashRoleSubtitle').innerText = isPowerUser ? "الصلاحية التنفيذية الشاملة والمطلقة للإدارة والمدير" : `المسمى: ${user.role} • رمز الدخول: ${user.code}`;
-
-            document.getElementById('headerUserNav').innerHTML = `
-                <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-2xl">
-                    <span class="text-xs font-bold text-navy">${user.name}</span>
-                    <button onclick="clearSession()" title="خروج" class="text-slate-400 hover:text-red-500 mr-2"><i class="fa-solid fa-power-off"></i></button>
-                </div>
-            `;
-
-            if (isPowerUser) {
-                document.getElementById('enterpriseModuleNav').classList.remove('hidden');
-            }
-
-            switchView('dashboard');
-        }
-
-        function switchView(view) {
-            const user = getSession();
-            const isPower = (user.role === 'Executive' || user.role === 'Admin');
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-
-            const navIds = ['navBtnDashboard', 'navBtnHR', 'navBtnKPIs', 'navBtnTasks', 'navBtnProjects', 'navBtnDonors', 'navBtnGov', 'navBtnDev'];
-            navIds.forEach(id => {
-                const btn = document.getElementById(id);
-                if (btn) btn.className = "px-3 py-1.5 rounded-lg hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 transition";
-            });
-
-            if (view === 'dashboard') {
-                document.getElementById('navBtnDashboard')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition");
-                renderDashboardView(isPower, user);
-            } else if (view === 'hr') {
-                document.getElementById('navBtnHR')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition");
-                renderHRView(isPower, user);
-            } else if (view === 'kpis') {
-                document.getElementById('navBtnKPIs')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition");
-                renderKPIsView(isPower);
-            } else if (view === 'tasks') {
-                document.getElementById('navBtnTasks')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition");
-                renderTasksView(isPower);
-            } else if (view === 'projects') {
-                document.getElementById('navBtnProjects')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition");
-                renderProjectsView(isPower);
-            } else if (view === 'donors') {
-                document.getElementById('navBtnDonors')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition");
-                renderDonorsView(isPower);
-            } else if (view === 'governance') {
-                document.getElementById('navBtnGov')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-navy text-white flex items-center gap-1.5 transition");
-                renderGovernanceView(isPower);
-            } else if (view === 'dev_command') {
-                document.getElementById('navBtnDev')?.setAttribute('class', "px-3 py-1.5 rounded-lg bg-teal text-white font-black flex items-center gap-1.5 transition");
-                renderDevCommandCenter();
-            }
-        }
-
-        function renderDashboardView(isPower, user) {
-            const box = document.getElementById('portalContentBox');
-            if (!isPower) { renderHRView(false, user); return; }
-
-            box.innerHTML = `
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                        <span class="text-xs text-slate-500 font-bold block">إنجاز الخطة التشغيلية</span>
-                        <span class="text-2xl font-black text-navy mt-1 block font-mono">74.2%</span>
-                        <span class="text-[10px] text-emerald-600 font-bold"><i class="fa-solid fa-arrow-trend-up"></i> ضمن المستهدف</span>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                        <span class="text-xs text-slate-500 font-bold block">المستفيدون الفعليون</span>
-                        <span class="text-2xl font-black text-teal-dark mt-1 block font-mono">1,840</span>
-                        <span class="text-[10px] text-slate-400">من مستهدف 2,200 مستفيد</span>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                        <span class="text-xs text-slate-500 font-bold block">حضور اليوم اللحظي</span>
-                        <span class="text-2xl font-black text-emerald-600 mt-1 block font-mono">3 / 3</span>
-                        <span class="text-[10px] text-emerald-600 font-bold">نسبة الالتزام: 98.4%</span>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                        <span class="text-xs text-slate-500 font-bold block">متطلبات الحوكمة</span>
-                        <span class="text-2xl font-black text-emerald-600 mt-1 block font-mono">91.6%</span>
-                        <span class="text-[10px] text-slate-400">معايير المركز الوطني</span>
-                    </div>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-extrabold text-navy text-base flex items-center gap-2">
-                            <i class="fa-solid fa-bolt text-teal"></i> الصلاحيات التنفيذية السريعة المشتركة
-                        </h3>
-                        <span class="text-xs bg-teal/10 text-teal-dark font-bold px-2.5 py-1 rounded-full">متاحة للإدارة والمدير</span>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                        <button onclick="switchView('hr')" class="p-3.5 bg-slate-50 hover:bg-slate-100 rounded-2xl text-right border border-slate-200 transition">
-                            <i class="fa-solid fa-users text-navy text-lg mb-1 block"></i>
-                            <strong class="text-navy block">إدارة وتنفيذ شؤون الموظفين</strong>
-                            <span class="text-[10px] text-slate-500">حضور، تحضير نيابة، وتعديل</span>
-                        </button>
-                        <button onclick="switchView('kpis')" class="p-3.5 bg-slate-50 hover:bg-slate-100 rounded-2xl text-right border border-slate-200 transition">
-                            <i class="fa-solid fa-bullseye text-emerald-600 text-lg mb-1 block"></i>
-                            <strong class="text-navy block">تحديث واعتماد المؤشرات</strong>
-                            <span class="text-[10px] text-slate-500">احتساب فوري لنسب الإنجاز</span>
-                        </button>
-                        <button onclick="switchView('tasks')" class="p-3.5 bg-slate-50 hover:bg-slate-100 rounded-2xl text-right border border-slate-200 transition">
-                            <i class="fa-solid fa-list-check text-indigo-600 text-lg mb-1 block"></i>
-                            <strong class="text-navy block">إسناد المهام والتقييم</strong>
-                            <span class="text-[10px] text-slate-500">متابعة وإغلاق المهام</span>
-                        </button>
-                        <button onclick="switchView('dev_command')" class="p-3.5 bg-teal/5 hover:bg-teal/10 rounded-2xl text-right border border-teal/20 transition">
-                            <i class="fa-solid fa-wand-magic-sparkles text-teal text-lg mb-1 block"></i>
-                            <strong class="text-navy block">أوامر تطوير المنصة</strong>
-                            <span class="text-[10px] text-slate-500">تحديث مباشر دون كود</span>
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderHRView(isPower, user) {
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-
-            if (isPower) {
-                box.innerHTML = `
-                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
-                        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
-                            <div>
-                                <h3 class="font-extrabold text-navy text-lg">كافة سجلات الموظفين والصلاحيات التنفيذية</h3>
-                                <p class="text-xs text-slate-500">متاحة بكامل التفاصيل للإدارة العامة والمدير التنفيذي</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <button onclick="quickAddEmployeeModal()" class="bg-teal hover:bg-teal-dark text-white text-xs px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-user-plus"></i> إضافة موظف جديد
-                                </button>
-                                <button onclick="window.print()" class="bg-navy hover:bg-navy-dark text-white text-xs px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 transition">
-                                    <i class="fa-solid fa-print"></i> طباعة التقرير الرسمي
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            ${db.employees.map((emp, idx) => `
-                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                                    <div class="flex items-center justify-between">
-                                        <h4 class="font-bold text-navy text-sm">${emp.name}</h4>
-                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${emp.status === 'حاضر' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">${emp.status}</span>
-                                    </div>
-                                    <div class="text-xs text-slate-600 space-y-1">
-                                        <div>المسمى: <strong>${emp.role}</strong></div>
-                                        <div>الجوال: <strong class="font-mono">${emp.phone}</strong></div>
-                                        <div>رمز الموظف: <strong class="font-mono text-teal-dark">${emp.code}</strong></div>
-                                        <div>حضور الشهر: <strong>${emp.attendanceDays} يوم</strong> (${emp.hoursWorked} ساعة)</div>
-                                        <div>نسبة الالتزام: <strong class="text-emerald-600">${emp.complianceRate}%</strong></div>
-                                    </div>
-                                    <div class="pt-2 border-t border-slate-200 flex flex-col gap-1.5">
-                                        <button onclick="adminClockAction(${idx})" class="w-full bg-white border border-slate-300 hover:bg-slate-100 text-navy py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
-                                            <i class="fa-solid fa-clock text-teal"></i> تسجيل حضور/انصراف نيابة عنه
-                                        </button>
-                                        <button onclick="alert('الملف الكامل للموظف: ${emp.name}\nالجوال: ${emp.phone}\nالرمز: ${emp.code}\nالهوية: مرفقة ومشفرة\nالسيرة الذاتية: جاهزة')" class="w-full bg-navy hover:bg-navy-dark text-white py-1.5 rounded-xl text-xs font-bold transition">
-                                            استعراض الوثائق والملف الشخصي
-                                        </button>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            } else {
-                const currentEmp = db.employees.find(e => e.code === user.code) || user;
-                box.innerHTML = `
-                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
-                        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                            <div>
-                                <h3 class="font-extrabold text-navy text-lg">تسجيل الحضور والانصراف اليومي</h3>
-                                <p class="text-xs text-slate-500">فترة الدوام الرسمي: ٠٨:٠٠ ص - ٠٤:٠٠ م</p>
-                            </div>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">${currentEmp.status}</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <button onclick="recordAttendance('in')" class="bg-navy hover:bg-navy-dark text-white p-5 rounded-2xl flex items-center gap-4 transition shadow-md">
-                                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-teal text-xl"><i class="fa-solid fa-fingerprint"></i></div>
-                                <div class="text-right">
-                                    <span class="text-xs text-teal-light block">تسجيل الحضور</span>
-                                    <span class="text-base font-black">بدء الدوام</span>
-                                    <span class="text-[11px] text-slate-300 block font-mono">${currentEmp.checkIn || '--:--'}</span>
-                                </div>
-                            </button>
-
-                            <button onclick="recordAttendance('out')" class="bg-slate-100 hover:bg-teal hover:text-white text-navy p-5 rounded-2xl flex items-center gap-4 transition border border-slate-200">
-                                <div class="w-12 h-12 rounded-xl bg-navy/5 flex items-center justify-center text-xl"><i class="fa-solid fa-person-walking-arrow-right"></i></div>
-                                <div class="text-right">
-                                    <span class="text-xs text-slate-500 block">تسجيل الانصراف</span>
-                                    <span class="text-base font-black">نهاية الدوام</span>
-                                    <span class="text-[11px] text-slate-500 block font-mono">${currentEmp.checkOut || '--:--'}</span>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        function adminClockAction(index) {
-            const db = getDB();
-            const emp = db.employees[index];
-            const now = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-            if (emp.status === 'حاضر') {
-                emp.status = 'انصرف';
-                emp.checkOut = now;
-                notify(`تم تسجيل انصراف الموظف (${emp.name}) بواسطة الإدارة`, "info");
-            } else {
-                emp.status = 'حاضر';
-                emp.checkIn = now;
-                emp.attendanceDays += 1;
-                notify(`تم تسجيل حضور الموظف (${emp.name}) بواسطة الإدارة`, "success");
-            }
-            saveDB(db);
-            switchView('hr');
-        }
-
-        function quickAddEmployeeModal() {
-            const name = prompt("أدخل الاسم الثلاثي للموظف الجديد:");
-            if (!name) return;
-            const phone = prompt("أدخل رقم الجوال:") || "0500000000";
-            const role = prompt("أدخل المسمى الوظيفي:") || "منسق برامج";
-            const code = prompt("أدخل رمز الدخول المكون من ٤ أرقام:") || String(Math.floor(1000 + Math.random() * 9000));
-
-            const db = getDB();
-            db.employees.push({
-                name, phone, role, code,
-                attendanceDays: 0, hoursWorked: 0, complianceRate: 100,
-                status: "لم يتم التسجيل", checkIn: null, checkOut: null
-            });
-            saveDB(db);
-            notify(`تمت إضافة الموظف (${name}) بنجاح واعتماد رمزه: ${code}`, "success");
-            switchView('hr');
-        }
-
-        function renderKPIsView(isPower) {
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-            box.innerHTML = `
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                        <h3 class="font-extrabold text-navy text-base">مؤشرات الأداء التشغيلية (KPIs)</h3>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right text-xs">
-                            <thead>
-                                <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                                    <th class="p-3">اسم المؤشر</th>
-                                    <th class="p-3">المستهدف</th>
-                                    <th class="p-3">المحقق الفعلي</th>
-                                    <th class="p-3 text-center">الإنجاز</th>
-                                    <th class="p-3 text-center">الحالة</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 font-medium">
-                                ${db.kpis.map(k => `
-                                    <tr class="hover:bg-slate-50">
-                                        <td class="p-3 font-bold text-navy">${k.name}</td>
-                                        <td class="p-3 font-mono">${k.target} ${k.unit}</td>
-                                        <td class="p-3 font-mono font-bold">${k.actual} ${k.unit}</td>
-                                        <td class="p-3 font-mono font-black text-center">${Math.round((k.actual/k.target)*100)}%</td>
-                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${k.status === 'green' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${k.status === 'green' ? 'منجز' : 'متعثر'}</span></td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderTasksView(isPower) {
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-            box.innerHTML = `
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                    <h3 class="font-extrabold text-navy text-base">لوحة المهام والتقييم الوظيفي الدوري</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        ${db.tasks.map(t => `
-                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
-                                <h4 class="font-bold text-navy text-xs leading-snug">${t.title}</h4>
-                                <p class="text-[11px] text-slate-500">المكلف: <strong>${t.assigneeName}</strong></p>
-                                <span class="text-teal-dark font-bold text-[10px]">${t.status}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderProjectsView(isPower) {
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-            box.innerHTML = `
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                    <h3 class="font-extrabold text-navy text-base">البرامج والمشاريع والموازنات</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        ${db.projects.map(p => `
-                            <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                                <span class="text-[10px] font-bold text-teal-dark bg-teal/10 px-2 py-0.5 rounded-full">${p.donor}</span>
-                                <h4 class="font-bold text-navy text-sm">${p.name}</h4>
-                                <div class="text-xs text-slate-600 space-y-1 pt-1">
-                                    <div>المستفيدون: <strong>${p.actualBeneficiaries} / ${p.targetBeneficiaries}</strong></div>
-                                    <div>المصروف: <strong>${p.actualExpense.toLocaleString('ar-SA')} ر.س</strong></div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderDonorsView(isPower) {
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-            box.innerHTML = `
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                    <h3 class="font-extrabold text-navy text-base">سجل الجهات المانحة والتقارير</h3>
-                    <div class="divide-y divide-slate-100">
-                        ${db.donors.map(d => `
-                            <div class="py-3.5 flex justify-between items-center text-xs">
-                                <div><h4 class="font-bold text-navy text-sm">${d.name}</h4><span class="text-slate-500">${d.project}</span></div>
-                                <span class="font-mono text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">التقرير القادم: ${d.reportDue}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderGovernanceView(isPower) {
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-            box.innerHTML = `
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                    <h3 class="font-extrabold text-navy text-base">لوحة متابعة معايير الحوكمة الوطنية</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right text-xs">
-                            <thead><tr class="bg-slate-50 text-slate-500"><th class="p-3">المعيار</th><th class="p-3">المسؤول</th><th class="p-3 text-center">الحالة</th></tr></thead>
-                            <tbody class="divide-y divide-slate-100">
-                                ${db.governanceItems.map(g => `
-                                    <tr><td class="p-3 font-bold text-navy">${g.standard}</td><td class="p-3 text-slate-600">${g.owner}</td><td class="p-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${g.status}</span></td></tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderDevCommandCenter() {
-            const box = document.getElementById('portalContentBox');
-            const db = getDB();
-            box.innerHTML = `
-                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                        <div>
-                            <h3 class="font-extrabold text-navy text-lg flex items-center gap-2">
-                                <i class="fa-solid fa-wand-magic-sparkles text-teal"></i> مركز أوامر التطوير وسجل التحديثات المباشرة
-                            </h3>
-                            <p class="text-xs text-slate-500">إصدار أوامر تطوير للمنصة بالكامل أو جزء منها دون المساس بالروابط أو البيانات التاريخية</p>
-                        </div>
-                        <button onclick="switchView('dashboard')" class="bg-slate-100 text-slate-700 text-xs px-3 py-1.5 rounded-xl font-bold">العودة للرئيسية</button>
-                    </div>
-
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">نطاق أمر التطوير</label>
-                                <select id="devTargetScope" class="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs outline-none">
-                                    <option value="المنصة بالكامل">المنصة بالكامل</option>
-                                    <option value="بوابة الموظفين">بوابة الموظفين</option>
-                                    <option value="شؤون الموظفين والحضور">شؤون الموظفين والحضور</option>
-                                    <option value="مؤشرات الأداء والخطة">مؤشرات الأداء والخطة</option>
-                                </select>
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs font-bold text-slate-700 mb-1">نص أمر التطوير</label>
-                                <input type="text" id="devPromptText" placeholder="اكتب الأمر المطلوب تنفيذه هنا..." class="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs outline-none focus:border-teal">
-                            </div>
-                        </div>
-                        <div class="flex justify-end pt-1">
-                            <button onclick="submitDevCommand()" class="bg-navy hover:bg-navy-dark text-white text-xs px-5 py-2.5 rounded-xl font-bold transition flex items-center gap-2 shadow-md">
-                                <i class="fa-solid fa-bolt text-teal"></i> حفظ واعتماد أمر التطوير
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function submitDevCommand() {
-            const scope = document.getElementById('devTargetScope').value;
-            const text = document.getElementById('devPromptText').value.trim();
-
-            if (!text) {
-                notify("يرجى كتابة نص أمر التطوير أولاً", "error");
-                return;
-            }
-
-            const db = getDB();
-            if (!db.devPrompts) db.devPrompts = [];
-
-            db.devPrompts.unshift({
-                id: Date.now(), target: scope, prompt: text,
-                date: new Date().toLocaleDateString('ar-SA'), status: "معتمد وقيد التطبيق التلقائي"
-            });
-            saveDB(db);
-
-            document.getElementById('devPromptText').value = "";
-            notify("تم حفظ واعتماد أمر التطوير بنجاح دون المساس بالروابط أو البيانات!", "success");
-            renderDevCommandCenter();
-        }
-
-        function recordAttendance(type) {
-            const session = getSession();
-            const db = getDB();
-            const emp = db.employees.find(e => e.code === session.code);
-            if (!emp) return;
-
-            const now = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-
-            if (type === 'in') {
-                emp.checkIn = now; emp.status = "حاضر"; emp.attendanceDays += 1;
-                notify(`تم تسجيل حضورك الساعة (${now}) بنجاح!`, "success");
-            } else {
-                emp.checkOut = now; emp.status = "انصرف";
-                notify(`تم تسجيل انصرافك الساعة (${now})، تقبل الله عملك!`, "success");
-            }
-
-            saveDB(db);
-            renderHRView(false, session);
-        }
-
-        function notify(msg, type = "info") {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = `${type === 'success' ? 'bg-emerald-700' : (type === 'error' ? 'bg-rose-700' : 'bg-navy')} text-white px-4 py-3 rounded-2xl text-xs font-bold shadow-xl border border-white/10`;
-            toast.innerText = msg;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3500);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const session = getSession();
-            if (session) loginSuccess(session);
-
-            setInterval(() => {
-                const now = new Date();
-                const clock = document.getElementById('liveClock');
-                if (clock) clock.innerText = now.toLocaleTimeString('ar-SA', { timeZone: 'Asia/Riyadh' });
-            }, 1000);
-        });
-    </script>
-
-
-<div id="rd-pin-modal" class="hidden fixed inset-0 z-[90] bg-navy/70 px-4 py-5 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="rd-pin-title">
-  <div class="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm" dir="rtl">
-    <h2 class="font-black text-xl text-navy mb-2" id="rd-pin-title">تغيير رقم المرور</h2>
-    <p class="text-sm text-slate-500 mb-5" id="rd-pin-help">الرقم الجديد من خمسة أرقام تختارها أنت.</p>
-    <label class="rd-field"><span>رقم المرور الحالي</span><input id="rd-pin-old" type="password" autocomplete="current-password" inputmode="numeric" placeholder="رقم المرور الحالي"></label>
-    <label class="rd-field"><span>رقم المرور الجديد (٥ أرقام)</span><input id="rd-pin-new" type="password" inputmode="numeric" autocomplete="new-password" maxlength="5" placeholder="•••••"></label>
-    <div class="rd-message" id="rd-pin-msg" role="status"></div>
-    <button class="rd-btn" onclick="rdSaveNewPin()">حفظ الرقم الجديد</button>
-    <button class="rd-action w-full" onclick="rdClosePinModal()">إغلاق</button>
-  </div>
-</div>
-<script id="ruaad-identity-auth-v7">
-/* Local-browser profile storage until a shared secure backend is commissioned. */
-const RD_DB_KEY="ruaad_portal_v7", RD_SESSION_KEY="ruaad_session_v7";
-function getDB(){try{const data=JSON.parse(localStorage.getItem(RD_DB_KEY));if(data&&Array.isArray(data.employees))return data;}catch(e){}return {employees:[],executive:null,kpis:[],tasks:[],projects:[],donors:[],governanceItems:[],devPrompts:[]};}
-function saveDB(db){localStorage.setItem(RD_DB_KEY,JSON.stringify(db));}
-function getSession(){try{const u=JSON.parse(localStorage.getItem(RD_SESSION_KEY));const db=getDB();
- const account=u?.role==="Employee"?db.employees.find(e=>e.code===u.code&&e.phone===u.phone):u?.role==="Executive"?db.executive:u?.role==="Admin"?db.owner:null;
- if(account?.name===u.name&&account?.phone===u.phone&&account?.passwordHash)return u;
- }catch(e){}return null;}
-function setSession(u){if(["Employee","Executive","Admin"].includes(u?.role))localStorage.setItem(RD_SESSION_KEY,JSON.stringify(u));}
-function clearSession(){localStorage.removeItem(RD_SESSION_KEY);location.reload();}
-function rdSetMode(mode){
- const role=document.getElementById("rd-role").value,db=getDB();
- if(mode==="register"&&((role==="Executive"&&db.executive?.passwordHash)||(role==="Admin"&&db.owner?.passwordHash))){
-  rdError("rd-login-msg","هذا الحساب أُنشئ على هذا الجهاز من قبل. ادخل باسمك الثلاثي ورقم المرور.");return;
+</main>
+<div id="dialog-back" class="modal-back hidden"><div class="modal"><h2 id="dialog-title">إجراء جديد</h2><div id="dialog-fields"></div><p class="error" id="dialog-error"></p><div class="actions" style="display:flex;gap:10px"><button class="btn teal" id="dialog-submit">حفظ</button><button class="btn secondary" id="dialog-cancel">إلغاء</button></div></div></div>
+<div id="toast" class="toast hidden"></div><footer class="footer">جمعية رواد العطاء للتنمية الذاتية • ترخيص 1000617200</footer>
+<script>
+"use strict";
+const API="https://opvdsufmccqaxhfarxov.supabase.co/functions/v1/ruaad-api";
+const AUTH="https://opvdsufmccqaxhfarxov.supabase.co/auth/v1";
+const KEY="sb_publishable_vI8ZchdfeTBQlkiOpdxPAg_e5Ij-IS5";
+const TOKEN_KEY="ruaad_session_central_v1";
+let session=localStorage.getItem(TOKEN_KEY)||"",user=null,data={},people=[],directory=[],view="overview",ownerInvite="";
+const $=id=>document.getElementById(id);
+const escapeHtml=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const formatDate=d=>d?new Date(d).toLocaleString("ar-SA",{timeZone:"Asia/Riyadh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+const dateOnly=d=>d?String(d).slice(0,10):"—";
+function stateNotice(text,isError=false){const e=$("toast");e.textContent=text;e.classList.remove("hidden");e.style.background=isError?"#ad3434":"#0f385a";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>e.classList.add("hidden"),5200)}
+async function api(action,payload={}){
+ const res=await fetch(API,{method:"POST",headers:{"content-type":"application/json","apikey":KEY,...(session?{"x-ruaad-session":session}:{})},body:JSON.stringify({action,...payload}),cache:"no-store"});
+ let body;try{body=await res.json()}catch(e){throw new Error("تعذّر الاتصال بالخادم")}
+ if(!res.ok)throw new Error(body.error||"تعذّر تنفيذ العملية");
+ return body
+}
+function showAuth(mode="login"){$("auth").classList.remove("hidden");$("app").classList.add("hidden");["login","register","owner"].forEach(x=>$(x+"-box").classList.toggle("hidden",x!==mode));}
+function input(id){return $(id).value.trim()}
+function submitBusy(button,busy){button.disabled=busy;button.dataset.old??=button.textContent;button.textContent=busy?"جارٍ التنفيذ...":button.dataset.old}
+async function doLogin(){const btn=$("login-go");submitBusy(btn,true);$("login-error").textContent="";try{const r=await api("login",{role:input("login-role"),name:input("login-name"),pin:input("login-pin")});session=r.token;localStorage.setItem(TOKEN_KEY,session);user=r.user;$("login-pin").value="";await openApp()}catch(e){$("login-error").textContent=e.message}finally{submitBusy(btn,false)}}
+async function doRegister(){const btn=$("register-go");submitBusy(btn,true);$("register-error").textContent="";try{const r=await api("register",{role:input("register-role"),name:input("register-name"),phone:input("register-phone"),position:input("register-position"),pin:input("register-pin")});$("register-pin").value="";$("register-error").className="success";$("register-error").textContent=r.message+" رقمك الوظيفي: "+r.employee_code;stateNotice("تم إرسال التسجيل بنجاح. ينتظر اعتماد الإدارة.")}catch(e){$("register-error").className="error";$("register-error").textContent=e.message}finally{submitBusy(btn,false)}}
+async function makeOwner(){const btn=$("owner-create");submitBusy(btn,true);$("owner-error").textContent="";
+ try{
+  if(!ownerInvite)throw Error("رابط التفعيل غير صالح. افتح رابط الإدارة الشخصي.");
+  const response=await api("bootstrap_admin",{invite:ownerInvite,name:input("owner-name"),phone:input("owner-phone"),pin:input("owner-pin")});
+  session=response.token;localStorage.setItem(TOKEN_KEY,session);user=response.user;ownerInvite="";
+  $("owner-pin").value="";await openApp();stateNotice("تم تأسيس الإدارة العامة بنجاح.");
+ }catch(e){$("owner-error").textContent=e.message}finally{submitBusy(btn,false)}
+}
+function readOwnerHash(){
+ const params=new URLSearchParams(location.hash.replace(/^#/,""));
+ const invite=params.get("owner_invite");
+ if(invite&&/^[a-f0-9]{64}$/.test(invite)){
+  ownerInvite=invite;history.replaceState(null,"",location.pathname+location.search);
+  $("owner-entry").classList.remove("hidden");showAuth("owner");
  }
- document.getElementById("rd-register-title").textContent=role==="Executive"?"تسجيل المدير التنفيذي":role==="Admin"?"تأسيس حساب الإدارة العامة":"إنشاء حساب جديد";
- document.getElementById("rd-register-sub").textContent=role==="Employee"?"يُنشأ رقمك الوظيفي تلقائيًا بعد التسجيل.":role==="Executive"?"تسجيل أول مرة، ثم الدخول بالاسم الثلاثي ورقم المرور.":"هذا الحساب مخصص لمالك المنصة على الجهاز الحالي.";
- document.getElementById("rd-login-mode").classList.toggle("hidden",mode!=="login");
- document.getElementById("rd-register-mode").classList.toggle("hidden",mode!=="register");
- document.getElementById("rd-login-msg").textContent="";
- document.getElementById("rd-register-msg").textContent="";
 }
-function rdRoleChanged(){
- const role=document.getElementById("rd-role").value;
- const note=document.getElementById("rd-role-note");
- const db=getDB();
- note.classList.toggle("hidden",role==="Employee");
- if(role==="Executive")note.textContent="يُسجّل المدير التنفيذي مرة واحدة، ثم يدخل بحسابه على هذا الجهاز.";
- if(role==="Admin")note.textContent="حساب الإدارة خاص بالمالك. بيانات هذا الإصدار محفوظة على الجهاز نفسه حتى الربط المركزي.";
- const exists=role==="Executive"?!!db.executive?.passwordHash:role==="Admin"?!!db.owner?.passwordHash:false;
- document.getElementById("rd-register-link").classList.toggle("hidden",exists);
- document.getElementById("rd-register-prompt").textContent=role==="Employee"?"موظف جديد؟":exists?"":role==="Executive"?"أول دخول للمدير؟":"تأسيس حساب الإدارة؟";
- document.getElementById("rd-register-open").textContent=role==="Employee"?"إنشاء حساب":role==="Executive"?"تسجيل المدير":"إنشاء الحساب";
- document.getElementById("rd-login-msg").textContent="";
+async function openApp(){
+ $("auth").classList.add("hidden");$("app").classList.remove("hidden");
+ $("hello").textContent="أهلاً بك، "+user.full_name;
+ const roles={employee:"بوابة الموظف",executive:"بوابة المدير التنفيذي",admin:"الإدارة العامة والتطوير"};
+ $("role-line").textContent=roles[user.role]+" · الرقم الوظيفي "+user.employee_code;
+ $("head-actions").innerHTML='<span style="font-size:13px;font-weight:900;color:#0f385a">'+escapeHtml(user.full_name)+'</span><button class="btn tiny secondary" id="logout">تسجيل الخروج</button>';
+ $("logout").onclick=logout;
+ let items=[["overview","الرئيسية"],["attendance","الحضور"],["tasks","المهام"],["leaves","الإجازات"],["projects","المشاريع"],["goals","الأهداف"],["kpis","المؤشرات"],["announcements","التعاميم"],["meetings","الاجتماعات"],["policies","السياسات"],["messages","الرسائل"],["account","حسابي"]];
+ if(user.role!=="employee")items.splice(1,0,["people","الموظفون"]);
+ if(user.role!=="employee")items.push(["governance","الحوكمة"],["risks","المخاطر"],["reports","التقارير"]);if(user.role==="admin")items.push(["audit","سجل التدقيق"]);
+ $("tabs").innerHTML=items.map(i=>'<button class="tab" data-tab="'+i[0]+'">'+i[1]+'</button>').join("");
+ $("tabs").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTo(b.dataset.tab));
+ await refresh();const dir=await api("directory");directory=dir.people||[];switchTo("overview");
 }
-function rdError(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg;}
-function rdName(name){return String(name||"").normalize("NFC").trim().replace(/\s+/g," ");}
-function rdValidName(name){return /^[\u0621-\u064A]+(?:\s+[\u0621-\u064A]+){2,}$/.test(rdName(name));}
-function rdValidPin(pin){return /^\d{5}$/.test(rdDigits(pin));}
-function rdDigits(value){return String(value||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c));}
-function rdNewCode(db){const used=new Set(db.employees.map(e=>e.code));const array=new Uint32Array(1);for(let i=0;i<150000;i++){crypto.getRandomValues(array);const code=String(10000+array[0]%90000);if(!used.has(code))return code;}throw Error("No available employee ID");}
-function rdHex(arr){return Array.from(arr).map(x=>x.toString(16).padStart(2,"0")).join("");}
-async function rdHash(password,salt){
- const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),{name:"PBKDF2"},false,["deriveBits"]);
- const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new Uint8Array(salt.match(/.{2}/g).map(x=>parseInt(x,16))),iterations:160000,hash:"SHA-256"},key,256);
- return rdHex(new Uint8Array(bits));
+async function logout(){try{await api("logout")}catch(e){}session="";user=null;localStorage.removeItem(TOKEN_KEY);$("head-actions").textContent="الإدارة والأداء المؤسسي";showAuth("login");}
+async function refresh(){data=await api("dashboard");if(user.role!=="employee"){const p=await api("list_people");people=p.people||[];}}
+function card(title,body,actions=""){return '<article class="card"><h3>'+escapeHtml(title)+'</h3>'+body+(actions?'<div class="actions">'+actions+"</div>":"")+"</article>"}
+function button(text,act,id="",extra=""){return '<button class="btn tiny '+extra+'" data-act="'+escapeHtml(act)+'" data-id="'+escapeHtml(id)+'">'+escapeHtml(text)+"</button>"}
+function empty(label="لا توجد بيانات مسجلة بعد."){return '<div class="empty">'+escapeHtml(label)+"</div>"}
+function section(title,action="",label="إضافة جديد"){return '<div class="section-head"><h2>'+escapeHtml(title)+'</h2>'+(action?button(label,action):"")+"</div>"}
+function badge(status){const names={active:"مفعّل",pending:"بانتظار الاعتماد",suspended:"موقوف",new:"جديد",doing:"قيد العمل",done:"منجز",approved:"موافق عليها",rejected:"مرفوض",planned:"مخطط",completed:"مكتمل"};return '<span class="pill '+(status==="pending"?"pending":status==="suspended"?"suspended":"")+'">'+escapeHtml(names[status]||status||"—")+"</span>"}
+function showOverview(){const tasks=data.tasks||[],leaves=data.leave||[],projects=data.projects||[],att=data.attendance||[];
+ const stats=[["المهام",tasks.length],["المشاريع",projects.length],["طلبات الإجازات",leaves.length],["سجلات الحضور",att.length]];
+ let output='<div class="grid">'+stats.map(s=>card(s[0],'<strong class="stat">'+s[1]+"</strong>")).join("")+"</div>";
+ output+='<div style="margin-top:20px" class="grid">'+card("آخر المهام",tasks.length?tasks.slice(0,4).map(t=>'<p>'+escapeHtml(t.title)+" · "+badge(t.status)+"</p>").join(""):empty())+card("المؤشرات",data.kpis.length?data.kpis.slice(0,4).map(k=>'<p>'+escapeHtml(k.label)+" · "+escapeHtml(k.actual)+" / "+escapeHtml(k.target)+"</p>").join(""):empty())+"</div>";
+ if(user.role!=="employee")output+='<p class="notice" style="margin-top:18px">يمكنك اعتماد حسابات الموظفين من قسم «الموظفون». جميع الأرقام مأخوذة من قاعدة البيانات المركزية.</p>';
+ return output;
 }
-async function rdRegister(){
- const name=rdName(document.getElementById("rd-name").value);
- const phone=rdDigits(document.getElementById("rd-phone").value).replace(/\s|-/g,"");
- const job=document.getElementById("rd-job").value.trim();
- const password=rdDigits(document.getElementById("rd-password").value);
- const selected=document.getElementById("rd-role").value;
- if(!rdValidName(name)||!/^05\d{8}$/.test(phone)||!job||!rdValidPin(password)){
-  rdError("rd-register-msg","يُشترط اسم عربي ثلاثي ورقم جوال صحيح ومسمى وظيفي ورقم مرور من خمسة أرقام.");return;
- }
- const db=getDB();
- if(selected==="Executive"&&db.executive?.passwordHash){rdError("rd-register-msg","حساب المدير موجود على هذا الجهاز. سجّل الدخول.");return;}
- if(selected==="Admin"&&db.owner?.passwordHash){rdError("rd-register-msg","حساب الإدارة موجود على هذا الجهاز. سجّل الدخول.");return;}
- const accountList=[...db.employees,db.executive,db.owner].filter(Boolean);
- if(accountList.some(e=>e.phone===phone||rdName(e.name)===name)){rdError("rd-register-msg","الاسم أو الجوال مسجل سابقًا على هذا الجهاز.");return;}
- const salt=rdHex(crypto.getRandomValues(new Uint8Array(16)));
- try{
-  const passwordHash=await rdHash(password,salt);
-  const account={name,phone,job,role:job,passwordHash,salt,pinFormat:"five",registeredAt:new Date().toISOString()};
-  let code=null;
-  if(selected==="Employee"){
-   code=rdNewCode(db);
-   let previous=null;
-   try{const old=JSON.parse(localStorage.getItem("rowwad_v6_db")||"{}");previous=(old.employees||[]).find(e=>e.phone===phone&&!["1122","3344","5566"].includes(String(e.code)));}catch(e){}
-   db.employees.push({...account,code,employeeId:code,attendanceDays:previous?.attendanceDays||0,hoursWorked:previous?.hoursWorked||0,complianceRate:previous?.complianceRate??100,status:previous?.status||"لم يتم التسجيل",checkIn:previous?.checkIn||null,checkOut:previous?.checkOut||null});
-  }else if(selected==="Executive"){
-   db.executive={...account,code:null,registered:true};
-  }else if(selected==="Admin"){
-   db.owner={...account,code:null,registered:true};
-  }
-  saveDB(db);
-  document.getElementById("rd-password").value="";
-  rdError("rd-register-msg","");
-  notify(code?"تم تسجيل حسابك ورقمك الوظيفي: "+code:"تم تسجيل حسابك على هذا الجهاز","success");
-  loginSuccess({name,phone,role:selected,code});
- }catch(e){rdError("rd-register-msg","تعذر حفظ الحساب على هذا الجهاز.");}
-}
-async function rdLogin(){
- const selected=document.getElementById("rd-role").value;
- const name=rdName(document.getElementById("rd-login-name").value);
- const password=rdDigits(document.getElementById("rd-login-password").value);
- if(!rdValidName(name)||!rdValidPin(password)){rdError("rd-login-msg","أدخل الاسم العربي الثلاثي ورقم مرور من خمسة أرقام.");return;}
- const db=getDB();
- const account=selected==="Employee"?db.employees.find(e=>rdName(e.name)===name):selected==="Executive"?db.executive:db.owner;
- if(!account||rdName(account.name)!==name||!account.passwordHash||!account.salt){rdError("rd-login-msg","لم نجد حسابًا مطابقًا على هذا الجهاز. سجّل أول مرة.");return;}
- try{
-  if(await rdHash(password,account.salt)!==account.passwordHash){rdError("rd-login-msg","الاسم أو رقم المرور غير صحيح.");return;}
-  document.getElementById("rd-login-password").value="";
-  rdError("rd-login-msg","");
-  loginSuccess({name:account.name,phone:account.phone,role:selected,code:account.code||null});
-  if(account.pinFormat!=="five")rdShowPinModal("لإكمال تحديث حسابك، اختر رقم مرور جديدًا من خمسة أرقام.");
- }catch(e){rdError("rd-login-msg","تعذر التحقق من حسابك.");}
-}
-function loginSuccess(user){
- if(!["Employee","Executive","Admin"].includes(user?.role))return;
- setSession(user);
- document.getElementById("authSection").classList.add("hidden");
- document.getElementById("viewDashboard").classList.remove("hidden");
- document.getElementById("dashWelcomeTitle").textContent="أهلاً بك، "+user.name;
- const label=user.role==="Admin"?"الإدارة العامة والتطوير":user.role==="Executive"?"المدير التنفيذي":"رقم الموظف: "+user.code+" · "+(getDB().employees.find(e=>e.code===user.code)?.role||"موظف");
- document.getElementById("dashRoleSubtitle").textContent=label+" · الحساب محفوظ على هذا المتصفح";
- document.getElementById("headerUserNav").innerHTML='<div class="flex flex-wrap items-center gap-3 bg-slate-50 rounded-xl px-3 py-2"><span class="text-xs font-bold text-navy">'+rdEscape(user.name)+'</span><button onclick="rdShowPinModal()" class="text-teal-700 font-bold text-xs">تغيير رقم المرور</button><button onclick="clearSession()" class="text-red-700 font-bold text-xs">خروج</button></div>';
- document.getElementById("enterpriseModuleNav").classList.toggle("hidden",user.role==="Employee");
- if(user.role!=="Employee"){
-  const notice=document.getElementById("rd-local-scope");
-  notice?.classList.remove("hidden");
- }
- switchView("dashboard");
-}
-function rdEscape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function quickLoginAdmin(){rdError("rd-login-msg","دخول الإدارة غير متاح دون توثيق مركزي.");}
-function performLogin(){return rdLogin();}
-function handleRegisterEmployee(){return rdRegister();}
-function handleRegisterExec(){rdError("rd-login-msg","حساب المدير يتطلب تفعيلًا آمنًا.");}
-function quickAddEmployeeModal(){notify("تحتاج إضافة الموظفين إلى نظام حسابات مركزي.","error");}
+function showPeople(){return section("حسابات الفريق")+'<div class="grid">'+(people.length?people.map(p=>card(p.full_name,'<p>'+escapeHtml(p.position)+"</p><p>الرقم الوظيفي: "+escapeHtml(p.employee_code)+"</p><p>"+badge(p.status)+" · "+escapeHtml(p.role)+"</p>",(p.status==="pending"&&p.role!=="admin"?button("اعتماد الحساب","approve",p.id,"teal"):"")+(user.role==="admin"&&p.role!=="admin"&&p.status==="active"?button("إيقاف الحساب","suspend",p.id,"secondary"):""))).join(""):empty())+"</div>"}
+function showAttendance(){const arr=data.attendance||[];return section("الحضور والانصراف","clock","تسجيل حضور / انصراف")+'<div class="grid">'+(arr.length?arr.map(a=>card("سجل الدوام",'<p>التاريخ: '+escapeHtml(a.work_date)+'</p><p>الحضور: '+escapeHtml(formatDate(a.checked_in))+'</p><p>الانصراف: '+escapeHtml(formatDate(a.checked_out))+"</p>")).join(""):empty())+"</div>"}
+function showTasks(){return section("المهام",user.role!=="employee"?"task_add":"","إسناد مهمة")+'<div class="grid">'+(data.tasks.length?data.tasks.map(t=>card(t.title,'<p>'+escapeHtml(t.description)+'</p><p>الموعد: '+escapeHtml(dateOnly(t.due_date))+"</p><p>"+badge(t.status)+"</p>",t.status!=="done"?button("بدء التنفيذ","task_doing",t.id,"secondary")+button("تم الإنجاز","task_done",t.id,"teal"):"")).join(""):empty())+"</div>"}
+function showLeaves(){return section("طلبات الإجازات","leave_add","تقديم طلب إجازة")+'<div class="grid">'+(data.leave.length?data.leave.map(l=>card("طلب إجازة",'<p>'+escapeHtml(l.starts_on)+" إلى "+escapeHtml(l.ends_on)+"</p><p>"+escapeHtml(l.reason)+"</p><p>"+badge(l.status)+"</p>",user.role!=="employee"&&l.status==="pending"?button("اعتماد","leave_approve",l.id,"teal")+button("رفض","leave_reject",l.id,"secondary"):"")).join(""):empty())+"</div>"}
+function showProjects(){return section("البرامج والمشاريع",user.role!=="employee"?"project_add":"","مشروع جديد")+'<div class="grid">'+(data.projects.length?data.projects.map(p=>card(p.name,"<p>"+escapeHtml(p.description)+"</p><p>نسبة الإنجاز: "+escapeHtml(p.completion_pct)+"%</p><p>"+badge(p.state)+"</p>")).join(""):empty())+"</div>"}
+function showKpis(){return section("مؤشرات الأداء",user.role!=="employee"?"kpi_add":"","مؤشر جديد")+'<div class="grid">'+(data.kpis.length?data.kpis.map(k=>card(k.label,'<p>المستهدف: <b>'+escapeHtml(k.target)+" "+escapeHtml(k.unit)+'</b></p><p>المتحقق: <b>'+escapeHtml(k.actual)+" "+escapeHtml(k.unit)+"</b></p>")).join(""):empty())+"</div>"}
+function showGovernance(){return section("الحوكمة والامتثال","governance_add","متطلب جديد")+'<div class="grid">'+(data.governance.length?data.governance.map(g=>card(g.name,"<p>"+badge(g.status)+"</p><p>"+escapeHtml(g.evidence||"لا توجد شواهد مضافة")+"</p>")).join(""):empty())+"</div>"}
 
-function rdPrefillPrevious(){
- const phone=rdDigits(document.getElementById("rd-phone").value).replace(/\s|-/g,"");
- if(!/^05\d{8}$/.test(phone))return;
- try{
-  const old=JSON.parse(localStorage.getItem("rowwad_v6_db")||"{}");
-  const record=(old.employees||[]).find(e=>e.phone===phone&&!["1122","3344","5566"].includes(String(e.code)));
-  if(record){
-   document.getElementById("rd-name").value=record.name||"";
-   document.getElementById("rd-job").value=record.role||"";
-   const msg=document.getElementById("rd-register-msg");
-   msg.style.color="#168b90";
-   msg.textContent="وجدنا ملفك السابق على هذا الجهاز. ستحتفظ ببياناتك المتاحة عند تفعيل الحساب الجديد.";
-  }
- }catch(e){}
+function showGoals(){return section("الأهداف الاستراتيجية",user.role!=="employee"?"goal_add":"","إضافة هدف")+'<div class="grid">'+(data.goals?.length?data.goals.map(g=>card(g.title,'<p>'+escapeHtml(g.description)+'</p><p>المستهدف: '+escapeHtml(dateOnly(g.target_date))+'</p><p>الإنجاز: '+escapeHtml(g.progress_pct)+"%</p>")).join(""):empty())+"</div>"}
+function showRisks(){return section("سجل المخاطر","risk_add","تسجيل خطر")+'<div class="grid">'+(data.risks?.length?data.risks.map(r=>card(r.title,'<p>'+escapeHtml(r.details)+'</p><p>الدرجة: '+escapeHtml(r.severity)+'</p><p>المعالجة: '+escapeHtml(r.mitigation)+'</p><p>'+badge(r.status)+"</p>")).join(""):empty())+"</div>"}
+function showMeetings(){return section("الاجتماعات ومحاضرها",user.role!=="employee"?"meeting_add":"","إضافة اجتماع")+'<div class="grid">'+(data.meetings?.length?data.meetings.map(m=>card(m.subject,'<p>التاريخ: '+escapeHtml(formatDate(m.held_on))+'</p><p>المحضر: '+escapeHtml(m.minutes)+'</p><p>القرارات: '+escapeHtml(m.decisions)+"</p>")).join(""):empty())+"</div>"}
+function showAnnouncements(){return section("التعاميم والإعلانات",user.role!=="employee"?"announcement_add":"","نشر تعميم")+'<div class="grid">'+(data.announcements?.length?data.announcements.map(a=>card(a.title,'<p>'+escapeHtml(a.body)+'</p><p class="meta">'+escapeHtml(formatDate(a.created_at))+"</p>")).join(""):empty())+"</div>"}
+function showPolicies(){return section("السياسات والإجراءات",user.role!=="employee"?"policy_add":"","إضافة سياسة")+'<div class="grid">'+(data.policies?.length?data.policies.map(p=>card(p.title,'<p>'+escapeHtml(p.content)+'</p><p>الإصدار: '+escapeHtml(p.version)+'</p><p>'+badge(p.status)+'</p>',user.role==="admin"&&p.status==="draft"?button("اعتماد السياسة","policy_approve",p.id,"teal"):"")).join(""):empty())+"</div>"}
+function showReports(){
+ const b=button("تنزيل تقرير Excel/CSV","report_csv")+" "+button("طباعة تقرير PDF","report_print");
+ const entries=[["الموظفون",people.length],["المهام",data.tasks.length],["الإجازات",data.leave.length],["الحضور",data.attendance.length],["المشاريع",data.projects.length],["المؤشرات",data.kpis.length],["المخاطر",data.risks.length],["الاجتماعات",data.meetings.length]];
+ return section("التقارير التشغيلية")+'<div class="card"><h3>تقرير مؤسسي مباشر</h3><p>ملخص من قاعدة البيانات المركزية الحالية، وليس بيانات افتراضية.</p><div class="actions">'+b+"</div></div><div class='grid' style='margin-top:16px'>"+entries.map(x=>card(x[0],'<strong class="stat">'+x[1]+"</strong>")).join("")+"</div>";
 }
-
-function rdShowPinModal(message){
- const modal=document.getElementById("rd-pin-modal");
- document.getElementById("rd-pin-help").textContent=message||"الرقم الجديد من خمسة أرقام تختارها أنت.";
- document.getElementById("rd-pin-msg").textContent="";
- document.getElementById("rd-pin-old").value="";
- document.getElementById("rd-pin-new").value="";
- modal.classList.remove("hidden");
+async function showAudit(){const r=await api("audit");$("content").innerHTML=section("سجل التدقيق الإداري")+'<div class="grid">'+(r.logs?.length?r.logs.map(a=>card(a.action,'<p>'+escapeHtml(a.object_type)+' · '+escapeHtml(a.object_id)+'</p><p class="meta">'+escapeHtml(formatDate(a.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
+function downloadCSV(){
+ const rows=[["الوحدة","الوصف","القيمة","الحالة","التاريخ"]];
+ const push=(label,list,title,value,status,date)=>list.forEach(v=>rows.push([label,v[title]||"",v[value]??"",v[status]||"",v[date]||""]));
+ push("المهام",data.tasks,"title","description","status","due_date");
+ push("الإجازات",data.leave,"reason","starts_on","status","ends_on");
+ push("المشاريع",data.projects,"name","completion_pct","state","created_at");
+ push("المؤشرات",data.kpis,"label","actual","unit","updated_at");
+ push("الأهداف",data.goals,"title","progress_pct","", "target_date");
+ push("المخاطر",data.risks,"title","severity","status","created_at");
+ push("الاجتماعات",data.meetings,"subject","minutes","", "held_on");
+ const txt="\ufeff"+rows.map(row=>row.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([txt],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="ruaad-report-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-function rdClosePinModal(){document.getElementById("rd-pin-modal").classList.add("hidden");}
-async function rdSaveNewPin(){
- const session=getSession(),db=getDB();
- const employee=session&&(session.role==="Employee"?db.employees.find(e=>e.code===session.code&&e.phone===session.phone):session.role==="Executive"?db.executive:db.owner);
- const oldPassword=rdDigits(document.getElementById("rd-pin-old").value);
- const newPin=rdDigits(document.getElementById("rd-pin-new").value);
- if(!employee||!employee.salt||!employee.passwordHash){rdError("rd-pin-msg","الحساب غير متاح.");return;}
- if(!rdValidPin(newPin)){rdError("rd-pin-msg","اختر خمسة أرقام فقط.");return;}
- if(oldPassword===newPin){rdError("rd-pin-msg","اختر رقمًا جديدًا مختلفًا.");return;}
- try{
-  const currentHash=await rdHash(oldPassword,employee.salt);
-  if(currentHash!==employee.passwordHash){rdError("rd-pin-msg","رقم المرور الحالي غير صحيح.");return;}
-  const salt=rdHex(crypto.getRandomValues(new Uint8Array(16)));
-  employee.passwordHash=await rdHash(newPin,salt);
-  employee.salt=salt;
-  employee.pinFormat="five";
-  saveDB(db);
-  rdClosePinModal();
-  notify("تم تغيير رقم المرور بنجاح.","success");
- }catch(e){rdError("rd-pin-msg","تعذر تغيير رقم المرور في هذا المتصفح.");}
+function showAccount(){return section("الملف الشخصي")+'<div class="grid">'+card(user.full_name,"<p>الرقم الوظيفي: "+escapeHtml(user.employee_code)+"</p><p>المسمى الوظيفي: "+escapeHtml(user.position)+"</p><p>الجوال: "+escapeHtml(user.phone)+"</p><p>"+badge(user.status)+"</p>",button("تغيير رقم المرور","pin_change"))+"</div>"}
+async function showMessages(){const r=await api("messages");$("content").innerHTML=section("الرسائل الداخلية","message_add","رسالة جديدة")+'<div class="grid">'+(r.messages?.length?r.messages.map(m=>card("رسالة داخلية",'<p>'+escapeHtml(m.message)+'</p><p class="meta">'+escapeHtml(formatDate(m.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
+function switchTo(tab){view=tab;$("tabs").querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ const views={overview:showOverview,people:showPeople,attendance:showAttendance,tasks:showTasks,leaves:showLeaves,projects:showProjects,goals:showGoals,kpis:showKpis,governance:showGovernance,announcements:showAnnouncements,meetings:showMeetings,policies:showPolicies,risks:showRisks,reports:showReports,account:showAccount};
+ if(tab==="messages"){showMessages().catch(e=>stateNotice(e.message,true));return}if(tab==="audit"){showAudit().catch(e=>stateNotice(e.message,true));return}
+ $("content").innerHTML=(views[tab]||showOverview)();wire()}
+function wire(){$("content").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>dispatch(b.dataset.act,b.dataset.id))}
+const forms={
+ task_add:{title:"إسناد مهمة جديدة",fields:[["title","عنوان المهمة","text"],["description","التفاصيل","textarea"],["assignee","الموظف","people"],["due_date","تاريخ الاستحقاق","date"]],action:"task_create"},
+ leave_add:{title:"طلب إجازة جديد",fields:[["starts_on","تاريخ البداية","date"],["ends_on","تاريخ النهاية","date"],["reason","السبب","textarea"]],action:"leave_create"},
+ project_add:{title:"إضافة مشروع",fields:[["name","اسم المشروع","text"],["description","الوصف","textarea"]],action:"project_create"},
+ kpi_add:{title:"مؤشر أداء",fields:[["label","اسم المؤشر","text"],["target","المستهدف","number"],["actual","المتحقق","number"],["unit","الوحدة","text"]],action:"kpi_create"},
+ governance_add:{title:"متطلب حوكمة",fields:[["name","عنوان المتطلب","text"]],action:"governance_create"},
+ goal_add:{title:"إضافة هدف استراتيجي",fields:[["title","عنوان الهدف","text"],["description","الوصف","textarea"],["target_date","التاريخ المستهدف","date"]],action:"goal_create"},
+ risk_add:{title:"إضافة خطر مؤسسي",fields:[["title","عنوان الخطر","text"],["details","وصف الخطر","textarea"],["severity","الدرجة: low أو medium أو high أو critical","text"],["mitigation","إجراء المعالجة","textarea"]],action:"risk_create"},
+ meeting_add:{title:"محضر اجتماع",fields:[["subject","موضوع الاجتماع","text"],["held_on","موعد الاجتماع","datetime-local"],["minutes","المحضر","textarea"],["decisions","القرارات","textarea"]],action:"meeting_create"},
+ announcement_add:{title:"نشر تعميم",fields:[["title","العنوان","text"],["body","التفاصيل","textarea"]],action:"announcement_create"},
+ policy_add:{title:"سياسة جديدة",fields:[["title","عنوان السياسة","text"],["content","النص","textarea"],["version","رقم الإصدار","text"]],action:"policy_create"},
+ message_add:{title:"إرسال رسالة",fields:[["recipient_id","المرسل إليه","people"],["message","الرسالة","textarea"]],action:"message_send"},
+ pin_change:{title:"تغيير رقم المرور",fields:[["old_pin","الرقم الحالي","password"],["new_pin","الرقم الجديد (خمسة أرقام)","password"]],action:"change_pin"}
+};
+let currentForm=null;
+function openForm(key){currentForm=forms[key];$("dialog-title").textContent=currentForm.title;$("dialog-error").textContent="";
+ $("dialog-fields").innerHTML=currentForm.fields.map(f=>'<label class="field"><span>'+escapeHtml(f[1])+'</span>'+
+ (f[2]==="people"?'<select data-field="'+f[0]+'"><option value="">اختر الموظف</option>'+(people.length?people.filter(p=>p.status==="active"):directory).map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.full_name)+"</option>").join("")+"</select>":f[2]==="textarea"?'<textarea data-field="'+f[0]+'"></textarea>':'<input data-field="'+f[0]+'" type="'+f[2]+'" '+(f[2]==="password"?'inputmode="numeric" maxlength="5"':'')+'>')+"</label>").join("");
+ $("dialog-back").classList.remove("hidden");
 }
-
-window.addEventListener("DOMContentLoaded",rdRoleChanged);
-</script>
-
-</body>
-</html>
+async function saveForm(){const btn=$("dialog-submit");submitBusy(btn,true);$("dialog-error").textContent="";
+ try{const payload={};$("dialog-fields").querySelectorAll("[data-field]").forEach(e=>payload[e.dataset.field]=e.value);
+ const r=await api(currentForm.action,payload);$("dialog-back").classList.add("hidden");stateNotice(r.message||"تم الحفظ بنجاح");
+ if(r.logout){await logout();return}await refresh();switchTo(view)}
+ catch(e){$("dialog-error").textContent=e.message}finally{submitBusy(btn,false)}}
+async function dispatch(action,id){try{
+ if(forms[action]){openForm(action);return}
+ if(action==="clock"){const r=await api("attendance");stateNotice(r.message)}
+ if(action==="report_csv"){downloadCSV();return}if(action==="report_print"){window.print();return}if(action==="policy_approve")await api("policy_approve",{id});if(action==="approve"||action==="suspend")await api(action,{id});
+ if(action==="task_done"||action==="task_doing")await api("task_status",{id,status:action==="task_done"?"done":"doing"});
+ if(action==="leave_approve"||action==="leave_reject")await api("leave_decide",{id,status:action==="leave_approve"?"approved":"rejected"});
+ await refresh();switchTo(view)
+ }catch(e){stateNotice(e.message,true)}}
+$("login-go").onclick=doLogin;$("register-go").onclick=doRegister;$("owner-create").onclick=makeOwner;
+$("go-register").onclick=()=>showAuth("register");$("go-owner").onclick=()=>showAuth("owner");
+document.querySelectorAll(".back-login").forEach(b=>b.onclick=()=>showAuth("login"));
+$("dialog-cancel").onclick=()=>$("dialog-back").classList.add("hidden");$("dialog-submit").onclick=saveForm;
+$("login-pin").onkeydown=e=>{if(e.key==="Enter")doLogin()};
+(async()=>{readOwnerHash();if(!session)return;try{const r=await api("me");user=r.user;await openApp()}catch(e){session="";localStorage.removeItem(TOKEN_KEY);showAuth()}})();
+</script></body></html>
