@@ -55,30 +55,181 @@ h2{font-size:29px;color:var(--ink);font-weight:900;margin:0 0 5px}
 .footer{text-align:center;font-size:12px;color:#708592;padding:0 20px 30px}
 @media(max-width:850px){.auth-layout{grid-template-columns:1fr;min-height:0}.brand-panel{min-height:235px;padding:23px 28px;gap:18px}.brand-panel h1{font-size:26px}.brand-panel p{font-size:13px}.brand-card{max-width:290px;padding:7px 15px;border-radius:14px}.brand-card img{height:80px}.form-panel{padding:30px 25px 35px}main{padding:17px 13px 44px}.head-inner{justify-content:center;padding:9px 12px}.logo{width:min(310px,88vw);height:95px;object-position:center}.head-actions{justify-content:center}.dashboard-head{padding:22px}.dashboard-head h1{font-size:24px}.dashboard-head img{width:230px;height:80px}}
 @media(max-width:360px){.form-panel{padding:26px 19px}.brand-panel{padding:19px}.logo{height:86px}}
-</style></head>
+</style>
+<style id="ruaad-premium-v8">
+:root{--navy:#09283d;--navy2:#103f58;--mint:#39d7c5;--teal-deep:#108c91;--pearl:#f3f8f8;--gold:#d9b078;--text:#112c40}
+html{scroll-behavior:smooth}body{background:#f2f7f8!important;color:var(--text)!important;overflow-x:hidden}
+header{background:#ffffffed!important;border-bottom:1px solid #dce7e9!important;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10;box-shadow:0 7px 24px #082c4210!important}
+header:before{content:"";position:absolute;right:0;left:0;top:0;height:4px;background:linear-gradient(90deg,#c8a66b 0%,#15aaac 50%,#0c334a 100%)}
+.head-inner{max-width:1480px!important;min-height:114px!important;padding:12px 32px!important}
+.head-inner .logo{width:clamp(315px,33vw,490px)!important;height:102px!important;object-fit:contain!important;object-position:right center!important}
+.head-actions{gap:14px!important}.head-actions>span{font-weight:800!important}
+#auth{max-width:1230px!important;min-height:660px!important;margin:32px auto!important;border-radius:30px!important;box-shadow:0 40px 120px #10374e29!important;border:1px solid #d8e6e9!important;grid-template-columns:.98fr 1.02fr!important}
+main{max-width:1500px!important;padding:30px 34px 50px!important}
+.brand-panel{padding:52px!important;overflow:hidden;background:linear-gradient(145deg,#071f32 6%,#103f58 58%,#08646e 145%)!important}
+.brand-panel:before{width:600px!important;height:600px!important;right:-250px!important;left:auto!important;top:-290px!important;border:90px solid #2ad0c617!important}
+.brand-panel:after{content:"";pointer-events:none;position:absolute;bottom:-125px;left:-110px;width:365px;height:365px;border:1px solid #b5e3df29;border-radius:50%;box-shadow:0 0 0 60px #6ed5d408,0 0 0 140px #6ed5d406}
+.brand-panel h1{font-size:clamp(43px,4vw,62px)!important;line-height:1.2!important;letter-spacing:-1.5px!important;position:relative}
+.brand-panel h1 em{font-style:normal;color:#71e7d3}
+.brand-panel .smallcaps{color:#79e8da!important;letter-spacing:1px;font-size:12px!important}
+.brand-card{max-width:480px!important;background:#fff!important;padding:19px 27px!important;border:1px solid #d9e5e9;border-radius:22px!important;box-shadow:0 22px 60px #031d34a8!important;position:relative;z-index:1}
+.brand-card img{height:145px!important;object-fit:contain!important}
+.brand-panel p{color:#deeeef!important;font-size:17px!important;line-height:1.85!important;max-width:420px}
+.premium-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:26px;position:relative;z-index:1}
+.premium-highlights span{border:1px solid #aee8e440;background:#ffffff0c;backdrop-filter:blur(12px);border-radius:12px;padding:12px 8px;text-align:center;font-size:12px;font-weight:800;color:#d8f6f3}
+.brand-panel .brand-foot{font-size:11px;color:#a0c7cb;letter-spacing:.1px}
+.form-panel{padding:50px clamp(30px,5vw,78px)!important}
+.form-panel h2{font-size:34px!important;letter-spacing:-1px!important;margin-bottom:8px!important}
+.form-panel .sub{line-height:1.8;font-weight:500!important;max-width:460px}
+.form-panel .smallcaps{font-size:13px!important;letter-spacing:.4px!important}
+.field{font-size:14px!important}.field span{font-weight:900!important}
+.field input,.field select,.field textarea{min-height:54px!important;border-radius:13px!important;background:#f7fafb!important;border-color:#d4e1e6!important;transition:all .2s ease}
+.field input:focus,.field select:focus,.field textarea:focus{background:white!important;border-color:#089e9d!important;box-shadow:0 0 0 4px #0eb6ab21!important}
+.field input::placeholder{color:#9aadb6}
+.btn{border-radius:13px!important;font-weight:900!important;min-height:44px;background:linear-gradient(118deg,#0b4257,#09293e)!important;box-shadow:0 13px 26px #0e385424!important}
+.btn.teal{background:linear-gradient(100deg,#159e9a,#07877f)!important;box-shadow:0 13px 24px #159e9a22!important}
+.btn.secondary{background:#fff!important;color:#143e50!important;box-shadow:none!important;border-color:#d9e5e9!important}
+.btn:focus-visible,.tab:focus-visible,.auth-foot button:focus-visible{outline:3px solid #18bbae;outline-offset:2px}
+.auth-foot button{color:#117f89!important}
+.credential-info{background:linear-gradient(112deg,#f2faf9,#e9f3f5);padding:13px 16px;border-radius:12px;border:1px solid #d3e7e5;font-size:12px;color:#3e6b73;line-height:1.75;margin:8px 0 17px}
+.role-privacy{color:#486679;font-size:12px;display:flex;align-items:flex-start;gap:8px;margin:4px 0 18px;line-height:1.7}
+.role-privacy:before{content:"◆";color:#149f9c;flex:none}
+.register-steps{display:flex;align-items:center;gap:12px;margin:5px 0 24px}
+.register-steps span{display:flex;align-items:center;gap:7px;color:#7d929a;font-size:12px;font-weight:800}
+.register-steps b{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e9f1f3;color:#2f7983}
+.register-steps .current b{background:#117e85;color:#fff}
+.receipt{padding:30px;background:linear-gradient(150deg,#f7fbfc,#eaf7f6);border:1px solid #bfdedc;border-radius:20px;text-align:center;position:relative}
+.receipt-code{font-family:ui-monospace,monospace;font-size:clamp(34px,6vw,53px);font-weight:900;letter-spacing:8px;direction:ltr;color:#0d4b60;margin:17px 0 10px}
+.receipt .receipt-emblem{display:grid;place-items:center;margin:0 auto 15px;width:55px;height:55px;border-radius:18px;color:#078e8e;background:#d7f2ed;font-size:26px}
+.notice{border-radius:13px!important}
+#app{max-width:1450px;margin:auto;animation:softEnter .45s ease both}
+@keyframes softEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.workspace-layout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:26px;align-items:start}
+.workspace-sidebar{position:sticky;top:137px;background:#fff;border:1px solid #dce7eb;border-radius:24px;padding:22px 13px;box-shadow:0 9px 25px #163a4b0b;min-height:500px}
+.sidebar-top{border-bottom:1px solid #e9eff2;padding:8px 14px 19px;margin-bottom:13px}
+.sidebar-top .small-label{font-size:11px;color:#84999f;font-weight:900;letter-spacing:1px}
+.sidebar-top strong{font-size:22px;color:#133c50;font-weight:900;display:block;margin:6px 0 0}
+.sidebar-profile{display:flex;align-items:center;gap:10px;background:#eaf6f6;border-radius:13px;padding:11px;margin-top:13px}
+.profile-avatar{display:grid;place-items:center;background:linear-gradient(145deg,#087e83,#13475c);color:#fff;font-weight:900;width:40px;height:40px;border-radius:12px;flex:none}
+.sidebar-profile span{display:block;font-size:11px;color:#63838b;margin-top:4px}
+#tabs{padding:0!important;display:flex!important;flex-direction:column;align-items:stretch!important;gap:4px!important;overflow:visible!important}
+#tabs .tab{text-align:right;background:transparent!important;border:0!important;border-radius:12px!important;padding:12px 14px!important;display:flex;align-items:center;gap:12px;color:#536f7e!important;font-size:14px;box-shadow:none!important;transition:all .18s}
+#tabs .tab:hover{background:#edf6f7!important;color:#115569!important}
+#tabs .tab.active{background:linear-gradient(105deg,#0d4055,#0a3449)!important;color:white!important;box-shadow:0 8px 20px #153e4d20!important}
+#tabs .tab .nav-icon{width:22px;font-size:18px;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+#tabs .tab .nav-icon svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.workspace-main{min-width:0}
+.dashboard-head{background:linear-gradient(112deg,#082f48,#13546a)!important;padding:29px 35px!important;border-radius:23px!important;position:relative;isolation:isolate;overflow:hidden;box-shadow:0 18px 45px #0e445631!important}
+.dashboard-head:before{content:"";position:absolute;z-index:-1;left:-70px;bottom:-150px;width:390px;height:390px;border:1px solid #97e5e129;border-radius:50%;box-shadow:0 0 0 70px #9ce1da0a}
+.dashboard-head:after{content:"";position:absolute;z-index:-1;right:24%;top:-150px;width:240px;height:240px;border:60px solid #2bb8ba10;border-radius:50%}
+.dashboard-head h1{font-size:clamp(23px,3vw,32px)!important;color:#fff;line-height:1.4}
+.dashboard-head p{font-size:13px;color:#c6e4e6!important;line-height:1.8}
+.dashboard-head img{background:#fff!important;border-radius:13px!important;padding:7px 10px!important;width:255px!important;height:93px!important;object-fit:contain;box-shadow:0 15px 27px #001b2826}
+#app-note{margin:16px 0}
+#content{margin-top:23px;min-width:0}
+#content .grid{gap:16px!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+#content .card{position:relative;border-radius:20px!important;border:1px solid #e1e9ed!important;padding:24px!important;box-shadow:0 9px 27px #0d39520b!important;transition:box-shadow .2s,transform .2s}
+#content .card:hover{box-shadow:0 16px 37px #0d39561a!important;transform:translateY(-2px)}
+#content .card h3{font-size:16px!important;color:#15445a!important;font-weight:900!important}
+#content .card p{font-size:13px!important;line-height:1.85}
+#content .stat{font-size:34px!important;color:#0d475b!important}
+.stat-card{min-height:160px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.stat-card:after{content:"";position:absolute;height:112px;width:112px;left:-39px;bottom:-51px;border-radius:50%;background:#d5f2eb57}
+.stat-card .stat-icon{display:grid;place-items:center;width:41px;height:41px;border-radius:13px;background:#dff4f1;color:#11888c;font-size:19px}
+.stat-card h3{margin:0!important;color:#587284!important;font-weight:800!important}
+.overview-wrap{display:flex;flex-direction:column;gap:21px}
+.section-overline{color:#158a8d;font-size:12px;font-weight:900;letter-spacing:.5px}
+.section-title{font-size:22px;color:#123d53;font-weight:900;margin:6px 0 0}
+.today-hero{border-radius:23px;background:linear-gradient(115deg,#0b3348,#126b6c);color:#fff;padding:26px;display:flex;align-items:center;gap:22px;justify-content:space-between;position:relative;overflow:hidden}
+.today-hero h3{font-size:23px;margin:0 0 6px;color:#fff!important}
+.today-hero p{color:#c9ebe7!important;max-width:570px}
+.today-hero .hero-action{background:#fff!important;color:#12546a!important;box-shadow:none!important;white-space:nowrap}
+.finger-panel{background:linear-gradient(130deg,#0c344d,#106575);color:#fff;padding:34px;border-radius:24px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:25px;align-items:center;overflow:hidden;position:relative;box-shadow:0 18px 44px #0a45552b}
+.finger-panel:after{content:"";position:absolute;left:-110px;top:-180px;width:390px;height:390px;border-radius:50%;border:1px solid #8ae4df29}
+.fingerprint-tap{z-index:1;position:relative;display:grid;place-items:center;width:165px;height:165px;border-radius:50%;border:1px solid #74ddd8a8;background:#e2ffff10;box-shadow:0 0 0 10px #ccffff09,0 0 0 24px #ccffff09;cursor:pointer;transition:all .2s}
+.fingerprint-tap:hover{transform:scale(1.045);box-shadow:0 0 0 14px #ccffff12,0 0 0 28px #ccffff0a}
+.fingerprint-tap svg{width:80px;height:80px;stroke:#9af3db;fill:none;stroke-width:1.8;stroke-linecap:round}
+.finger-panel h3{font-size:26px;color:white;margin:0 0 10px}.finger-panel p{color:#d4f4ed;font-size:13px;line-height:1.8;margin:0 0 17px}
+.finger-panel .btn{background:#fff!important;color:#0a5264!important;box-shadow:none!important}
+.finger-panel .btn.secondary{background:transparent!important;border:1px solid #a5dfdf!important;color:white!important}
+.finger-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.device-chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;border-radius:50px;padding:7px 12px;background:#e3f8f3;color:#117d7b}
+.identity-plate{background:linear-gradient(130deg,#0e435b,#09283b);border-radius:21px;padding:26px 29px;position:relative;overflow:hidden;color:#fff}
+.identity-plate:after{content:"";position:absolute;left:-30px;top:-55px;width:230px;height:230px;border-radius:50%;border:44px solid #9ff0ec0e}
+.identity-plate .id{font-family:ui-monospace,monospace;font-size:46px;letter-spacing:8px;font-weight:900;direction:ltr;display:inline-block}
+.identity-plate .label{font-size:13px;color:#aee0e0;font-weight:800}
+.identity-plate .btn{background:#ffffff!important;color:#164257!important}
+#content .section-head{margin-bottom:16px}
+#content .section-head h2{font-size:23px}
+#content .pill{padding:6px 12px}
+.empty{border-radius:18px!important;background:#fff!important;border:1px dashed #c8dce0!important;padding:36px!important}
+.footer{color:#7e959f!important;font-size:12px!important}
+.modal-back{backdrop-filter:blur(8px);background:#071f32b6}
+.modal{border-radius:24px!important;box-shadow:0 32px 80px #051c2966}
+.toast{left:20px;bottom:20px;border-radius:15px}
+@media(max-width:1060px){.workspace-layout{grid-template-columns:230px minmax(0,1fr);gap:16px}.workspace-sidebar{padding:17px 9px}.form-panel{padding:34px!important}.brand-panel{padding:36px!important}}
+@media(max-width:840px){
+ .head-inner{min-height:auto!important;padding:10px 14px!important;gap:8px!important;justify-content:center!important}
+ .head-inner .logo{width:min(360px,91vw)!important;height:105px!important;object-position:center!important}
+ .head-actions{justify-content:center;width:100%;padding-bottom:7px}
+ main{padding:17px 12px 35px!important}
+ #auth{display:flex!important;flex-direction:column;min-height:0!important;margin:10px auto!important;border-radius:23px!important}
+ .brand-panel{padding:23px 25px!important;min-height:250px!important;gap:20px}
+ .brand-card{max-width:280px!important;padding:9px 15px!important;border-radius:15px!important}
+ .brand-card img{height:88px!important}
+ .brand-panel h1{font-size:29px!important;letter-spacing:0!important}
+ .brand-panel p{font-size:12px!important}
+ .premium-highlights{display:none}
+ .form-panel{padding:32px 24px 35px!important}
+ .form-panel h2{font-size:29px!important}
+ .workspace-layout{display:flex;flex-direction:column;gap:0}
+ .workspace-sidebar{position:sticky;top:0;width:100%;min-height:0;padding:0 0 4px;background:transparent;border:0;border-radius:0;box-shadow:none;z-index:4}
+ .sidebar-top{display:none}
+ #tabs{flex-direction:row!important;gap:7px!important;overflow-x:auto!important;align-items:center!important;padding:10px 2px 15px!important;scrollbar-width:none}
+ #tabs::-webkit-scrollbar{display:none}
+ #tabs .tab{flex:none;padding:10px 13px!important;font-size:12px;gap:7px;white-space:nowrap;background:white!important;border:1px solid #d8e5e7!important;box-shadow:0 4px 12px #0d3f510a!important}
+ #tabs .tab.active{border-color:#0e4056!important}
+ #tabs .tab .nav-icon svg{width:17px;height:17px}
+ .workspace-main{width:100%}
+ .dashboard-head{padding:20px!important}
+ .dashboard-head img{width:205px!important;height:73px!important}
+ .dashboard-head h1{font-size:22px!important}
+ .finger-panel{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 20px;gap:20px}
+ .fingerprint-tap{width:138px;height:138px}
+ .fingerprint-tap svg{width:72px;height:72px}
+ .finger-actions{justify-content:center}
+ .today-hero{flex-wrap:wrap;padding:24px}
+ .today-hero h3{font-size:21px}
+}
+@media(max-width:420px){.head-inner .logo{width:94vw!important;height:96px!important}.form-panel{padding:29px 18px 34px!important}.brand-panel{padding:21px!important}.brand-panel h1{font-size:25px!important}.dashboard-head img{width:185px!important}.identity-plate .id{font-size:36px;letter-spacing:5px}.finger-panel .btn{font-size:12px;padding:12px}.receipt-code{letter-spacing:4px}}
+@media print{header,.workspace-sidebar,.head-actions,.btn,.tabs,#dialog-back{display:none!important}.workspace-layout{display:block}.card{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <body>
-<header><div class="head-inner"><img class="logo" src="./logo.svg" alt="شعار جمعية رواد العطاء للتنمية الذاتية"><div class="head-actions" id="head-actions"><span style="font-size:13px;font-weight:800;color:#557180">الإدارة والأداء المؤسسي</span></div></div></header>
+<header><div class="head-inner"><img class="logo" src="./logo.svg" alt="شعار جمعية رواد العطاء للتنمية الذاتية"><div class="head-actions" id="head-actions"><span style="font-size:13px;font-weight:800;color:#557180">منظومة روّاد المؤسسية</span><span class="device-chip" style="background:#eaf9f5;font-size:11px">● اتصال آمن</span></div></div></header>
 <main>
 <section id="auth" class="auth-layout">
-<div class="brand-panel"><div><p class="smallcaps">الهوية المؤسسية</p><div class="brand-card"><img src="./logo.svg" alt="شعار جمعية رواد العطاء"></div></div><div><h1>روّاد<br>للإدارة والأداء المؤسسي</h1><p>بوابة واحدة. منظومة عمل متكاملة.</p></div><div style="font-size:12px;color:#9cc6d4">جمعية رواد العطاء للتنمية الذاتية</div></div>
+<div class="brand-panel"><div><p class="smallcaps">RUAAD  |  INSTITUTIONAL CLOUD</p><div class="brand-card"><img src="./logo.svg" alt="شعار جمعية رواد العطاء"></div></div><div><p class="smallcaps" style="margin-top:24px">مساحة العمل المؤسسية</p><h1>مستقبل الإدارة<br><em>يبدأ من روّاد.</em></h1><p>أداء منضبط. فريق متصل. قرارات بثقة.</p><div class="premium-highlights"><span>الهوية والصلاحيات</span><span>الحضور الذكي</span><span>الأداء والحوكمة</span></div></div><div class="brand-foot">جمعية رواد العطاء للتنمية الذاتية • ترخيص 1000617200</div></div>
 <div class="form-panel">
 <div id="login-box"><div class="smallcaps" style="color:#098f93">أهلاً بك في روّاد</div><h2>تسجيل الدخول</h2><p class="sub">اختر بوابتك للدخول إلى حسابك.</p>
 <label class="field"><span>البوابة</span><select id="login-role"><option value="employee">بوابة الموظف</option><option value="executive">المدير التنفيذي</option><option value="admin">الإدارة العامة والتطوير</option></select></label>
-<label class="field"><span>الاسم الثلاثي</span><input type="text" id="login-name" autocomplete="username" placeholder="اسمك الثلاثي المسجل"></label>
-<label class="field"><span>رقم المرور (خمسة أرقام)</span><input id="login-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="current-password" placeholder="•••••"></label>
+<label class="field"><span>رقم المستخدم (٥ أرقام)</span><input type="text" id="login-name" autocomplete="username" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="الرقم الوظيفي الخاص بك" dir="ltr" style="text-align:center;letter-spacing:6px;font-weight:900;font-size:19px"></label>
+<label class="field"><span>رقم المرور الشخصي (٥ أرقام)</span><input id="login-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="current-password" placeholder="•••••" dir="ltr" style="text-align:center;letter-spacing:6px;font-weight:900;font-size:19px"></label><div id="role-privacy" class="role-privacy">رقم المستخدم يصدر تلقائيًا بعد التسجيل، ولا تظهر صلاحيات الإدارة إلا للحسابات المعتمدة.</div>
 <button class="btn" style="width:100%" id="login-go">دخول للمنصة</button><p id="login-error" class="error" role="status"></p>
 <div class="auth-foot">أول مرة؟ <button id="go-register">تسجيل حساب جديد</button></div>
 <div id="owner-entry" class="auth-foot hidden"><button id="go-owner">تفعيل حساب الإدارة العامة</button></div>
 </div>
-<div id="register-box" class="hidden"><h2>إنشاء الحساب</h2><p class="sub">تُحفظ بياناتك مركزيًا، ويعتمد الحساب بعد مراجعة الإدارة.</p>
+<div id="register-box" class="hidden"><div class="register-steps"><span class="current"><b>1</b>البيانات</span><span><b>2</b>رقم المستخدم</span><span><b>3</b>اعتماد الحساب</span></div><h2>انضم إلى فريق روّاد</h2><p class="sub">سجل بياناتك لمرة واحدة. سيصدر لك رقم وظيفي خاص بك من خمسة أرقام.</p>
 <label class="field"><span>نوع الحساب</span><select id="register-role"><option value="employee">موظف</option><option value="executive">المدير التنفيذي</option></select></label>
 <label class="field"><span>الاسم العربي الثلاثي</span><input id="register-name" maxlength="150" placeholder="الاسم الأول، اسم الأب، اسم العائلة"></label>
 <label class="field"><span>رقم الجوال</span><input id="register-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
 <label class="field"><span>المسمى الوظيفي</span><input id="register-position" placeholder="المسمى الوظيفي"></label>
 <label class="field"><span>اختر رقم المرور (٥ أرقام)</span><input id="register-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="new-password" placeholder="•••••"></label>
-<button class="btn teal" style="width:100%" id="register-go">إرسال التسجيل</button><p class="error" id="register-error"></p>
+<div class="credential-info">الاسم الثلاثي إلزامي، ورقم المرور تختاره أنت. بعد التسجيل يظهر رقم وظيفي خاص بك تستخدمه في كل دخول.</div><button class="btn teal" style="width:100%" id="register-go">إنشاء الحساب وإصدار رقمي</button><p class="error" id="register-error"></p>
 <div class="auth-foot"><button class="back-login">العودة لتسجيل الدخول</button></div>
 </div>
+<div id="receipt-box" class="hidden"><div class="receipt"><div class="receipt-emblem">✓</div><h2>تم إصدار رقمك الوظيفي</h2><p class="sub" style="margin:12px auto">هذا رقم المستخدم الخاص بك. احتفظ به مع رقم مرورك للدخول بعد اعتماد حسابك.</p><div class="receipt-code" id="issued-code">00000</div><div class="notice warning">الحساب قيد مراجعة الإدارة العامة. لا يمكن الدخول قبل الاعتماد.</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:19px"><button class="btn secondary" id="copy-issued">نسخ الرقم</button><button class="btn teal" id="receipt-login">العودة للدخول</button></div></div></div>
 <div id="owner-box" class="hidden"><h2>تفعيل الإدارة العامة</h2><p class="sub">تأسيس الحساب الإداري الخاص بمالك المنصة.</p>
 <div class="notice warning" style="margin-bottom:15px">لا يُفتح هذا الحساب إلا برابط تفعيل شخصي لمرة واحدة، حفاظًا على صلاحيات الإدارة.</div>
 <label class="field"><span>الاسم العربي الثلاثي</span><input id="owner-name" placeholder="الاسم الثلاثي"></label>
@@ -88,10 +239,7 @@ h2{font-size:29px;color:var(--ink);font-weight:900;margin:0 0 5px}
 <p class="error" id="owner-error"></p><div class="auth-foot"><button class="back-login">عودة للدخول</button></div>
 </div>
 </div></section>
-<section id="app" class="hidden">
-<div class="dashboard-head"><div><h1 id="hello">مرحبًا</h1><p id="role-line"></p></div><img src="./logo.svg" alt="هوية الجمعية"></div>
-<div id="app-note" class="notice hidden" style="margin-top:15px"></div><nav class="tabs" id="tabs"></nav><div id="content"></div>
-</section>
+<section id="app" class="hidden"><div class="workspace-layout"><aside class="workspace-sidebar"><div class="sidebar-top"><span class="small-label">منصة روّاد</span><strong>مساحة العمل</strong><div class="sidebar-profile"><div class="profile-avatar">ر</div><div><b id="side-name" style="font-size:13px">المستخدم</b><span id="side-role">الملف المؤسسي</span></div></div></div><nav class="tabs" id="tabs" aria-label="التنقل بين الوحدات"></nav></aside><div class="workspace-main"><div class="dashboard-head"><div><span class="smallcaps" style="color:#72ebd2">RUAAD WORKSPACE</span><h1 id="hello">مرحبًا</h1><p id="role-line"></p><p id="dash-date" style="font-size:11px;margin-top:10px"></p></div><img src="./logo.svg" alt="هوية الجمعية"></div><div id="app-note" class="notice hidden" style="margin-top:15px"></div><div id="content"></div></div></div></section>
 </main>
 <div id="dialog-back" class="modal-back hidden"><div class="modal"><h2 id="dialog-title">إجراء جديد</h2><div id="dialog-fields"></div><p class="error" id="dialog-error"></p><div class="actions" style="display:flex;gap:10px"><button class="btn teal" id="dialog-submit">حفظ</button><button class="btn secondary" id="dialog-cancel">إلغاء</button></div></div></div>
 <div id="toast" class="toast hidden"></div><footer class="footer">جمعية رواد العطاء للتنمية الذاتية • ترخيص 1000617200</footer>
