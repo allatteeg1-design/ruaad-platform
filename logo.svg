@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
 <title id="title">شعار جمعية رواد العطاء للتنمية الذاتية</title><desc id="desc">الهوية المؤسسية الرسمية باللون الكحلي والفيروزي ورقم الترخيص 1000617200</desc>
-<g transform="translate(850 38)">
-  <path fill="#125983" d="M97 16 L140 61 L114 91 L76 54 L46 82 L0 39 L39 2 L70 29 Z" />
-  <path fill="#125983" d="M219 38 L264 75 L166 181 Q155 194 144 182 L112 149 L155 104 L170 123 Z"/>
-  <path fill="#40BCBD" d="M26 139 L59 105 L93 137 L132 94 L180 139 L134 187 L103 159 L83 182 L121 215 L151 180 L193 223 L124 287 L72 237 L0 168 Z" />
-  <path fill="#125983" d="M38 261 L75 224 L125 273 L155 245 L195 287 L125 355 L91 320 Z"/>
+<g transform="translate(847 9) scale(.76 .73)">
+<path fill="#145B83" d="M301 353 L262 318 L165 415 L161 415 L97 356 L67 386 L63 398 L162 491 L166 491 Z"/>
+<path fill="#145B83" d="M258 29 L226 60 L225 68 L232 76 L233 84 L221 98 L157 44 L124 82 L125 91 L216 175 L223 173 L318 76 Z"/>
+<path fill="#145B83" d="M383 64 L249 197 L250 207 L282 237 L423 97 Z"/>
+<path fill="#40BCBD" d="M43 181 L10 220 L160 363 L167 360 L261 264 L154 165 L119 201 L126 238 L121 250 L51 182 Z"/>
 </g>
 <line x1="822" y1="64" x2="822" y2="338" stroke="#175D85" stroke-width="3"/>
 <g fill="#145B83" font-family="Cairo,Tajawal,Arial,sans-serif" text-anchor="middle">
