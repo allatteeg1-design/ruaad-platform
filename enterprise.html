@@ -68,7 +68,7 @@ h2{font-size:29px;color:var(--ink);font-weight:900;margin:0 0 5px}
 <label class="field"><span>رقم المرور (خمسة أرقام)</span><input id="login-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="current-password" placeholder="•••••"></label>
 <button class="btn" style="width:100%" id="login-go">دخول للمنصة</button><p id="login-error" class="error" role="status"></p>
 <div class="auth-foot">أول مرة؟ <button id="go-register">تسجيل حساب جديد</button></div>
-<div class="auth-foot"><button id="go-owner">تفعيل حساب الإدارة العامة</button></div>
+<div id="owner-entry" class="auth-foot hidden"><button id="go-owner">تفعيل حساب الإدارة العامة</button></div>
 </div>
 <div id="register-box" class="hidden"><h2>إنشاء الحساب</h2><p class="sub">تُحفظ بياناتك مركزيًا، ويعتمد الحساب بعد مراجعة الإدارة.</p>
 <label class="field"><span>نوع الحساب</span><select id="register-role"><option value="employee">موظف</option><option value="executive">المدير التنفيذي</option></select></label>
@@ -79,15 +79,12 @@ h2{font-size:29px;color:var(--ink);font-weight:900;margin:0 0 5px}
 <button class="btn teal" style="width:100%" id="register-go">إرسال التسجيل</button><p class="error" id="register-error"></p>
 <div class="auth-foot"><button class="back-login">العودة لتسجيل الدخول</button></div>
 </div>
-<div id="owner-box" class="hidden"><h2>تفعيل حساب الإدارة العامة</h2><p class="sub">للمالك فقط، بعد إثبات ملكية البريد الإلكتروني.</p>
-<div class="notice warning" style="margin-bottom:15px">هذه الخطوة مطلوبة مرة واحدة لتأمين صلاحيات المنصة. لا يُمنح أي زائر صلاحية الإدارة تلقائيًا.</div>
-<label class="field"><span>البريد الإلكتروني للمالك</span><input id="owner-email" type="email" autocomplete="email" placeholder="البريد الإلكتروني المرتبط بالإدارة"></label>
-<button id="owner-send-email" class="btn secondary" style="width:100%">إرسال رابط إثبات الملكية</button>
-<p class="sub" style="margin-top:12px">بعد فتح رابط التحقق من البريد، عُد إلى هذه الصفحة لإكمال البيانات.</p>
-<label class="field"><span>اسم المالك الثلاثي</span><input id="owner-name" placeholder="الاسم العربي الثلاثي"></label>
+<div id="owner-box" class="hidden"><h2>تفعيل الإدارة العامة</h2><p class="sub">تأسيس الحساب الإداري الخاص بمالك المنصة.</p>
+<div class="notice warning" style="margin-bottom:15px">لا يُفتح هذا الحساب إلا برابط تفعيل شخصي لمرة واحدة، حفاظًا على صلاحيات الإدارة.</div>
+<label class="field"><span>الاسم العربي الثلاثي</span><input id="owner-name" placeholder="الاسم الثلاثي"></label>
 <label class="field"><span>رقم الجوال</span><input id="owner-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
-<label class="field"><span>رقم مرور الإدارة (٥ أرقام)</span><input id="owner-pin" type="password" inputmode="numeric" maxlength="5" placeholder="•••••"></label>
-<button class="btn" style="width:100%" id="owner-create">تأكيد الملكية وتأسيس الإدارة</button>
+<label class="field"><span>اختر رقم مرور الإدارة (٥ أرقام)</span><input id="owner-pin" type="password" inputmode="numeric" maxlength="5" placeholder="•••••"></label>
+<button class="btn" style="width:100%" id="owner-create">تأسيس حساب الإدارة العامة</button>
 <p class="error" id="owner-error"></p><div class="auth-foot"><button class="back-login">عودة للدخول</button></div>
 </div>
 </div></section>
@@ -104,7 +101,7 @@ const API="https://opvdsufmccqaxhfarxov.supabase.co/functions/v1/ruaad-api";
 const AUTH="https://opvdsufmccqaxhfarxov.supabase.co/auth/v1";
 const KEY="sb_publishable_vI8ZchdfeTBQlkiOpdxPAg_e5Ij-IS5";
 const TOKEN_KEY="ruaad_session_central_v1";
-let session=localStorage.getItem(TOKEN_KEY)||"",user=null,data={},people=[],view="overview",ownerToken="";
+let session=localStorage.getItem(TOKEN_KEY)||"",user=null,data={},people=[],directory=[],view="overview",ownerInvite="";
 const $=id=>document.getElementById(id);
 const escapeHtml=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const formatDate=d=>d?new Date(d).toLocaleString("ar-SA",{timeZone:"Asia/Riyadh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
@@ -121,16 +118,22 @@ function input(id){return $(id).value.trim()}
 function submitBusy(button,busy){button.disabled=busy;button.dataset.old??=button.textContent;button.textContent=busy?"جارٍ التنفيذ...":button.dataset.old}
 async function doLogin(){const btn=$("login-go");submitBusy(btn,true);$("login-error").textContent="";try{const r=await api("login",{role:input("login-role"),name:input("login-name"),pin:input("login-pin")});session=r.token;localStorage.setItem(TOKEN_KEY,session);user=r.user;$("login-pin").value="";await openApp()}catch(e){$("login-error").textContent=e.message}finally{submitBusy(btn,false)}}
 async function doRegister(){const btn=$("register-go");submitBusy(btn,true);$("register-error").textContent="";try{const r=await api("register",{role:input("register-role"),name:input("register-name"),phone:input("register-phone"),position:input("register-position"),pin:input("register-pin")});$("register-pin").value="";$("register-error").className="success";$("register-error").textContent=r.message+" رقمك الوظيفي: "+r.employee_code;stateNotice("تم إرسال التسجيل بنجاح. ينتظر اعتماد الإدارة.")}catch(e){$("register-error").className="error";$("register-error").textContent=e.message}finally{submitBusy(btn,false)}}
-async function sendOwnerEmail(){const btn=$("owner-send-email");submitBusy(btn,true);$("owner-error").textContent="";try{const email=input("owner-email");if(!email.includes("@"))throw Error("أدخل البريد الإلكتروني الصحيح");
- const r=await fetch(AUTH+"/otp",{method:"POST",headers:{"content-type":"application/json","apikey":KEY},body:JSON.stringify({email,create_user:true,data:{purpose:"ruaad-owner"}})});if(!r.ok)throw Error("تعذّر إرسال رابط التحقق.");stateNotice("أُرسل رابط التحقق، راجع البريد الإلكتروني.");}
- catch(e){$("owner-error").textContent=e.message}finally{submitBusy(btn,false)}}
-async function makeOwner(){const btn=$("owner-create");submitBusy(btn,true);$("owner-error").textContent="";try{
- if(!ownerToken)throw Error("يلزم تأكيد البريد أولًا بالضغط على رابط التحقق.");
- const resp=await fetch(API,{method:"POST",headers:{"content-type":"application/json","apikey":KEY,"Authorization":"Bearer "+ownerToken},body:JSON.stringify({action:"bootstrap_admin",name:input("owner-name"),phone:input("owner-phone"),pin:input("owner-pin")})});
- const body=await resp.json();if(!resp.ok)throw Error(body.error||"تعذّر تفعيل الإدارة.");
- session=body.token;localStorage.setItem(TOKEN_KEY,session);user=body.user;$("owner-pin").value="";await openApp();
- }catch(e){$("owner-error").textContent=e.message}finally{submitBusy(btn,false)}}
-function readOwnerHash(){const match=new URLSearchParams(location.hash.replace(/^#/,""));if(match.get("access_token")){ownerToken=match.get("access_token");history.replaceState(null,"",location.pathname+location.search);showAuth("owner");stateNotice("تم فتح رابط التحقق. أكمل بيانات الإدارة.");}}
+async function makeOwner(){const btn=$("owner-create");submitBusy(btn,true);$("owner-error").textContent="";
+ try{
+  if(!ownerInvite)throw Error("رابط التفعيل غير صالح. افتح رابط الإدارة الشخصي.");
+  const response=await api("bootstrap_admin",{invite:ownerInvite,name:input("owner-name"),phone:input("owner-phone"),pin:input("owner-pin")});
+  session=response.token;localStorage.setItem(TOKEN_KEY,session);user=response.user;ownerInvite="";
+  $("owner-pin").value="";await openApp();stateNotice("تم تأسيس الإدارة العامة بنجاح.");
+ }catch(e){$("owner-error").textContent=e.message}finally{submitBusy(btn,false)}
+}
+function readOwnerHash(){
+ const params=new URLSearchParams(location.hash.replace(/^#/,""));
+ const invite=params.get("owner_invite");
+ if(invite&&/^[a-f0-9]{64}$/.test(invite)){
+  ownerInvite=invite;history.replaceState(null,"",location.pathname+location.search);
+  $("owner-entry").classList.remove("hidden");showAuth("owner");
+ }
+}
 async function openApp(){
  $("auth").classList.add("hidden");$("app").classList.remove("hidden");
  $("hello").textContent="أهلاً بك، "+user.full_name;
@@ -143,7 +146,7 @@ async function openApp(){
  if(user.role!=="employee")items.push(["governance","الحوكمة"]);
  $("tabs").innerHTML=items.map(i=>'<button class="tab" data-tab="'+i[0]+'">'+i[1]+'</button>').join("");
  $("tabs").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTo(b.dataset.tab));
- await refresh();switchTo("overview");
+ await refresh();const dir=await api("directory");directory=dir.people||[];switchTo("overview");
 }
 async function logout(){try{await api("logout")}catch(e){}session="";user=null;localStorage.removeItem(TOKEN_KEY);$("head-actions").textContent="الإدارة والأداء المؤسسي";showAuth("login");}
 async function refresh(){data=await api("dashboard");if(user.role!=="employee"){const p=await api("list_people");people=p.people||[];}}
@@ -167,7 +170,7 @@ function showProjects(){return section("البرامج والمشاريع",user.
 function showKpis(){return section("مؤشرات الأداء",user.role!=="employee"?"kpi_add":"","مؤشر جديد")+'<div class="grid">'+(data.kpis.length?data.kpis.map(k=>card(k.label,'<p>المستهدف: <b>'+escapeHtml(k.target)+" "+escapeHtml(k.unit)+'</b></p><p>المتحقق: <b>'+escapeHtml(k.actual)+" "+escapeHtml(k.unit)+"</b></p>")).join(""):empty())+"</div>"}
 function showGovernance(){return section("الحوكمة والامتثال","governance_add","متطلب جديد")+'<div class="grid">'+(data.governance.length?data.governance.map(g=>card(g.name,"<p>"+badge(g.status)+"</p><p>"+escapeHtml(g.evidence||"لا توجد شواهد مضافة")+"</p>")).join(""):empty())+"</div>"}
 function showAccount(){return section("الملف الشخصي")+'<div class="grid">'+card(user.full_name,"<p>الرقم الوظيفي: "+escapeHtml(user.employee_code)+"</p><p>المسمى الوظيفي: "+escapeHtml(user.position)+"</p><p>الجوال: "+escapeHtml(user.phone)+"</p><p>"+badge(user.status)+"</p>",button("تغيير رقم المرور","pin_change"))+"</div>"}
-async function showMessages(){const r=await api("messages");$("content").innerHTML=section("الرسائل الداخلية",user.role!=="employee"?"message_add":"","رسالة جديدة")+'<div class="grid">'+(r.messages?.length?r.messages.map(m=>card("رسالة داخلية",'<p>'+escapeHtml(m.message)+'</p><p class="meta">'+escapeHtml(formatDate(m.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
+async function showMessages(){const r=await api("messages");$("content").innerHTML=section("الرسائل الداخلية","message_add","رسالة جديدة")+'<div class="grid">'+(r.messages?.length?r.messages.map(m=>card("رسالة داخلية",'<p>'+escapeHtml(m.message)+'</p><p class="meta">'+escapeHtml(formatDate(m.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
 function switchTo(tab){view=tab;$("tabs").querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  const views={overview:showOverview,people:showPeople,attendance:showAttendance,tasks:showTasks,leaves:showLeaves,projects:showProjects,kpis:showKpis,governance:showGovernance,account:showAccount};
  if(tab==="messages"){showMessages().catch(e=>stateNotice(e.message,true));return}
@@ -185,7 +188,7 @@ const forms={
 let currentForm=null;
 function openForm(key){currentForm=forms[key];$("dialog-title").textContent=currentForm.title;$("dialog-error").textContent="";
  $("dialog-fields").innerHTML=currentForm.fields.map(f=>'<label class="field"><span>'+escapeHtml(f[1])+'</span>'+
- (f[2]==="people"?'<select data-field="'+f[0]+'"><option value="">اختر الموظف</option>'+people.filter(p=>p.status==="active").map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.full_name)+"</option>").join("")+"</select>":f[2]==="textarea"?'<textarea data-field="'+f[0]+'"></textarea>':'<input data-field="'+f[0]+'" type="'+f[2]+'" '+(f[2]==="password"?'inputmode="numeric" maxlength="5"':'')+'>')+"</label>").join("");
+ (f[2]==="people"?'<select data-field="'+f[0]+'"><option value="">اختر الموظف</option>'+(people.length?people.filter(p=>p.status==="active"):directory).map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.full_name)+"</option>").join("")+"</select>":f[2]==="textarea"?'<textarea data-field="'+f[0]+'"></textarea>':'<input data-field="'+f[0]+'" type="'+f[2]+'" '+(f[2]==="password"?'inputmode="numeric" maxlength="5"':'')+'>')+"</label>").join("");
  $("dialog-back").classList.remove("hidden");
 }
 async function saveForm(){const btn=$("dialog-submit");submitBusy(btn,true);$("dialog-error").textContent="";
@@ -201,7 +204,7 @@ async function dispatch(action,id){try{
  if(action==="leave_approve"||action==="leave_reject")await api("leave_decide",{id,status:action==="leave_approve"?"approved":"rejected"});
  await refresh();switchTo(view)
  }catch(e){stateNotice(e.message,true)}}
-$("login-go").onclick=doLogin;$("register-go").onclick=doRegister;$("owner-send-email").onclick=sendOwnerEmail;$("owner-create").onclick=makeOwner;
+$("login-go").onclick=doLogin;$("register-go").onclick=doRegister;$("owner-create").onclick=makeOwner;
 $("go-register").onclick=()=>showAuth("register");$("go-owner").onclick=()=>showAuth("owner");
 document.querySelectorAll(".back-login").forEach(b=>b.onclick=()=>showAuth("login"));
 $("dialog-cancel").onclick=()=>$("dialog-back").classList.add("hidden");$("dialog-submit").onclick=saveForm;
