@@ -261,11 +261,45 @@ async function api(action,payload={}){
  if(!res.ok)throw new Error(body.error||"تعذّر تنفيذ العملية");
  return body
 }
-function showAuth(mode="login"){$("auth").classList.remove("hidden");$("app").classList.add("hidden");["login","register","owner"].forEach(x=>$(x+"-box").classList.toggle("hidden",x!==mode));}
+function showAuth(mode="login"){$("auth").classList.remove("hidden");$("app").classList.add("hidden");["login","register","owner","receipt"].forEach(x=>$(x+"-box").classList.toggle("hidden",x!==mode));}
 function input(id){return $(id).value.trim()}
 function submitBusy(button,busy){button.disabled=busy;button.dataset.old??=button.textContent;button.textContent=busy?"جارٍ التنفيذ...":button.dataset.old}
-async function doLogin(){const btn=$("login-go");submitBusy(btn,true);$("login-error").textContent="";try{const r=await api("login",{role:input("login-role"),name:input("login-name"),pin:input("login-pin")});session=r.token;localStorage.setItem(TOKEN_KEY,session);user=r.user;$("login-pin").value="";await openApp()}catch(e){$("login-error").textContent=e.message}finally{submitBusy(btn,false)}}
-async function doRegister(){const btn=$("register-go");submitBusy(btn,true);$("register-error").textContent="";try{const r=await api("register",{role:input("register-role"),name:input("register-name"),phone:input("register-phone"),position:input("register-position"),pin:input("register-pin")});$("register-pin").value="";$("register-error").className="success";$("register-error").textContent=r.message+" رقمك الوظيفي: "+r.employee_code;stateNotice("تم إرسال التسجيل بنجاح. ينتظر اعتماد الإدارة.")}catch(e){$("register-error").className="error";$("register-error").textContent=e.message}finally{submitBusy(btn,false)}}
+const LOCAL_ID="ruaad_last_issued_employee_code";
+function idDigits(value){return String(value??"").replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c))).replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)))}
+function loginRoleChanged(){
+ const role=input("login-role");
+ const msg={employee:"رقم المستخدم يصدر تلقائيًا عند التسجيل ويُستخدم في كل دخول.",executive:"حساب المدير التنفيذي منفصل ومحمي باعتماد الإدارة العامة.",admin:"حساب الإدارة العامة خاص بالمالك ومؤسس برابط تفعيل شخصي."};
+ $("role-privacy").textContent=msg[role];
+ if(role==="executive")$("register-role").value="executive";
+ if(role==="employee")$("register-role").value="employee";
+}
+async function doLogin(){
+ const btn=$("login-go");submitBusy(btn,true);$("login-error").textContent="";
+ try{
+  const employee_code=idDigits(input("login-name")),pin=idDigits(input("login-pin"));
+  if(!/^\d{5}$/.test(employee_code)||!/^\d{5}$/.test(pin))throw Error("أدخل رقم المستخدم ورقم المرور، كل منهما خمسة أرقام.");
+  const r=await api("login",{role:input("login-role"),employee_code,pin});
+  session=r.token;localStorage.setItem(TOKEN_KEY,session);user=r.user;$("login-pin").value="";
+  await openApp();
+ }catch(e){$("login-error").textContent=e.message}finally{submitBusy(btn,false)}
+}
+async function doRegister(){
+ const btn=$("register-go");submitBusy(btn,true);$("register-error").textContent="";
+ try{
+  const name=input("register-name"),phone=idDigits(input("register-phone")),pin=idDigits(input("register-pin"));
+  if(!/^[\u0621-\u064A]+(?:\s+[\u0621-\u064A]+){2,}$/.test(name.replace(/\s+/g," ").trim()))throw Error("الاسم العربي الثلاثي إلزامي.");
+  if(!/^05\d{8}$/.test(phone)||!/^\d{5}$/.test(pin)||!input("register-position"))throw Error("أكمل البيانات واختر رقم مرور من خمسة أرقام.");
+  const r=await api("register",{role:input("register-role"),name,phone,position:input("register-position"),pin});
+  $("register-pin").value="";
+  localStorage.setItem(LOCAL_ID,r.employee_code);
+  $("issued-code").textContent=r.employee_code;
+  $("login-name").value=r.employee_code;
+  $("login-role").value=input("register-role");
+  loginRoleChanged();
+  showAuth("receipt");
+  stateNotice("أُصدر رقمك الوظيفي. احتفظ به، وسيفعّل حسابك بعد الموافقة.");
+ }catch(e){$("register-error").textContent=e.message}finally{submitBusy(btn,false)}
+}
 async function makeOwner(){const btn=$("owner-create");submitBusy(btn,true);$("owner-error").textContent="";
  try{
   if(!ownerInvite)throw Error("رابط التفعيل غير صالح. افتح رابط الإدارة الشخصي.");
@@ -282,17 +316,41 @@ function readOwnerHash(){
   $("owner-entry").classList.remove("hidden");showAuth("owner");
  }
 }
+const iconShapes={
+ overview:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ people:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ attendance:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ tasks:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 2 2 4-4M15 10h3M7 16h11"/>',
+ leaves:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>',
+ projects:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6h8v8M6 10v8h8"/>',
+ goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ kpis:'<path d="M4 20V10m5 10V4m5 16v-7m5 7v-9"/>',
+ announcements:'<path d="M3 11v4h4l10 5V6L7 11H3zm4 4 2 5"/><path d="m20 9 2-2m-2 8 2 2"/>',
+ meetings:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 9h8M5 14h3M12 14h7"/>',
+ policies:'<path d="M8 3h9l4 4v14H3V3zM16 3v5h5M7 12h10M7 16h8"/>',
+ messages:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A9 9 0 1 1 21 11.5z"/>',
+ account:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ governance:'<path d="M12 3v18M4 7h16M6 7l-4 7h8L6 7zm12 0-4 7h8l-4-7zM8 21h8"/>',
+ risks:'<path d="m12 2 10 18H2L12 2zm0 7v5m0 3h.01"/>',
+ reports:'<path d="M4 3h12l4 4v14H4V3zm12 0v4h4M8 17v-4M12 17v-7M16 17v-2"/>',
+ audit:'<path d="M10 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6h-4zm4 0v6h6M8 13h8M8 17h8"/>'
+};
+function navIcon(key){return '<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+(iconShapes[key]||iconShapes.overview)+'</svg></span>'}
+
 async function openApp(){
  $("auth").classList.add("hidden");$("app").classList.remove("hidden");
- $("hello").textContent="أهلاً بك، "+user.full_name;
+ $("hello").textContent="مرحبًا، "+user.full_name.split(" ")[0];
+ $("side-name").textContent=user.full_name;
+ $("side-role").textContent=user.role==="admin"?"الإدارة العامة والتطوير":user.role==="executive"?"المدير التنفيذي":"فريق روّاد";
+ $("dash-date").textContent=new Date().toLocaleDateString("ar-SA",{timeZone:"Asia/Riyadh",weekday:"long",year:"numeric",month:"long",day:"numeric"});
  const roles={employee:"بوابة الموظف",executive:"بوابة المدير التنفيذي",admin:"الإدارة العامة والتطوير"};
- $("role-line").textContent=roles[user.role]+" · الرقم الوظيفي "+user.employee_code;
+ $("role-line").textContent=roles[user.role]+"  |  الرقم الوظيفي "+user.employee_code;
  $("head-actions").innerHTML='<span style="font-size:13px;font-weight:900;color:#0f385a">'+escapeHtml(user.full_name)+'</span><button class="btn tiny secondary" id="logout">تسجيل الخروج</button>';
  $("logout").onclick=logout;
  let items=[["overview","الرئيسية"],["attendance","الحضور"],["tasks","المهام"],["leaves","الإجازات"],["projects","المشاريع"],["goals","الأهداف"],["kpis","المؤشرات"],["announcements","التعاميم"],["meetings","الاجتماعات"],["policies","السياسات"],["messages","الرسائل"],["account","حسابي"]];
  if(user.role!=="employee")items.splice(1,0,["people","الموظفون"]);
  if(user.role!=="employee")items.push(["governance","الحوكمة"],["risks","المخاطر"],["reports","التقارير"]);if(user.role==="admin")items.push(["audit","سجل التدقيق"]);
- $("tabs").innerHTML=items.map(i=>'<button class="tab" data-tab="'+i[0]+'">'+i[1]+'</button>').join("");
+ $("tabs").innerHTML=items.map(i=>'<button class="tab" data-tab="'+i[0]+'">'+navIcon(i[0])+'<span>'+i[1]+'</span></button>').join("");
  $("tabs").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTo(b.dataset.tab));
  await refresh();const dir=await api("directory");directory=dir.people||[];switchTo("overview");
 }
@@ -303,15 +361,44 @@ function button(text,act,id="",extra=""){return '<button class="btn tiny '+extra
 function empty(label="لا توجد بيانات مسجلة بعد."){return '<div class="empty">'+escapeHtml(label)+"</div>"}
 function section(title,action="",label="إضافة جديد"){return '<div class="section-head"><h2>'+escapeHtml(title)+'</h2>'+(action?button(label,action):"")+"</div>"}
 function badge(status){const names={active:"مفعّل",pending:"بانتظار الاعتماد",suspended:"موقوف",new:"جديد",doing:"قيد العمل",done:"منجز",approved:"موافق عليها",rejected:"مرفوض",planned:"مخطط",completed:"مكتمل"};return '<span class="pill '+(status==="pending"?"pending":status==="suspended"?"suspended":"")+'">'+escapeHtml(names[status]||status||"—")+"</span>"}
-function showOverview(){const tasks=data.tasks||[],leaves=data.leave||[],projects=data.projects||[],att=data.attendance||[];
- const stats=[["المهام",tasks.length],["المشاريع",projects.length],["طلبات الإجازات",leaves.length],["سجلات الحضور",att.length]];
- let output='<div class="grid">'+stats.map(s=>card(s[0],'<strong class="stat">'+s[1]+"</strong>")).join("")+"</div>";
- output+='<div style="margin-top:20px" class="grid">'+card("آخر المهام",tasks.length?tasks.slice(0,4).map(t=>'<p>'+escapeHtml(t.title)+" · "+badge(t.status)+"</p>").join(""):empty())+card("المؤشرات",data.kpis.length?data.kpis.slice(0,4).map(k=>'<p>'+escapeHtml(k.label)+" · "+escapeHtml(k.actual)+" / "+escapeHtml(k.target)+"</p>").join(""):empty())+"</div>";
- if(user.role!=="employee")output+='<p class="notice" style="margin-top:18px">يمكنك اعتماد حسابات الموظفين من قسم «الموظفون». جميع الأرقام مأخوذة من قاعدة البيانات المركزية.</p>';
- return output;
+
+const fingerSvg='<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M16 43a32 32 0 0 1 64 0M23 58V43a25 25 0 0 1 50 0v7M31 33a19 19 0 0 1 34 0M39 52V43a9 9 0 0 1 18 0v10M48 44v14M31 52v11c0 12 4 22 9 28M57 62c-1 12-4 20-8 27M65 54v7c0 10-4 21-9 30M23 66c2 11 6 20 12 26M73 61c0 12-3 23-8 30M16 51v11c0 12 3 23 8 32" /></svg>';
+function attendanceWidget(){
+ const enabled=!!data.has_passkey;
+ const descriptor=enabled?"جهازك مرتبط بحسابك ويمكنه تأكيد الحضور والانصراف.":"فعّل تحقق الجهاز مرة واحدة من ملفك الشخصي. يمكن استخدام رقم المرور كطريقة بديلة.";
+ return '<div class="finger-panel"><button type="button" class="fingerprint-tap" data-act="clock_biometric" aria-label="تحقق بالجهاز لتسجيل حضور أو انصراف">'+fingerSvg+'</button><div><span class="smallcaps" style="color:#7ce4d3">SMART ATTENDANCE</span><h3>بصمة الحضور الذكية</h3><p>'+descriptor+'</p><div class="finger-actions">'+button("المس بصمة الجهاز","clock_biometric","","")+button("دخول بديل برقم المرور","clock_manual","","secondary")+'</div><p style="font-size:11px;margin-top:13px;color:#c2ebe8">يستخدم الجهاز بصمة الإصبع أو الوجه أو قفل الشاشة حسب ما يدعمه. لا تُجمع صور البصمات، ولا يؤكد ذلك الموقع الجغرافي.</p></div></div>';
+}
+function idPlate(){
+ return '<div class="identity-plate"><p class="label" style="margin:0 0 11px">بطاقة الهوية الوظيفية · RUAAD ID</p><div class="id">'+escapeHtml(user.employee_code)+'</div><p style="color:#d8f0f2;font-size:14px;margin:13px 0 17px">'+escapeHtml(user.full_name)+'</p>'+button("نسخ رقم المستخدم","copy_my_id","","")+'</div>';
+}
+function metric(name,value,symbol){
+ return '<div class="card stat-card"><div style="display:flex;justify-content:space-between;align-items:start"><h3>'+escapeHtml(name)+'</h3><div class="stat-icon">'+escapeHtml(symbol)+'</div></div><strong class="stat">'+escapeHtml(value)+'</strong><span class="meta">من بيانات العمل الفعلية</span></div>';
+}
+
+function showOverview(){
+ const tasks=data.tasks||[],leaves=data.leave||[],projects=data.projects||[],att=data.attendance||[];
+ const inbox=tasks.filter(t=>t.status!=="done");
+ const stats=[["المهام النشطة",inbox.length,"✓"],["المشاريع",projects.length,"◇"],["الإجازات",leaves.length,"▤"],["سجلات الحضور",att.length,"◷"]];
+ let out='<div class="overview-wrap"><div><span class="section-overline">نظرة اليوم</span><h2 class="section-title">لوحة القيادة المؤسسية</h2></div>';
+ out+='<div class="grid">'+stats.map(s=>metric(s[0],s[1],s[2])).join("")+'</div>';
+ if(user.role==="employee"){
+  out+=attendanceWidget();
+  out+='<div class="grid">'+card("مهامي القادمة",inbox.length?inbox.slice(0,5).map(t=>'<p>◈ '+escapeHtml(t.title)+' · '+badge(t.status)+'</p>').join(""):empty("لا توجد مهام حالية"))+card("آخر الإعلانات",(data.announcements||[]).length?data.announcements.slice(0,3).map(a=>'<p>'+escapeHtml(a.title)+'</p>').join(""):empty("لا توجد تعاميم جديدة"))+"</div>";
+ }else{
+  const awaiting=people.filter(p=>p.status==="pending").length;
+  out+='<div class="today-hero"><div><span class="smallcaps" style="color:#78e6d8">TEAM CONTROL</span><h3>إدارة الفريق والاعتمادات</h3><p>طلبات تنتظر قرارك: <b>'+awaiting+'</b>. اعتمد الحسابات وتابع العمل عبر منظومة واحدة.</p></div>'+button("عرض الموظفين","goto_people","","hero-action")+'</div>';
+  out+='<div class="grid">'+card("التقدم بالمشاريع",projects.length?projects.slice(0,4).map(p=>'<p>'+escapeHtml(p.name)+' · '+escapeHtml(p.completion_pct||0)+'%</p>').join(""):empty())+card("مؤشرات الأداء",(data.kpis||[]).length?data.kpis.slice(0,4).map(k=>'<p>'+escapeHtml(k.label)+' · '+escapeHtml(k.actual)+' / '+escapeHtml(k.target)+'</p>').join(""):empty())+"</div>";
+ }
+ out+='</div>';return out;
 }
 function showPeople(){return section("حسابات الفريق")+'<div class="grid">'+(people.length?people.map(p=>card(p.full_name,'<p>'+escapeHtml(p.position)+"</p><p>الرقم الوظيفي: "+escapeHtml(p.employee_code)+"</p><p>"+badge(p.status)+" · "+escapeHtml(p.role)+"</p>",(p.status==="pending"&&p.role!=="admin"?button("اعتماد الحساب","approve",p.id,"teal"):"")+(user.role==="admin"&&p.role!=="admin"&&p.status==="active"?button("إيقاف الحساب","suspend",p.id,"secondary"):""))).join(""):empty())+"</div>"}
-function showAttendance(){const arr=data.attendance||[];return section("الحضور والانصراف","clock","تسجيل حضور / انصراف")+'<div class="grid">'+(arr.length?arr.map(a=>card("سجل الدوام",'<p>التاريخ: '+escapeHtml(a.work_date)+'</p><p>الحضور: '+escapeHtml(formatDate(a.checked_in))+'</p><p>الانصراف: '+escapeHtml(formatDate(a.checked_out))+"</p>")).join(""):empty())+"</div>"}
+function showAttendance(){
+ const records=data.attendance||[];
+ let out=section("الحضور والانصراف") + attendanceWidget();
+ out+='<div class="section-head" style="margin:23px 0 12px"><h2>سجل الدوام</h2><span class="pill">'+records.length+' سجل</span></div>';
+ out+='<div class="grid">'+(records.length?records.map(a=>card("دوام "+escapeHtml(a.work_date),'<p>الدخول: <b>'+escapeHtml(formatDate(a.checked_in))+'</b></p><p>الخروج: <b>'+escapeHtml(formatDate(a.checked_out))+'</b></p><p>طريقة التحقق: '+(a.verification_method==="passkey"?"بصمة الجهاز":a.verification_method==="admin"?"الإدارة":"رقم المرور")+'</p>')).join(""):empty("سجّل أول حضور لك ليظهر هنا."))+'</div>';
+ return out;
+}
 function showTasks(){return section("المهام",user.role!=="employee"?"task_add":"","إسناد مهمة")+'<div class="grid">'+(data.tasks.length?data.tasks.map(t=>card(t.title,'<p>'+escapeHtml(t.description)+'</p><p>الموعد: '+escapeHtml(dateOnly(t.due_date))+"</p><p>"+badge(t.status)+"</p>",t.status!=="done"?button("بدء التنفيذ","task_doing",t.id,"secondary")+button("تم الإنجاز","task_done",t.id,"teal"):"")).join(""):empty())+"</div>"}
 function showLeaves(){return section("طلبات الإجازات","leave_add","تقديم طلب إجازة")+'<div class="grid">'+(data.leave.length?data.leave.map(l=>card("طلب إجازة",'<p>'+escapeHtml(l.starts_on)+" إلى "+escapeHtml(l.ends_on)+"</p><p>"+escapeHtml(l.reason)+"</p><p>"+badge(l.status)+"</p>",user.role!=="employee"&&l.status==="pending"?button("اعتماد","leave_approve",l.id,"teal")+button("رفض","leave_reject",l.id,"secondary"):"")).join(""):empty())+"</div>"}
 function showProjects(){return section("البرامج والمشاريع",user.role!=="employee"?"project_add":"","مشروع جديد")+'<div class="grid">'+(data.projects.length?data.projects.map(p=>card(p.name,"<p>"+escapeHtml(p.description)+"</p><p>نسبة الإنجاز: "+escapeHtml(p.completion_pct)+"%</p><p>"+badge(p.state)+"</p>")).join(""):empty())+"</div>"}
@@ -343,7 +430,13 @@ function downloadCSV(){
  const blob=new Blob([txt],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);
  const a=document.createElement("a");a.href=url;a.download="ruaad-report-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
-function showAccount(){return section("الملف الشخصي")+'<div class="grid">'+card(user.full_name,"<p>الرقم الوظيفي: "+escapeHtml(user.employee_code)+"</p><p>المسمى الوظيفي: "+escapeHtml(user.position)+"</p><p>الجوال: "+escapeHtml(user.phone)+"</p><p>"+badge(user.status)+"</p>",button("تغيير رقم المرور","pin_change"))+"</div>"}
+function showAccount(){
+ let out=section("حسابي وبطاقة الموظف");
+ out+='<div class="grid">'+idPlate()+
+ card("البيانات الوظيفية",'<p><b>الاسم:</b> '+escapeHtml(user.full_name)+'</p><p><b>المسمى:</b> '+escapeHtml(user.position)+'</p><p><b>الجوال:</b> '+escapeHtml(user.phone)+'</p><p>'+badge(user.status)+'</p>',button("تغيير رقم المرور","pin_change"))+"</div>";
+ out+='<div class="card" style="margin-top:18px"><h3>أمان الحساب وبصمة الجهاز</h3><p>يمكن ربط بصمة هاتفك أو Face ID أو رمز قفل الجهاز لتسجيل الحضور بطريقة موثوقة تقنيًا.</p><div class="actions"><span class="device-chip">'+(data.has_passkey?"✓ جهاز موثّق":"○ لم يُربط جهاز بعد")+'</span>'+button(data.has_passkey?"إضافة جهاز آخر":"تفعيل بصمة جهازي","passkey_register","","teal")+'</div><p style="font-size:12px;color:#6c8290;margin-top:12px">لا نحتفظ ببصمتك نفسها، بل بمفتاح تحقق عام. يمكن استخدام رقم المرور كبديل.</p></div>';
+ return out;
+}
 async function showMessages(){const r=await api("messages");$("content").innerHTML=section("الرسائل الداخلية","message_add","رسالة جديدة")+'<div class="grid">'+(r.messages?.length?r.messages.map(m=>card("رسالة داخلية",'<p>'+escapeHtml(m.message)+'</p><p class="meta">'+escapeHtml(formatDate(m.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
 function switchTo(tab){view=tab;$("tabs").querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  const views={overview:showOverview,people:showPeople,attendance:showAttendance,tasks:showTasks,leaves:showLeaves,projects:showProjects,goals:showGoals,kpis:showKpis,governance:showGovernance,announcements:showAnnouncements,meetings:showMeetings,policies:showPolicies,risks:showRisks,reports:showReports,account:showAccount};
@@ -362,6 +455,7 @@ const forms={
  announcement_add:{title:"نشر تعميم",fields:[["title","العنوان","text"],["body","التفاصيل","textarea"]],action:"announcement_create"},
  policy_add:{title:"سياسة جديدة",fields:[["title","عنوان السياسة","text"],["content","النص","textarea"],["version","رقم الإصدار","text"]],action:"policy_create"},
  message_add:{title:"إرسال رسالة",fields:[["recipient_id","المرسل إليه","people"],["message","الرسالة","textarea"]],action:"message_send"},
+ clock_pin:{title:"إثبات الحضور برقم المرور",fields:[["pin","أدخل رقم مرورك من خمسة أرقام","password"]],action:"clock_pin"},
  pin_change:{title:"تغيير رقم المرور",fields:[["old_pin","الرقم الحالي","password"],["new_pin","الرقم الجديد (خمسة أرقام)","password"]],action:"change_pin"}
 };
 let currentForm=null;
@@ -375,18 +469,67 @@ async function saveForm(){const btn=$("dialog-submit");submitBusy(btn,true);$("d
  const r=await api(currentForm.action,payload);$("dialog-back").classList.add("hidden");stateNotice(r.message||"تم الحفظ بنجاح");
  if(r.logout){await logout();return}await refresh();switchTo(view)}
  catch(e){$("dialog-error").textContent=e.message}finally{submitBusy(btn,false)}}
+
+function b64ToBytes(s){let v=s.replace(/-/g,"+").replace(/_/g,"/");while(v.length%4)v+="=";const t=atob(v);return Uint8Array.from(t,c=>c.charCodeAt(0))}
+function bytesToB64(value){const bytes=new Uint8Array(value);let bin="";bytes.forEach(n=>bin+=String.fromCharCode(n));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"")}
+function ensureDevice(){if(!window.PublicKeyCredential||!navigator.credentials?.get||!navigator.credentials?.create)throw Error("المتصفح أو الجهاز لا يدعم تحقق البصمة. استخدم رقم المرور البديل.");}
+function creationOptions(json){return {...json,challenge:b64ToBytes(json.challenge),user:{...json.user,id:b64ToBytes(json.user.id)},excludeCredentials:(json.excludeCredentials||[]).map(x=>({...x,id:b64ToBytes(x.id)}))}}
+function requestOptions(json){return {...json,challenge:b64ToBytes(json.challenge),allowCredentials:(json.allowCredentials||[]).map(x=>({...x,id:b64ToBytes(x.id)}))}}
+function toCredentialJSON(cred,kind){
+ if(typeof cred.toJSON==="function")return cred.toJSON();
+ const response={clientDataJSON:bytesToB64(cred.response.clientDataJSON)};
+ if(kind==="register"){response.attestationObject=bytesToB64(cred.response.attestationObject);response.transports=cred.response.getTransports?.()||[];}
+ else{response.authenticatorData=bytesToB64(cred.response.authenticatorData);response.signature=bytesToB64(cred.response.signature);response.userHandle=cred.response.userHandle?bytesToB64(cred.response.userHandle):null;}
+ return {id:cred.id,rawId:bytesToB64(cred.rawId),type:cred.type,response,authenticatorAttachment:cred.authenticatorAttachment||undefined,clientExtensionResults:cred.getClientExtensionResults()};
+}
+async function registerDevicePasskey(){
+ ensureDevice();
+ stateNotice("افتح نافذة تحقق الجهاز لتفعيله...");
+ try{
+  const start=await api("passkey_register_options");
+  const cred=await navigator.credentials.create({publicKey:creationOptions(start.options)});
+  if(!cred)throw Error("لم يكتمل تحقق الجهاز.");
+  const result=await api("passkey_register_verify",{credential:toCredentialJSON(cred,"register")});
+  await refresh();stateNotice(result.message);switchTo(view);
+ }catch(e){if(e.name==="NotAllowedError")stateNotice("أُلغي تحقق الجهاز.",true);else stateNotice(e.message||"لم ينجح توثيق الجهاز.",true);}
+}
+async function clockWithDevice(){
+ ensureDevice();
+ try{
+  const start=await api("passkey_clock_options");
+  const cred=await navigator.credentials.get({publicKey:requestOptions(start.options)});
+  if(!cred)throw Error("لم يكتمل تحقق البصمة.");
+  const result=await api("passkey_clock_verify",{credential:toCredentialJSON(cred,"login")});
+  stateNotice(result.message+" · التحقق بالجهاز");await refresh();switchTo(view);
+ }catch(e){if(e.name==="NotAllowedError")stateNotice("أُلغي التحقق، يمكنك استخدام رقم المرور البديل.",true);else stateNotice(e.message||"تعذر التحقق بالبصمة.",true);}
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);stateNotice("تم نسخ الرقم الوظيفي.");}catch(e){stateNotice("تعذر النسخ تلقائيًا. الرقم: "+text);}
+}
+
 async function dispatch(action,id){try{
+ if(action==="clock_manual"){openForm("clock_pin");return}
+ if(action==="clock_biometric"){await clockWithDevice();return}
+ if(action==="passkey_register"){await registerDevicePasskey();return}
+ if(action==="goto_people"){switchTo("people");return}
+ if(action==="copy_my_id"){await copyText(user.employee_code);return}
  if(forms[action]){openForm(action);return}
- if(action==="clock"){const r=await api("attendance");stateNotice(r.message)}
+
  if(action==="report_csv"){downloadCSV();return}if(action==="report_print"){window.print();return}if(action==="policy_approve")await api("policy_approve",{id});if(action==="approve"||action==="suspend")await api(action,{id});
  if(action==="task_done"||action==="task_doing")await api("task_status",{id,status:action==="task_done"?"done":"doing"});
  if(action==="leave_approve"||action==="leave_reject")await api("leave_decide",{id,status:action==="leave_approve"?"approved":"rejected"});
  await refresh();switchTo(view)
  }catch(e){stateNotice(e.message,true)}}
 $("login-go").onclick=doLogin;$("register-go").onclick=doRegister;$("owner-create").onclick=makeOwner;
-$("go-register").onclick=()=>showAuth("register");$("go-owner").onclick=()=>showAuth("owner");
+$("go-register").onclick=()=>{if($("login-role").value==="admin"){stateNotice("حساب الإدارة خاص بالمالك، ولا يُنشأ عبر التسجيل العام.",true);return} $("register-role").value=$("login-role").value==="executive"?"executive":"employee";showAuth("register")};$("go-owner").onclick=()=>showAuth("owner");
 document.querySelectorAll(".back-login").forEach(b=>b.onclick=()=>showAuth("login"));
 $("dialog-cancel").onclick=()=>$("dialog-back").classList.add("hidden");$("dialog-submit").onclick=saveForm;
 $("login-pin").onkeydown=e=>{if(e.key==="Enter")doLogin()};
+$("login-role").onchange=loginRoleChanged;
+$("register-role").onchange=()=>{if($("register-role").value==="executive"&&!input("register-position"))$("register-position").value="المدير التنفيذي"};
+$("copy-issued").onclick=()=>copyText($("issued-code").textContent);
+$("receipt-login").onclick=()=>showAuth("login");
+const savedId=localStorage.getItem(LOCAL_ID);if(savedId&&/^[0-9]{5}$/.test(savedId))$("login-name").value=savedId;
+loginRoleChanged();
 (async()=>{readOwnerHash();if(!session)return;try{const r=await api("me");user=r.user;await openApp()}catch(e){session="";localStorage.removeItem(TOKEN_KEY);showAuth()}})();
 </script></body></html>
