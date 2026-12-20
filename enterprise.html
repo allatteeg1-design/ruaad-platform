@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F385A"><meta name="description" content="منصة روّاد للإدارة والأداء المؤسسي - جمعية رواد العطاء للتنمية الذاتية">
+<title>منصة روّاد | الإدارة والأداء المؤسسي</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg"><link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f385a;--deep:#08263e;--teal:#2bb8ba;--cream:#f6fafc;--line:#dce9ed;--soft:#617b8c;--gold:#e9c48c}
+*{box-sizing:border-box}body{font-family:'Tajawal',sans-serif;margin:0;color:#163c53;background:linear-gradient(155deg,#eaf5f7,#f8fbfc 52%,#e8f0f6);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}
+header{background:#fff;border-bottom:4px solid var(--teal);box-shadow:0 8px 30px #0c355117;position:relative;z-index:3}
+.head-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 22px;flex-wrap:wrap}
+.logo{width:min(390px,75vw);max-width:100%;height:112px;object-fit:contain;object-position:right center;display:block}
+.head-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--ink);border:0;color:#fff;padding:13px 20px;border-radius:13px;font-weight:900;box-shadow:0 9px 23px #0f385a21;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.teal{background:#098f93}.btn.secondary{background:white;color:var(--ink);border:1px solid #bfd5dd;box-shadow:none}.btn.tiny{padding:8px 12px;font-size:12px}
+main{max-width:1320px;margin:0 auto;padding:28px 22px 60px}
+.auth-layout{display:grid;grid-template-columns:.95fr 1.05fr;min-height:590px;overflow:hidden;border-radius:33px;border:1px solid #dbe9ee;background:white;box-shadow:0 29px 90px #0c35512d;max-width:1160px;margin:16px auto}
+.brand-panel{background:radial-gradient(circle at 5% 7%,#216b87,#0f385a 51%,#07243b 100%);color:white;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden}
+.brand-panel:before{content:"";position:absolute;width:410px;height:410px;top:-130px;left:-115px;border-radius:50%;border:72px solid #40c2c21b;z-index:-1}
+.brand-card{background:#fff;border-radius:22px;padding:12px 22px;width:100%;max-width:390px;box-shadow:0 15px 46px #031c2e55}
+.brand-card img{display:block;width:100%;height:120px;object-fit:contain}
+.brand-panel h1{font-size:clamp(30px,3.5vw,51px);line-height:1.27;font-weight:900;letter-spacing:-.04em;margin:0 0 15px}
+.brand-panel p{color:#d5eef1;margin:0;font-size:17px}.smallcaps{font-weight:900;color:#6ce4df;font-size:14px;margin:0 0 13px}
+.form-panel{padding:44px 58px;display:flex;justify-content:center;flex-direction:column}
+h2{font-size:29px;color:var(--ink);font-weight:900;margin:0 0 5px}
+.sub{color:#668092;margin:0 0 23px;font-size:14px}.field{display:block;margin:0 0 16px;font-weight:800;font-size:14px}
+.field span{display:block;margin:0 0 7px}.field input,.field select,.field textarea{display:block;width:100%;border:1.5px solid var(--line);background:#f8fcfd;color:var(--ink);border-radius:12px;padding:13px 15px;min-height:50px;outline:0;font-weight:600;font-size:16px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #2bb8ba24}
+.field textarea{min-height:100px;resize:vertical}
+.auth-foot{margin:18px 0 0;color:#607a8c;text-align:center;font-weight:700}.auth-foot button{color:#078d91;text-decoration:underline;border:0;background:none;font-weight:900}
+.notice{border:1px solid #c4e3e5;border-radius:12px;background:#eaf7f7;padding:12px 15px;font-size:13px;line-height:1.6;color:#255c69}
+.warning{background:#fff8eb;border-color:#eed7ab;color:#815c23}.error{color:#aa3636;font-weight:800;margin:10px 0;min-height:20px}.success{color:#137c63}
+.dashboard-head{background:linear-gradient(110deg,#0f385a,#155b7b);color:white;border-radius:25px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 22px 38px #092d4b20}
+.dashboard-head h1{font-size:30px;margin:0 0 8px}.dashboard-head p{margin:0;color:#d4e9ef}.dashboard-head img{background:white;border-radius:15px;padding:6px;width:270px;max-width:75vw;height:98px;object-fit:contain}
+.tabs{display:flex;align-items:center;gap:10px;overflow:auto;padding:19px 0 22px;scrollbar-width:thin}
+.tab{border:1px solid #d6e5ec;border-radius:12px;background:white;color:var(--ink);padding:11px 17px;font-weight:900;white-space:nowrap}
+.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.card{background:white;border:1px solid #dce7ed;box-shadow:0 9px 23px #113b5a0a;border-radius:20px;padding:22px;min-width:0}
+.card h3{font-size:17px;color:var(--ink);margin:0 0 10px;font-weight:900}
+.card p{margin:8px 0;color:#486577;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.card strong.stat{font-size:29px;color:var(--ink);font-weight:900}
+.card .meta{font-size:12px;color:#738996}.card .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}.section-head h2{font-size:22px}
+.pill{border-radius:100px;background:#e7f6f5;color:#146971;padding:5px 11px;font-weight:900;font-size:12px}
+.pill.pending{background:#fff4da;color:#896218}.pill.suspended{background:#ffecec;color:#ad4242}
+.modal-back{position:fixed;inset:0;background:#031f35a9;z-index:20;display:grid;place-items:center;padding:20px}
+.modal{background:#fff;max-width:500px;width:100%;border-radius:24px;padding:28px;max-height:92vh;overflow:auto}
+.modal h2{margin-bottom:18px}
+.toast{position:fixed;bottom:20px;left:20px;z-index:25;background:var(--ink);color:white;border-radius:14px;padding:13px 20px;box-shadow:0 15px 30px #092d4b54;max-width:min(380px,90vw);font-weight:800}
+.empty{border:1px dashed #c5dce4;border-radius:17px;background:#ffffffad;padding:30px;text-align:center;color:#738c99;line-height:1.7}
+.footer{text-align:center;font-size:12px;color:#708592;padding:0 20px 30px}
+@media(max-width:850px){.auth-layout{grid-template-columns:1fr;min-height:0}.brand-panel{min-height:235px;padding:23px 28px;gap:18px}.brand-panel h1{font-size:26px}.brand-panel p{font-size:13px}.brand-card{max-width:290px;padding:7px 15px;border-radius:14px}.brand-card img{height:80px}.form-panel{padding:30px 25px 35px}main{padding:17px 13px 44px}.head-inner{justify-content:center;padding:9px 12px}.logo{width:min(310px,88vw);height:95px;object-position:center}.head-actions{justify-content:center}.dashboard-head{padding:22px}.dashboard-head h1{font-size:24px}.dashboard-head img{width:230px;height:80px}}
+@media(max-width:360px){.form-panel{padding:26px 19px}.brand-panel{padding:19px}.logo{height:86px}}
+</style></head>
+<body>
+<header><div class="head-inner"><img class="logo" src="./logo.svg" alt="شعار جمعية رواد العطاء للتنمية الذاتية"><div class="head-actions" id="head-actions"><span style="font-size:13px;font-weight:800;color:#557180">الإدارة والأداء المؤسسي</span></div></div></header>
+<main>
+<section id="auth" class="auth-layout">
+<div class="brand-panel"><div><p class="smallcaps">الهوية المؤسسية</p><div class="brand-card"><img src="./logo.svg" alt="شعار جمعية رواد العطاء"></div></div><div><h1>روّاد<br>للإدارة والأداء المؤسسي</h1><p>بوابة واحدة. منظومة عمل متكاملة.</p></div><div style="font-size:12px;color:#9cc6d4">جمعية رواد العطاء للتنمية الذاتية</div></div>
+<div class="form-panel">
+<div id="login-box"><div class="smallcaps" style="color:#098f93">أهلاً بك في روّاد</div><h2>تسجيل الدخول</h2><p class="sub">اختر بوابتك للدخول إلى حسابك.</p>
+<label class="field"><span>البوابة</span><select id="login-role"><option value="employee">بوابة الموظف</option><option value="executive">المدير التنفيذي</option><option value="admin">الإدارة العامة والتطوير</option></select></label>
+<label class="field"><span>الاسم الثلاثي</span><input type="text" id="login-name" autocomplete="username" placeholder="اسمك الثلاثي المسجل"></label>
+<label class="field"><span>رقم المرور (خمسة أرقام)</span><input id="login-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="current-password" placeholder="•••••"></label>
+<button class="btn" style="width:100%" id="login-go">دخول للمنصة</button><p id="login-error" class="error" role="status"></p>
+<div class="auth-foot">أول مرة؟ <button id="go-register">تسجيل حساب جديد</button></div>
+<div class="auth-foot"><button id="go-owner">تفعيل حساب الإدارة العامة</button></div>
+</div>
+<div id="register-box" class="hidden"><h2>إنشاء الحساب</h2><p class="sub">تُحفظ بياناتك مركزيًا، ويعتمد الحساب بعد مراجعة الإدارة.</p>
+<label class="field"><span>نوع الحساب</span><select id="register-role"><option value="employee">موظف</option><option value="executive">المدير التنفيذي</option></select></label>
+<label class="field"><span>الاسم العربي الثلاثي</span><input id="register-name" maxlength="150" placeholder="الاسم الأول، اسم الأب، اسم العائلة"></label>
+<label class="field"><span>رقم الجوال</span><input id="register-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
+<label class="field"><span>المسمى الوظيفي</span><input id="register-position" placeholder="المسمى الوظيفي"></label>
+<label class="field"><span>اختر رقم المرور (٥ أرقام)</span><input id="register-pin" type="password" inputmode="numeric" maxlength="5" autocomplete="new-password" placeholder="•••••"></label>
+<button class="btn teal" style="width:100%" id="register-go">إرسال التسجيل</button><p class="error" id="register-error"></p>
+<div class="auth-foot"><button class="back-login">العودة لتسجيل الدخول</button></div>
+</div>
+<div id="owner-box" class="hidden"><h2>تفعيل حساب الإدارة العامة</h2><p class="sub">للمالك فقط، بعد إثبات ملكية البريد الإلكتروني.</p>
+<div class="notice warning" style="margin-bottom:15px">هذه الخطوة مطلوبة مرة واحدة لتأمين صلاحيات المنصة. لا يُمنح أي زائر صلاحية الإدارة تلقائيًا.</div>
+<label class="field"><span>البريد الإلكتروني للمالك</span><input id="owner-email" type="email" autocomplete="email" placeholder="البريد الإلكتروني المرتبط بالإدارة"></label>
+<button id="owner-send-email" class="btn secondary" style="width:100%">إرسال رابط إثبات الملكية</button>
+<p class="sub" style="margin-top:12px">بعد فتح رابط التحقق من البريد، عُد إلى هذه الصفحة لإكمال البيانات.</p>
+<label class="field"><span>اسم المالك الثلاثي</span><input id="owner-name" placeholder="الاسم العربي الثلاثي"></label>
+<label class="field"><span>رقم الجوال</span><input id="owner-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx"></label>
+<label class="field"><span>رقم مرور الإدارة (٥ أرقام)</span><input id="owner-pin" type="password" inputmode="numeric" maxlength="5" placeholder="•••••"></label>
+<button class="btn" style="width:100%" id="owner-create">تأكيد الملكية وتأسيس الإدارة</button>
+<p class="error" id="owner-error"></p><div class="auth-foot"><button class="back-login">عودة للدخول</button></div>
+</div>
+</div></section>
+<section id="app" class="hidden">
+<div class="dashboard-head"><div><h1 id="hello">مرحبًا</h1><p id="role-line"></p></div><img src="./logo.svg" alt="هوية الجمعية"></div>
+<div id="app-note" class="notice hidden" style="margin-top:15px"></div><nav class="tabs" id="tabs"></nav><div id="content"></div>
+</section>
+</main>
+<div id="dialog-back" class="modal-back hidden"><div class="modal"><h2 id="dialog-title">إجراء جديد</h2><div id="dialog-fields"></div><p class="error" id="dialog-error"></p><div class="actions" style="display:flex;gap:10px"><button class="btn teal" id="dialog-submit">حفظ</button><button class="btn secondary" id="dialog-cancel">إلغاء</button></div></div></div>
+<div id="toast" class="toast hidden"></div><footer class="footer">جمعية رواد العطاء للتنمية الذاتية • ترخيص 1000617200</footer>
+<script>
+"use strict";
+const API="https://opvdsufmccqaxhfarxov.supabase.co/functions/v1/ruaad-api";
+const AUTH="https://opvdsufmccqaxhfarxov.supabase.co/auth/v1";
+const KEY="sb_publishable_vI8ZchdfeTBQlkiOpdxPAg_e5Ij-IS5";
+const TOKEN_KEY="ruaad_session_central_v1";
+let session=localStorage.getItem(TOKEN_KEY)||"",user=null,data={},people=[],view="overview",ownerToken="";
+const $=id=>document.getElementById(id);
+const escapeHtml=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const formatDate=d=>d?new Date(d).toLocaleString("ar-SA",{timeZone:"Asia/Riyadh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+const dateOnly=d=>d?String(d).slice(0,10):"—";
+function stateNotice(text,isError=false){const e=$("toast");e.textContent=text;e.classList.remove("hidden");e.style.background=isError?"#ad3434":"#0f385a";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>e.classList.add("hidden"),5200)}
+async function api(action,payload={}){
+ const res=await fetch(API,{method:"POST",headers:{"content-type":"application/json","apikey":KEY,...(session?{"x-ruaad-session":session}:{})},body:JSON.stringify({action,...payload}),cache:"no-store"});
+ let body;try{body=await res.json()}catch(e){throw new Error("تعذّر الاتصال بالخادم")}
+ if(!res.ok)throw new Error(body.error||"تعذّر تنفيذ العملية");
+ return body
+}
+function showAuth(mode="login"){$("auth").classList.remove("hidden");$("app").classList.add("hidden");["login","register","owner"].forEach(x=>$(x+"-box").classList.toggle("hidden",x!==mode));}
+function input(id){return $(id).value.trim()}
+function submitBusy(button,busy){button.disabled=busy;button.dataset.old??=button.textContent;button.textContent=busy?"جارٍ التنفيذ...":button.dataset.old}
+async function doLogin(){const btn=$("login-go");submitBusy(btn,true);$("login-error").textContent="";try{const r=await api("login",{role:input("login-role"),name:input("login-name"),pin:input("login-pin")});session=r.token;localStorage.setItem(TOKEN_KEY,session);user=r.user;$("login-pin").value="";await openApp()}catch(e){$("login-error").textContent=e.message}finally{submitBusy(btn,false)}}
+async function doRegister(){const btn=$("register-go");submitBusy(btn,true);$("register-error").textContent="";try{const r=await api("register",{role:input("register-role"),name:input("register-name"),phone:input("register-phone"),position:input("register-position"),pin:input("register-pin")});$("register-pin").value="";$("register-error").className="success";$("register-error").textContent=r.message+" رقمك الوظيفي: "+r.employee_code;stateNotice("تم إرسال التسجيل بنجاح. ينتظر اعتماد الإدارة.")}catch(e){$("register-error").className="error";$("register-error").textContent=e.message}finally{submitBusy(btn,false)}}
+async function sendOwnerEmail(){const btn=$("owner-send-email");submitBusy(btn,true);$("owner-error").textContent="";try{const email=input("owner-email");if(!email.includes("@"))throw Error("أدخل البريد الإلكتروني الصحيح");
+ const r=await fetch(AUTH+"/otp",{method:"POST",headers:{"content-type":"application/json","apikey":KEY},body:JSON.stringify({email,create_user:true,data:{purpose:"ruaad-owner"}})});if(!r.ok)throw Error("تعذّر إرسال رابط التحقق.");stateNotice("أُرسل رابط التحقق، راجع البريد الإلكتروني.");}
+ catch(e){$("owner-error").textContent=e.message}finally{submitBusy(btn,false)}}
+async function makeOwner(){const btn=$("owner-create");submitBusy(btn,true);$("owner-error").textContent="";try{
+ if(!ownerToken)throw Error("يلزم تأكيد البريد أولًا بالضغط على رابط التحقق.");
+ const resp=await fetch(API,{method:"POST",headers:{"content-type":"application/json","apikey":KEY,"Authorization":"Bearer "+ownerToken},body:JSON.stringify({action:"bootstrap_admin",name:input("owner-name"),phone:input("owner-phone"),pin:input("owner-pin")})});
+ const body=await resp.json();if(!resp.ok)throw Error(body.error||"تعذّر تفعيل الإدارة.");
+ session=body.token;localStorage.setItem(TOKEN_KEY,session);user=body.user;$("owner-pin").value="";await openApp();
+ }catch(e){$("owner-error").textContent=e.message}finally{submitBusy(btn,false)}}
+function readOwnerHash(){const match=new URLSearchParams(location.hash.replace(/^#/,""));if(match.get("access_token")){ownerToken=match.get("access_token");history.replaceState(null,"",location.pathname+location.search);showAuth("owner");stateNotice("تم فتح رابط التحقق. أكمل بيانات الإدارة.");}}
+async function openApp(){
+ $("auth").classList.add("hidden");$("app").classList.remove("hidden");
+ $("hello").textContent="أهلاً بك، "+user.full_name;
+ const roles={employee:"بوابة الموظف",executive:"بوابة المدير التنفيذي",admin:"الإدارة العامة والتطوير"};
+ $("role-line").textContent=roles[user.role]+" · الرقم الوظيفي "+user.employee_code;
+ $("head-actions").innerHTML='<span style="font-size:13px;font-weight:900;color:#0f385a">'+escapeHtml(user.full_name)+'</span><button class="btn tiny secondary" id="logout">تسجيل الخروج</button>';
+ $("logout").onclick=logout;
+ let items=[["overview","الرئيسية"],["attendance","الحضور"],["tasks","المهام"],["leaves","الإجازات"],["projects","المشاريع"],["kpis","المؤشرات"],["messages","الرسائل"],["account","حسابي"]];
+ if(user.role!=="employee")items.splice(1,0,["people","الموظفون"]);
+ if(user.role!=="employee")items.push(["governance","الحوكمة"]);
+ $("tabs").innerHTML=items.map(i=>'<button class="tab" data-tab="'+i[0]+'">'+i[1]+'</button>').join("");
+ $("tabs").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTo(b.dataset.tab));
+ await refresh();switchTo("overview");
+}
+async function logout(){try{await api("logout")}catch(e){}session="";user=null;localStorage.removeItem(TOKEN_KEY);$("head-actions").textContent="الإدارة والأداء المؤسسي";showAuth("login");}
+async function refresh(){data=await api("dashboard");if(user.role!=="employee"){const p=await api("list_people");people=p.people||[];}}
+function card(title,body,actions=""){return '<article class="card"><h3>'+escapeHtml(title)+'</h3>'+body+(actions?'<div class="actions">'+actions+"</div>":"")+"</article>"}
+function button(text,act,id="",extra=""){return '<button class="btn tiny '+extra+'" data-act="'+escapeHtml(act)+'" data-id="'+escapeHtml(id)+'">'+escapeHtml(text)+"</button>"}
+function empty(label="لا توجد بيانات مسجلة بعد."){return '<div class="empty">'+escapeHtml(label)+"</div>"}
+function section(title,action="",label="إضافة جديد"){return '<div class="section-head"><h2>'+escapeHtml(title)+'</h2>'+(action?button(label,action):"")+"</div>"}
+function badge(status){const names={active:"مفعّل",pending:"بانتظار الاعتماد",suspended:"موقوف",new:"جديد",doing:"قيد العمل",done:"منجز",approved:"موافق عليها",rejected:"مرفوض",planned:"مخطط",completed:"مكتمل"};return '<span class="pill '+(status==="pending"?"pending":status==="suspended"?"suspended":"")+'">'+escapeHtml(names[status]||status||"—")+"</span>"}
+function showOverview(){const tasks=data.tasks||[],leaves=data.leave||[],projects=data.projects||[],att=data.attendance||[];
+ const stats=[["المهام",tasks.length],["المشاريع",projects.length],["طلبات الإجازات",leaves.length],["سجلات الحضور",att.length]];
+ let output='<div class="grid">'+stats.map(s=>card(s[0],'<strong class="stat">'+s[1]+"</strong>")).join("")+"</div>";
+ output+='<div style="margin-top:20px" class="grid">'+card("آخر المهام",tasks.length?tasks.slice(0,4).map(t=>'<p>'+escapeHtml(t.title)+" · "+badge(t.status)+"</p>").join(""):empty())+card("المؤشرات",data.kpis.length?data.kpis.slice(0,4).map(k=>'<p>'+escapeHtml(k.label)+" · "+escapeHtml(k.actual)+" / "+escapeHtml(k.target)+"</p>").join(""):empty())+"</div>";
+ if(user.role!=="employee")output+='<p class="notice" style="margin-top:18px">يمكنك اعتماد حسابات الموظفين من قسم «الموظفون». جميع الأرقام مأخوذة من قاعدة البيانات المركزية.</p>';
+ return output;
+}
+function showPeople(){return section("حسابات الفريق")+'<div class="grid">'+(people.length?people.map(p=>card(p.full_name,'<p>'+escapeHtml(p.position)+"</p><p>الرقم الوظيفي: "+escapeHtml(p.employee_code)+"</p><p>"+badge(p.status)+" · "+escapeHtml(p.role)+"</p>",(p.status==="pending"&&p.role!=="admin"?button("اعتماد الحساب","approve",p.id,"teal"):"")+(user.role==="admin"&&p.role!=="admin"&&p.status==="active"?button("إيقاف الحساب","suspend",p.id,"secondary"):""))).join(""):empty())+"</div>"}
+function showAttendance(){const arr=data.attendance||[];return section("الحضور والانصراف","clock","تسجيل حضور / انصراف")+'<div class="grid">'+(arr.length?arr.map(a=>card("سجل الدوام",'<p>التاريخ: '+escapeHtml(a.work_date)+'</p><p>الحضور: '+escapeHtml(formatDate(a.checked_in))+'</p><p>الانصراف: '+escapeHtml(formatDate(a.checked_out))+"</p>")).join(""):empty())+"</div>"}
+function showTasks(){return section("المهام",user.role!=="employee"?"task_add":"","إسناد مهمة")+'<div class="grid">'+(data.tasks.length?data.tasks.map(t=>card(t.title,'<p>'+escapeHtml(t.description)+'</p><p>الموعد: '+escapeHtml(dateOnly(t.due_date))+"</p><p>"+badge(t.status)+"</p>",t.status!=="done"?button("بدء التنفيذ","task_doing",t.id,"secondary")+button("تم الإنجاز","task_done",t.id,"teal"):"")).join(""):empty())+"</div>"}
+function showLeaves(){return section("طلبات الإجازات","leave_add","تقديم طلب إجازة")+'<div class="grid">'+(data.leave.length?data.leave.map(l=>card("طلب إجازة",'<p>'+escapeHtml(l.starts_on)+" إلى "+escapeHtml(l.ends_on)+"</p><p>"+escapeHtml(l.reason)+"</p><p>"+badge(l.status)+"</p>",user.role!=="employee"&&l.status==="pending"?button("اعتماد","leave_approve",l.id,"teal")+button("رفض","leave_reject",l.id,"secondary"):"")).join(""):empty())+"</div>"}
+function showProjects(){return section("البرامج والمشاريع",user.role!=="employee"?"project_add":"","مشروع جديد")+'<div class="grid">'+(data.projects.length?data.projects.map(p=>card(p.name,"<p>"+escapeHtml(p.description)+"</p><p>نسبة الإنجاز: "+escapeHtml(p.completion_pct)+"%</p><p>"+badge(p.state)+"</p>")).join(""):empty())+"</div>"}
+function showKpis(){return section("مؤشرات الأداء",user.role!=="employee"?"kpi_add":"","مؤشر جديد")+'<div class="grid">'+(data.kpis.length?data.kpis.map(k=>card(k.label,'<p>المستهدف: <b>'+escapeHtml(k.target)+" "+escapeHtml(k.unit)+'</b></p><p>المتحقق: <b>'+escapeHtml(k.actual)+" "+escapeHtml(k.unit)+"</b></p>")).join(""):empty())+"</div>"}
+function showGovernance(){return section("الحوكمة والامتثال","governance_add","متطلب جديد")+'<div class="grid">'+(data.governance.length?data.governance.map(g=>card(g.name,"<p>"+badge(g.status)+"</p><p>"+escapeHtml(g.evidence||"لا توجد شواهد مضافة")+"</p>")).join(""):empty())+"</div>"}
+function showAccount(){return section("الملف الشخصي")+'<div class="grid">'+card(user.full_name,"<p>الرقم الوظيفي: "+escapeHtml(user.employee_code)+"</p><p>المسمى الوظيفي: "+escapeHtml(user.position)+"</p><p>الجوال: "+escapeHtml(user.phone)+"</p><p>"+badge(user.status)+"</p>",button("تغيير رقم المرور","pin_change"))+"</div>"}
+async function showMessages(){const r=await api("messages");$("content").innerHTML=section("الرسائل الداخلية",user.role!=="employee"?"message_add":"","رسالة جديدة")+'<div class="grid">'+(r.messages?.length?r.messages.map(m=>card("رسالة داخلية",'<p>'+escapeHtml(m.message)+'</p><p class="meta">'+escapeHtml(formatDate(m.created_at))+"</p>")).join(""):empty())+"</div>";wire()}
+function switchTo(tab){view=tab;$("tabs").querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ const views={overview:showOverview,people:showPeople,attendance:showAttendance,tasks:showTasks,leaves:showLeaves,projects:showProjects,kpis:showKpis,governance:showGovernance,account:showAccount};
+ if(tab==="messages"){showMessages().catch(e=>stateNotice(e.message,true));return}
+ $("content").innerHTML=(views[tab]||showOverview)();wire()}
+function wire(){$("content").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>dispatch(b.dataset.act,b.dataset.id))}
+const forms={
+ task_add:{title:"إسناد مهمة جديدة",fields:[["title","عنوان المهمة","text"],["description","التفاصيل","textarea"],["assignee","الموظف","people"],["due_date","تاريخ الاستحقاق","date"]],action:"task_create"},
+ leave_add:{title:"طلب إجازة جديد",fields:[["starts_on","تاريخ البداية","date"],["ends_on","تاريخ النهاية","date"],["reason","السبب","textarea"]],action:"leave_create"},
+ project_add:{title:"إضافة مشروع",fields:[["name","اسم المشروع","text"],["description","الوصف","textarea"]],action:"project_create"},
+ kpi_add:{title:"مؤشر أداء",fields:[["label","اسم المؤشر","text"],["target","المستهدف","number"],["actual","المتحقق","number"],["unit","الوحدة","text"]],action:"kpi_create"},
+ governance_add:{title:"متطلب حوكمة",fields:[["name","عنوان المتطلب","text"]],action:"governance_create"},
+ message_add:{title:"إرسال رسالة",fields:[["recipient_id","المرسل إليه","people"],["message","الرسالة","textarea"]],action:"message_send"},
+ pin_change:{title:"تغيير رقم المرور",fields:[["old_pin","الرقم الحالي","password"],["new_pin","الرقم الجديد (خمسة أرقام)","password"]],action:"change_pin"}
+};
+let currentForm=null;
+function openForm(key){currentForm=forms[key];$("dialog-title").textContent=currentForm.title;$("dialog-error").textContent="";
+ $("dialog-fields").innerHTML=currentForm.fields.map(f=>'<label class="field"><span>'+escapeHtml(f[1])+'</span>'+
+ (f[2]==="people"?'<select data-field="'+f[0]+'"><option value="">اختر الموظف</option>'+people.filter(p=>p.status==="active").map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.full_name)+"</option>").join("")+"</select>":f[2]==="textarea"?'<textarea data-field="'+f[0]+'"></textarea>':'<input data-field="'+f[0]+'" type="'+f[2]+'" '+(f[2]==="password"?'inputmode="numeric" maxlength="5"':'')+'>')+"</label>").join("");
+ $("dialog-back").classList.remove("hidden");
+}
+async function saveForm(){const btn=$("dialog-submit");submitBusy(btn,true);$("dialog-error").textContent="";
+ try{const payload={};$("dialog-fields").querySelectorAll("[data-field]").forEach(e=>payload[e.dataset.field]=e.value);
+ const r=await api(currentForm.action,payload);$("dialog-back").classList.add("hidden");stateNotice(r.message||"تم الحفظ بنجاح");
+ if(r.logout){await logout();return}await refresh();switchTo(view)}
+ catch(e){$("dialog-error").textContent=e.message}finally{submitBusy(btn,false)}}
+async function dispatch(action,id){try{
+ if(forms[action]){openForm(action);return}
+ if(action==="clock"){const r=await api("attendance");stateNotice(r.message)}
+ if(action==="approve"||action==="suspend")await api(action,{id});
+ if(action==="task_done"||action==="task_doing")await api("task_status",{id,status:action==="task_done"?"done":"doing"});
+ if(action==="leave_approve"||action==="leave_reject")await api("leave_decide",{id,status:action==="leave_approve"?"approved":"rejected"});
+ await refresh();switchTo(view)
+ }catch(e){stateNotice(e.message,true)}}
+$("login-go").onclick=doLogin;$("register-go").onclick=doRegister;$("owner-send-email").onclick=sendOwnerEmail;$("owner-create").onclick=makeOwner;
+$("go-register").onclick=()=>showAuth("register");$("go-owner").onclick=()=>showAuth("owner");
+document.querySelectorAll(".back-login").forEach(b=>b.onclick=()=>showAuth("login"));
+$("dialog-cancel").onclick=()=>$("dialog-back").classList.add("hidden");$("dialog-submit").onclick=saveForm;
+$("login-pin").onkeydown=e=>{if(e.key==="Enter")doLogin()};
+(async()=>{readOwnerHash();if(!session)return;try{const r=await api("me");user=r.user;await openApp()}catch(e){session="";localStorage.removeItem(TOKEN_KEY);showAuth()}})();
+</script></body></html>
