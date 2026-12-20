@@ -126,11 +126,11 @@ footer{font-size:12px!important;color:#506a7d!important}
     <div class="rd-kicker" style="color:#168b90">حساب الموظف</div>
     <h1>إنشاء حساب جديد</h1><p class="rd-sub">يُنشأ رقمك الوظيفي تلقائيًا بعد التسجيل.</p>
     <label class="rd-field"><span>الاسم الثلاثي</span><input id="rd-name" type="text" autocomplete="name" maxlength="100" placeholder="الاسم الثلاثي"></label>
-    <label class="rd-field"><span>رقم الجوال</span><input id="rd-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx"></label>
+    <label class="rd-field"><span>رقم الجوال</span><input id="rd-phone" onblur="rdPrefillPrevious()" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx"></label>
     <label class="rd-field"><span>المسمى الوظيفي</span><input id="rd-job" type="text" maxlength="100" placeholder="المسمى الوظيفي"></label>
     <label class="rd-field"><span>كلمة المرور</span><input id="rd-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 حرفًا على الأقل"></label>
     <button class="rd-btn" onclick="rdRegister()">إنشاء حسابي</button>
-    <div id="rd-register-msg" class="rd-message" role="status"></div>
+    <div id="rd-register-msg" class="rd-message" role="status"></div><p class="rd-action" style="color:#607a8c;font-size:12px">حسابات هذا المتصفح فقط حتى تفعيل قاعدة البيانات المركزية.</p>
     <div class="rd-action">لديك حساب؟ <button onclick="rdSetMode('login')">تسجيل الدخول</button></div>
   </div>
  </div>
@@ -144,7 +144,7 @@ footer{font-size:12px!important;color:#506a7d!important}
                     <h1 class="text-xl sm:text-2xl font-black" id="dashWelcomeTitle">أهلاً بك</h1>
                     <p class="text-xs text-slate-200 mt-1" id="dashRoleSubtitle">جمعية رواد العطاء للتنمية الذاتية</p>
                 </div>
-                <div class="text-left bg-white/10 px-4 py-2.5 rounded-2xl border border-white/10">
+                <div class="rd-dashboard-brand bg-white rounded-2xl p-2"><img src="./logo.svg" alt="شعار جمعية رواد العطاء" style="width:200px;max-width:54vw;height:auto;display:block"></div><div class="text-left bg-white/10 px-4 py-2.5 rounded-2xl border border-white/10">
                     <div class="text-[10px] text-teal-light font-bold">توقيت الرياض الرسمي</div>
                     <div id="liveClock" class="text-lg font-mono font-bold">--:--:--</div>
                 </div>
@@ -824,7 +824,8 @@ async function rdRegister(){
  try{
   const passwordHash=await rdHash(password,salt);
   const code=rdNewCode(db);
-  const employee={name,phone,role,code,employeeId:code,passwordHash,salt,attendanceDays:0,hoursWorked:0,complianceRate:100,status:"لم يتم التسجيل",checkIn:null,checkOut:null};
+  let previous=null;try{const old=JSON.parse(localStorage.getItem("rowwad_v6_db")||"{}");previous=(old.employees||[]).find(e=>e.phone===phone&&!["1122","3344","5566"].includes(String(e.code)));}catch(e){}
+  const employee={...(previous?{attendanceDays:previous.attendanceDays||0,hoursWorked:previous.hoursWorked||0,complianceRate:previous.complianceRate??100,status:previous.status||"لم يتم التسجيل",checkIn:previous.checkIn||null,checkOut:previous.checkOut||null}:{attendanceDays:0,hoursWorked:0,complianceRate:100,status:"لم يتم التسجيل",checkIn:null,checkOut:null}),name,phone,role,code,employeeId:code,passwordHash,salt};
   db.employees.push(employee);saveDB(db);
   rdError("rd-register-msg","");
   document.getElementById("rd-password").value="";
@@ -865,6 +866,22 @@ function performLogin(){return rdLogin();}
 function handleRegisterEmployee(){return rdRegister();}
 function handleRegisterExec(){rdError("rd-login-msg","حساب المدير يتطلب تفعيلًا آمنًا.");}
 function quickAddEmployeeModal(){notify("تحتاج إضافة الموظفين إلى نظام حسابات مركزي.","error");}
+
+function rdPrefillPrevious(){
+ const phone=rdDigits(document.getElementById("rd-phone").value).replace(/\s|-/g,"");
+ if(!/^05\d{8}$/.test(phone))return;
+ try{
+  const old=JSON.parse(localStorage.getItem("rowwad_v6_db")||"{}");
+  const record=(old.employees||[]).find(e=>e.phone===phone&&!["1122","3344","5566"].includes(String(e.code)));
+  if(record){
+   document.getElementById("rd-name").value=record.name||"";
+   document.getElementById("rd-job").value=record.role||"";
+   const msg=document.getElementById("rd-register-msg");
+   msg.style.color="#168b90";
+   msg.textContent="وجدنا ملفك السابق على هذا الجهاز. ستحتفظ ببياناتك المتاحة عند تفعيل الحساب الجديد.";
+  }
+ }catch(e){}
+}
 window.addEventListener("DOMContentLoaded",rdRoleChanged);
 </script>
 
