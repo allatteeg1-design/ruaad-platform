@@ -267,18 +267,30 @@ function submitBusy(button,busy){button.disabled=busy;button.dataset.old??=butto
 const LOCAL_ID="ruaad_last_issued_employee_code";
 function idDigits(value){return String(value??"").replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c))).replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)))}
 function loginRoleChanged(){
- const role=input("login-role");
- const msg={employee:"رقم المستخدم يصدر تلقائيًا عند التسجيل ويُستخدم في كل دخول.",executive:"حساب المدير التنفيذي منفصل ومحمي باعتماد الإدارة العامة.",admin:"حساب الإدارة العامة خاص بالمالك ومؤسس برابط تفعيل شخصي."};
+ const role=input("login-role"),employee=role==="employee";
+ const msg={employee:"رقم المستخدم يصدر تلقائيًا عند التسجيل ويُستخدم في كل دخول.",executive:"دخول المدير محمي باعتماد الإدارة العامة، وليس له صلاحيات قبل الاعتماد.",admin:"حساب الإدارة العامة خاص بالمالك ومؤسس برابط تفعيل شخصي."};
  $("role-privacy").textContent=msg[role];
+ const entry=$("login-name"),label=document.querySelector('label:has(#login-name) span');
+ if(label)label.textContent=employee?"رقم المستخدم (٥ أرقام)":"الاسم الثلاثي أو رقم الحساب";
+ entry.placeholder=employee?"الرقم الوظيفي الخاص بك":"الاسم الثلاثي المسجل";
+ entry.maxLength=employee?5:150;
+ entry.setAttribute("inputmode",employee?"numeric":"text");
+ entry.setAttribute("dir",employee?"ltr":"rtl");
+ entry.style.textAlign=employee?"center":"right";
+ entry.style.letterSpacing=employee?"6px":"normal";
+ entry.style.fontSize=employee?"19px":"16px";
  if(role==="executive")$("register-role").value="executive";
  if(role==="employee")$("register-role").value="employee";
 }
 async function doLogin(){
  const btn=$("login-go");submitBusy(btn,true);$("login-error").textContent="";
  try{
-  const employee_code=idDigits(input("login-name")),pin=idDigits(input("login-pin"));
-  if(!/^\d{5}$/.test(employee_code)||!/^\d{5}$/.test(pin))throw Error("أدخل رقم المستخدم ورقم المرور، كل منهما خمسة أرقام.");
-  const r=await api("login",{role:input("login-role"),employee_code,pin});
+  const role=input("login-role"),employee=role==="employee";
+  const raw=input("login-name"),identifier=employee?idDigits(raw):(/^\d{5}$/.test(idDigits(raw))?idDigits(raw):raw);
+  const pin=idDigits(input("login-pin"));
+  if(!/^\d{5}$/.test(pin)||employee&&!/^\d{5}$/.test(identifier)||!employee&&!(/^\d{5}$/.test(identifier)||/^[\u0621-\u064A]+(?:\s+[\u0621-\u064A]+){2,}$/.test(identifier)))
+   throw Error(employee?"أدخل رقم المستخدم ورقم المرور، كل منهما خمسة أرقام.":"أدخل اسمك الثلاثي أو رقم حسابك، ورقم المرور من خمسة أرقام.");
+  const r=await api("login",{role,employee_code:identifier,pin});
   session=r.token;localStorage.setItem(TOKEN_KEY,session);user=r.user;$("login-pin").value="";
   await openApp();
  }catch(e){$("login-error").textContent=e.message}finally{submitBusy(btn,false)}
