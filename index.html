@@ -120,11 +120,11 @@ footer{font-size:12px!important;color:#506a7d!important}
     <div id="rd-role-note" class="rd-note hidden"></div>
     <button class="rd-btn" onclick="rdLogin()">دخول <i class="fa-solid fa-arrow-left mr-2"></i></button>
     <div id="rd-login-msg" class="rd-message" role="status"></div>
-    <div id="rd-register-link" class="rd-action">موظف جديد؟ <button onclick="rdSetMode('register')">إنشاء حساب</button></div>
+    <div id="rd-register-link" class="rd-action"><span id="rd-register-prompt">موظف جديد؟</span> <button id="rd-register-open" onclick="rdSetMode('register')">إنشاء حساب</button></div>
   </div>
   <div id="rd-register-mode" class="hidden">
     <div class="rd-kicker" style="color:#168b90">حساب الموظف</div>
-    <h1>إنشاء حساب جديد</h1><p class="rd-sub">اسمك الثلاثي للدخول، ورقمك الوظيفي يُنشأ تلقائيًا.</p>
+    <h1 id="rd-register-title">إنشاء حساب جديد</h1><p class="rd-sub" id="rd-register-sub">اسمك الثلاثي للدخول، ورقمك الوظيفي يُنشأ تلقائيًا.</p>
     <label class="rd-field"><span>الاسم الثلاثي (إلزامي)</span><input id="rd-name" type="text" autocomplete="name" maxlength="100" placeholder="الاسم الأول واسم الأب واسم العائلة" dir="rtl"></label>
     <label class="rd-field"><span>رقم الجوال</span><input id="rd-phone" onblur="rdPrefillPrevious()" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx"></label>
     <label class="rd-field"><span>المسمى الوظيفي</span><input id="rd-job" type="text" maxlength="100" placeholder="المسمى الوظيفي"></label>
@@ -138,7 +138,7 @@ footer{font-size:12px!important;color:#506a7d!important}
 </section>
 
 <!-- لوحة التحكم بعد الدخول -->
-        <section id="viewDashboard" class="hidden space-y-6">
+        <section id="viewDashboard" class="hidden space-y-6"><div id="rd-local-scope" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 font-bold">الحسابات والبيانات في هذا الإصدار خاصة بالمتصفح الحالي؛ لا تظهر بعد على أجهزة الموظفين الأخرى. يلزم تشغيل قاعدة بيانات دائمة قبل الاستخدام الرسمي.</div>
             <div class="bg-gradient-to-l from-navy via-navy to-navy-light text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 class="text-xl sm:text-2xl font-black" id="dashWelcomeTitle">أهلاً بك</h1>
@@ -799,10 +799,19 @@ footer{font-size:12px!important;color:#506a7d!important}
 const RD_DB_KEY="ruaad_portal_v7", RD_SESSION_KEY="ruaad_session_v7";
 function getDB(){try{const data=JSON.parse(localStorage.getItem(RD_DB_KEY));if(data&&Array.isArray(data.employees))return data;}catch(e){}return {employees:[],executive:null,kpis:[],tasks:[],projects:[],donors:[],governanceItems:[],devPrompts:[]};}
 function saveDB(db){localStorage.setItem(RD_DB_KEY,JSON.stringify(db));}
-function getSession(){try{const u=JSON.parse(localStorage.getItem(RD_SESSION_KEY));if(u?.role==="Employee"&&getDB().employees.some(e=>e.code===u.code&&e.phone===u.phone))return u;}catch(e){}return null;}
-function setSession(u){if(u?.role==="Employee")localStorage.setItem(RD_SESSION_KEY,JSON.stringify(u));}
+function getSession(){try{const u=JSON.parse(localStorage.getItem(RD_SESSION_KEY));const db=getDB();
+ const account=u?.role==="Employee"?db.employees.find(e=>e.code===u.code&&e.phone===u.phone):u?.role==="Executive"?db.executive:u?.role==="Admin"?db.owner:null;
+ if(account?.name===u.name&&account?.phone===u.phone&&account?.passwordHash)return u;
+ }catch(e){}return null;}
+function setSession(u){if(["Employee","Executive","Admin"].includes(u?.role))localStorage.setItem(RD_SESSION_KEY,JSON.stringify(u));}
 function clearSession(){localStorage.removeItem(RD_SESSION_KEY);location.reload();}
 function rdSetMode(mode){
+ const role=document.getElementById("rd-role").value,db=getDB();
+ if(mode==="register"&&((role==="Executive"&&db.executive?.passwordHash)||(role==="Admin"&&db.owner?.passwordHash))){
+  rdError("rd-login-msg","هذا الحساب أُنشئ على هذا الجهاز من قبل. ادخل باسمك الثلاثي ورقم المرور.");return;
+ }
+ document.getElementById("rd-register-title").textContent=role==="Executive"?"تسجيل المدير التنفيذي":role==="Admin"?"تأسيس حساب الإدارة العامة":"إنشاء حساب جديد";
+ document.getElementById("rd-register-sub").textContent=role==="Employee"?"يُنشأ رقمك الوظيفي تلقائيًا بعد التسجيل.":role==="Executive"?"تسجيل أول مرة، ثم الدخول بالاسم الثلاثي ورقم المرور.":"هذا الحساب مخصص لمالك المنصة على الجهاز الحالي.";
  document.getElementById("rd-login-mode").classList.toggle("hidden",mode!=="login");
  document.getElementById("rd-register-mode").classList.toggle("hidden",mode!=="register");
  document.getElementById("rd-login-msg").textContent="";
@@ -811,9 +820,15 @@ function rdSetMode(mode){
 function rdRoleChanged(){
  const role=document.getElementById("rd-role").value;
  const note=document.getElementById("rd-role-note");
+ const db=getDB();
  note.classList.toggle("hidden",role==="Employee");
- if(role!=="Employee")note.textContent="يُفعّل دخول هذه البوابة بعد ربط نظام الحسابات الآمن. لا توجد رموز ثابتة أو دخول تلقائي.";
- document.getElementById("rd-register-link").classList.toggle("hidden",role!=="Employee");
+ if(role==="Executive")note.textContent="يُسجّل المدير التنفيذي مرة واحدة، ثم يدخل بحسابه على هذا الجهاز.";
+ if(role==="Admin")note.textContent="حساب الإدارة خاص بالمالك. بيانات هذا الإصدار محفوظة على الجهاز نفسه حتى الربط المركزي.";
+ const exists=role==="Executive"?!!db.executive?.passwordHash:role==="Admin"?!!db.owner?.passwordHash:false;
+ document.getElementById("rd-register-link").classList.toggle("hidden",exists);
+ document.getElementById("rd-register-prompt").textContent=role==="Employee"?"موظف جديد؟":exists?"":role==="Executive"?"أول دخول للمدير؟":"تأسيس حساب الإدارة؟";
+ document.getElementById("rd-register-open").textContent=role==="Employee"?"إنشاء حساب":role==="Executive"?"تسجيل المدير":"إنشاء الحساب";
+ document.getElementById("rd-login-msg").textContent="";
 }
 function rdError(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg;}
 function rdName(name){return String(name||"").normalize("NFC").trim().replace(/\s+/g," ");}
@@ -830,52 +845,69 @@ async function rdHash(password,salt){
 async function rdRegister(){
  const name=rdName(document.getElementById("rd-name").value);
  const phone=rdDigits(document.getElementById("rd-phone").value).replace(/\s|-/g,"");
- const role=document.getElementById("rd-job").value.trim();
+ const job=document.getElementById("rd-job").value.trim();
  const password=rdDigits(document.getElementById("rd-password").value);
- if(!rdValidName(name)||!/^05\d{8}$/.test(phone)||!role||!rdValidPin(password)){rdError("rd-register-msg","يُشترط اسم عربي ثلاثي، ورقم جوال صحيح، ومسمى وظيفي، ورقم مرور من خمسة أرقام.");return;}
+ const selected=document.getElementById("rd-role").value;
+ if(!rdValidName(name)||!/^05\d{8}$/.test(phone)||!job||!rdValidPin(password)){
+  rdError("rd-register-msg","يُشترط اسم عربي ثلاثي ورقم جوال صحيح ومسمى وظيفي ورقم مرور من خمسة أرقام.");return;
+ }
  const db=getDB();
- if(db.employees.some(e=>e.phone===phone||rdName(e.name)===name)){rdError("rd-register-msg","الاسم أو الجوال مسجل في هذا المتصفح. استخدم تسجيل الدخول أو تحديث رقم المرور.");return;}
- const saltArr=crypto.getRandomValues(new Uint8Array(16)),salt=rdHex(saltArr);
+ if(selected==="Executive"&&db.executive?.passwordHash){rdError("rd-register-msg","حساب المدير موجود على هذا الجهاز. سجّل الدخول.");return;}
+ if(selected==="Admin"&&db.owner?.passwordHash){rdError("rd-register-msg","حساب الإدارة موجود على هذا الجهاز. سجّل الدخول.");return;}
+ const accountList=[...db.employees,db.executive,db.owner].filter(Boolean);
+ if(accountList.some(e=>e.phone===phone||rdName(e.name)===name)){rdError("rd-register-msg","الاسم أو الجوال مسجل سابقًا على هذا الجهاز.");return;}
+ const salt=rdHex(crypto.getRandomValues(new Uint8Array(16)));
  try{
   const passwordHash=await rdHash(password,salt);
-  const code=rdNewCode(db);
-  let previous=null;try{const old=JSON.parse(localStorage.getItem("rowwad_v6_db")||"{}");previous=(old.employees||[]).find(e=>e.phone===phone&&!["1122","3344","5566"].includes(String(e.code)));}catch(e){}
-  const employee={pinFormat:"five",...(previous?{attendanceDays:previous.attendanceDays||0,hoursWorked:previous.hoursWorked||0,complianceRate:previous.complianceRate??100,status:previous.status||"لم يتم التسجيل",checkIn:previous.checkIn||null,checkOut:previous.checkOut||null}:{attendanceDays:0,hoursWorked:0,complianceRate:100,status:"لم يتم التسجيل",checkIn:null,checkOut:null}),name,phone,role,code,employeeId:code,passwordHash,salt};
-  db.employees.push(employee);saveDB(db);
-  rdError("rd-register-msg","");
+  const account={name,phone,job,role:job,passwordHash,salt,pinFormat:"five",registeredAt:new Date().toISOString()};
+  let code=null;
+  if(selected==="Employee"){
+   code=rdNewCode(db);
+   let previous=null;
+   try{const old=JSON.parse(localStorage.getItem("rowwad_v6_db")||"{}");previous=(old.employees||[]).find(e=>e.phone===phone&&!["1122","3344","5566"].includes(String(e.code)));}catch(e){}
+   db.employees.push({...account,code,employeeId:code,attendanceDays:previous?.attendanceDays||0,hoursWorked:previous?.hoursWorked||0,complianceRate:previous?.complianceRate??100,status:previous?.status||"لم يتم التسجيل",checkIn:previous?.checkIn||null,checkOut:previous?.checkOut||null});
+  }else if(selected==="Executive"){
+   db.executive={...account,code:null,registered:true};
+  }else if(selected==="Admin"){
+   db.owner={...account,code:null,registered:true};
+  }
+  saveDB(db);
   document.getElementById("rd-password").value="";
-  notify("تم إنشاء رقمك الوظيفي: "+code,"success");
-  loginSuccess({name,phone,role:"Employee",code});
- }catch(e){rdError("rd-register-msg","تعذر حفظ الحساب في هذا المتصفح.");}
+  rdError("rd-register-msg","");
+  notify(code?"تم تسجيل حسابك ورقمك الوظيفي: "+code:"تم تسجيل حسابك على هذا الجهاز","success");
+  loginSuccess({name,phone,role:selected,code});
+ }catch(e){rdError("rd-register-msg","تعذر حفظ الحساب على هذا الجهاز.");}
 }
 async function rdLogin(){
  const selected=document.getElementById("rd-role").value;
- if(selected!=="Employee"){rdError("rd-login-msg","دخول الإدارة والمدير يحتاج ربط نظام التوثيق المركزي.");return;}
  const name=rdName(document.getElementById("rd-login-name").value);
  const password=rdDigits(document.getElementById("rd-login-password").value);
- if(!rdValidName(name)||!password){rdError("rd-login-msg","أدخل اسمك الثلاثي ورقم المرور.");return;}
- const employee=getDB().employees.find(e=>rdName(e.name)===name);
- if(employee&&employee.pinFormat==="five"&&!rdValidPin(password)){rdError("rd-login-msg","رقم المرور يجب أن يكون خمسة أرقام.");return;}
- if(!employee||!employee.passwordHash||!employee.salt){rdError("rd-login-msg","الحساب غير موجود في هذا المتصفح أو يحتاج تفعيلًا.");return;}
+ if(!rdValidName(name)||!rdValidPin(password)){rdError("rd-login-msg","أدخل الاسم العربي الثلاثي ورقم مرور من خمسة أرقام.");return;}
+ const db=getDB();
+ const account=selected==="Employee"?db.employees.find(e=>rdName(e.name)===name):selected==="Executive"?db.executive:db.owner;
+ if(!account||rdName(account.name)!==name||!account.passwordHash||!account.salt){rdError("rd-login-msg","لم نجد حسابًا مطابقًا على هذا الجهاز. سجّل أول مرة.");return;}
  try{
-  const hash=await rdHash(password,employee.salt);
-  if(hash!==employee.passwordHash){rdError("rd-login-msg","بيانات الدخول غير صحيحة.");return;}
+  if(await rdHash(password,account.salt)!==account.passwordHash){rdError("rd-login-msg","الاسم أو رقم المرور غير صحيح.");return;}
   document.getElementById("rd-login-password").value="";
   rdError("rd-login-msg","");
-  loginSuccess({name:employee.name,phone:employee.phone,role:"Employee",code:employee.code});
-  if(employee.pinFormat!=="five")rdShowPinModal("لإكمال تحديث حسابك، اختر رقم مرور جديدًا من خمسة أرقام.");
- }catch(e){rdError("rd-login-msg","تعذر التحقق من الحساب.");}
+  loginSuccess({name:account.name,phone:account.phone,role:selected,code:account.code||null});
+  if(account.pinFormat!=="five")rdShowPinModal("لإكمال تحديث حسابك، اختر رقم مرور جديدًا من خمسة أرقام.");
+ }catch(e){rdError("rd-login-msg","تعذر التحقق من حسابك.");}
 }
 function loginSuccess(user){
- if(user?.role!=="Employee"){rdError("rd-login-msg","تحتاج هذه البوابة إلى تفعيل الدخول الآمن.");return;}
+ if(!["Employee","Executive","Admin"].includes(user?.role))return;
  setSession(user);
  document.getElementById("authSection").classList.add("hidden");
  document.getElementById("viewDashboard").classList.remove("hidden");
  document.getElementById("dashWelcomeTitle").textContent="أهلاً بك، "+user.name;
- document.getElementById("dashRoleSubtitle").textContent="رقم الموظف: "+user.code+" · "+(getDB().employees.find(e=>e.code===user.code)?.role||"موظف");
- const nav=document.getElementById("headerUserNav");
- nav.innerHTML='<div class="flex flex-wrap items-center gap-3 bg-slate-50 rounded-xl px-3 py-2"><span class="text-xs font-bold text-navy">'+rdEscape(user.name)+'</span><button onclick="rdShowPinModal()" class="text-teal-700 font-bold text-xs">تغيير رقم المرور</button><button onclick="clearSession()" class="text-red-700 font-bold text-xs">خروج</button></div>';
- document.getElementById("enterpriseModuleNav").classList.add("hidden");
+ const label=user.role==="Admin"?"الإدارة العامة والتطوير":user.role==="Executive"?"المدير التنفيذي":"رقم الموظف: "+user.code+" · "+(getDB().employees.find(e=>e.code===user.code)?.role||"موظف");
+ document.getElementById("dashRoleSubtitle").textContent=label+" · الحساب محفوظ على هذا المتصفح";
+ document.getElementById("headerUserNav").innerHTML='<div class="flex flex-wrap items-center gap-3 bg-slate-50 rounded-xl px-3 py-2"><span class="text-xs font-bold text-navy">'+rdEscape(user.name)+'</span><button onclick="rdShowPinModal()" class="text-teal-700 font-bold text-xs">تغيير رقم المرور</button><button onclick="clearSession()" class="text-red-700 font-bold text-xs">خروج</button></div>';
+ document.getElementById("enterpriseModuleNav").classList.toggle("hidden",user.role==="Employee");
+ if(user.role!=="Employee"){
+  const notice=document.getElementById("rd-local-scope");
+  notice?.classList.remove("hidden");
+ }
  switchView("dashboard");
 }
 function rdEscape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -912,7 +944,7 @@ function rdShowPinModal(message){
 function rdClosePinModal(){document.getElementById("rd-pin-modal").classList.add("hidden");}
 async function rdSaveNewPin(){
  const session=getSession(),db=getDB();
- const employee=session&&db.employees.find(e=>e.code===session.code&&e.phone===session.phone);
+ const employee=session&&(session.role==="Employee"?db.employees.find(e=>e.code===session.code&&e.phone===session.phone):session.role==="Executive"?db.executive:db.owner);
  const oldPassword=rdDigits(document.getElementById("rd-pin-old").value);
  const newPin=rdDigits(document.getElementById("rd-pin-new").value);
  if(!employee||!employee.salt||!employee.passwordHash){rdError("rd-pin-msg","الحساب غير متاح.");return;}
