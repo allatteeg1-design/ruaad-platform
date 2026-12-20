@@ -115,8 +115,8 @@ footer{font-size:12px!important;color:#506a7d!important}
     <div class="rd-kicker" style="color:#168b90">أهلاً بك في روّاد</div>
     <h1>تسجيل الدخول</h1><p class="rd-sub">اختر بوابتك للوصول إلى مساحة العمل.</p>
     <label class="rd-field"><span>البوابة</span><select id="rd-role" onchange="rdRoleChanged()"><option value="Employee">بوابة الموظف</option><option value="Executive">المدير التنفيذي</option><option value="Admin">الإدارة العامة والتطوير</option></select></label>
-    <label class="rd-field"><span>رقم الجوال</span><input id="rd-login-phone" autocomplete="username" inputmode="tel" type="tel" placeholder="05xxxxxxxx"></label>
-    <label class="rd-field"><span>كلمة المرور</span><input id="rd-login-password" type="password" autocomplete="current-password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')rdLogin()"></label>
+    <label class="rd-field"><span>اسم المستخدم (الاسم الثلاثي)</span><input id="rd-login-name" autocomplete="username" type="text" maxlength="100" placeholder="الاسم الثلاثي كما سُجّل" dir="rtl"></label>
+    <label class="rd-field"><span>رقم المرور (٥ أرقام)</span><input id="rd-login-password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="•••••" onkeydown="if(event.key==='Enter')rdLogin()"></label>
     <div id="rd-role-note" class="rd-note hidden"></div>
     <button class="rd-btn" onclick="rdLogin()">دخول <i class="fa-solid fa-arrow-left mr-2"></i></button>
     <div id="rd-login-msg" class="rd-message" role="status"></div>
@@ -124,11 +124,11 @@ footer{font-size:12px!important;color:#506a7d!important}
   </div>
   <div id="rd-register-mode" class="hidden">
     <div class="rd-kicker" style="color:#168b90">حساب الموظف</div>
-    <h1>إنشاء حساب جديد</h1><p class="rd-sub">يُنشأ رقمك الوظيفي تلقائيًا بعد التسجيل.</p>
-    <label class="rd-field"><span>الاسم الثلاثي</span><input id="rd-name" type="text" autocomplete="name" maxlength="100" placeholder="الاسم الثلاثي"></label>
+    <h1>إنشاء حساب جديد</h1><p class="rd-sub">اسمك الثلاثي للدخول، ورقمك الوظيفي يُنشأ تلقائيًا.</p>
+    <label class="rd-field"><span>الاسم الثلاثي (إلزامي)</span><input id="rd-name" type="text" autocomplete="name" maxlength="100" placeholder="الاسم الأول واسم الأب واسم العائلة" dir="rtl"></label>
     <label class="rd-field"><span>رقم الجوال</span><input id="rd-phone" onblur="rdPrefillPrevious()" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="05xxxxxxxx"></label>
     <label class="rd-field"><span>المسمى الوظيفي</span><input id="rd-job" type="text" maxlength="100" placeholder="المسمى الوظيفي"></label>
-    <label class="rd-field"><span>كلمة المرور</span><input id="rd-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 حرفًا على الأقل"></label>
+    <label class="rd-field"><span>اختر رقم المرور (٥ أرقام)</span><input id="rd-password" type="password" inputmode="numeric" autocomplete="new-password" maxlength="5" minlength="5" pattern="[0-9]{5}" placeholder="•••••"></label>
     <button class="rd-btn" onclick="rdRegister()">إنشاء حسابي</button>
     <div id="rd-register-msg" class="rd-message" role="status"></div><p class="rd-action" style="color:#607a8c;font-size:12px">حسابات هذا المتصفح فقط حتى تفعيل قاعدة البيانات المركزية.</p>
     <div class="rd-action">لديك حساب؟ <button onclick="rdSetMode('login')">تسجيل الدخول</button></div>
@@ -782,6 +782,18 @@ footer{font-size:12px!important;color:#506a7d!important}
         });
     </script>
 
+
+<div id="rd-pin-modal" class="hidden fixed inset-0 z-[90] bg-navy/70 px-4 py-5 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="rd-pin-title">
+  <div class="bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm" dir="rtl">
+    <h2 class="font-black text-xl text-navy mb-2" id="rd-pin-title">تغيير رقم المرور</h2>
+    <p class="text-sm text-slate-500 mb-5" id="rd-pin-help">الرقم الجديد من خمسة أرقام تختارها أنت.</p>
+    <label class="rd-field"><span>رقم المرور الحالي</span><input id="rd-pin-old" type="password" autocomplete="current-password" inputmode="numeric" placeholder="رقم المرور الحالي"></label>
+    <label class="rd-field"><span>رقم المرور الجديد (٥ أرقام)</span><input id="rd-pin-new" type="password" inputmode="numeric" autocomplete="new-password" maxlength="5" placeholder="•••••"></label>
+    <div class="rd-message" id="rd-pin-msg" role="status"></div>
+    <button class="rd-btn" onclick="rdSaveNewPin()">حفظ الرقم الجديد</button>
+    <button class="rd-action w-full" onclick="rdClosePinModal()">إغلاق</button>
+  </div>
+</div>
 <script id="ruaad-identity-auth-v7">
 /* Local-browser profile storage until a shared secure backend is commissioned. */
 const RD_DB_KEY="ruaad_portal_v7", RD_SESSION_KEY="ruaad_session_v7";
@@ -804,6 +816,9 @@ function rdRoleChanged(){
  document.getElementById("rd-register-link").classList.toggle("hidden",role!=="Employee");
 }
 function rdError(id,msg){const el=document.getElementById(id);if(el)el.textContent=msg;}
+function rdName(name){return String(name||"").normalize("NFC").trim().replace(/\s+/g," ");}
+function rdValidName(name){return /^[\u0621-\u064A]+(?:\s+[\u0621-\u064A]+){2,}$/.test(rdName(name));}
+function rdValidPin(pin){return /^\d{5}$/.test(rdDigits(pin));}
 function rdDigits(value){return String(value||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c));}
 function rdNewCode(db){const used=new Set(db.employees.map(e=>e.code));const array=new Uint32Array(1);for(let i=0;i<150000;i++){crypto.getRandomValues(array);const code=String(10000+array[0]%90000);if(!used.has(code))return code;}throw Error("No available employee ID");}
 function rdHex(arr){return Array.from(arr).map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -813,19 +828,19 @@ async function rdHash(password,salt){
  return rdHex(new Uint8Array(bits));
 }
 async function rdRegister(){
- const name=document.getElementById("rd-name").value.trim().replace(/\s+/g," ");
+ const name=rdName(document.getElementById("rd-name").value);
  const phone=rdDigits(document.getElementById("rd-phone").value).replace(/\s|-/g,"");
  const role=document.getElementById("rd-job").value.trim();
- const password=document.getElementById("rd-password").value;
- if(name.split(" ").length<3||!/^05\d{8}$/.test(phone)||!role||password.length<12){rdError("rd-register-msg","أكمل الاسم الثلاثي والجوال والمسمى وكلمة مرور لا تقل عن 12 حرفًا.");return;}
+ const password=rdDigits(document.getElementById("rd-password").value);
+ if(!rdValidName(name)||!/^05\d{8}$/.test(phone)||!role||!rdValidPin(password)){rdError("rd-register-msg","يُشترط اسم عربي ثلاثي، ورقم جوال صحيح، ومسمى وظيفي، ورقم مرور من خمسة أرقام.");return;}
  const db=getDB();
- if(db.employees.some(e=>e.phone===phone)){rdError("rd-register-msg","هذا الجوال مسجل في هذا المتصفح. استخدم تسجيل الدخول.");return;}
+ if(db.employees.some(e=>e.phone===phone||rdName(e.name)===name)){rdError("rd-register-msg","الاسم أو الجوال مسجل في هذا المتصفح. استخدم تسجيل الدخول أو تحديث رقم المرور.");return;}
  const saltArr=crypto.getRandomValues(new Uint8Array(16)),salt=rdHex(saltArr);
  try{
   const passwordHash=await rdHash(password,salt);
   const code=rdNewCode(db);
   let previous=null;try{const old=JSON.parse(localStorage.getItem("rowwad_v6_db")||"{}");previous=(old.employees||[]).find(e=>e.phone===phone&&!["1122","3344","5566"].includes(String(e.code)));}catch(e){}
-  const employee={...(previous?{attendanceDays:previous.attendanceDays||0,hoursWorked:previous.hoursWorked||0,complianceRate:previous.complianceRate??100,status:previous.status||"لم يتم التسجيل",checkIn:previous.checkIn||null,checkOut:previous.checkOut||null}:{attendanceDays:0,hoursWorked:0,complianceRate:100,status:"لم يتم التسجيل",checkIn:null,checkOut:null}),name,phone,role,code,employeeId:code,passwordHash,salt};
+  const employee={pinFormat:"five",...(previous?{attendanceDays:previous.attendanceDays||0,hoursWorked:previous.hoursWorked||0,complianceRate:previous.complianceRate??100,status:previous.status||"لم يتم التسجيل",checkIn:previous.checkIn||null,checkOut:previous.checkOut||null}:{attendanceDays:0,hoursWorked:0,complianceRate:100,status:"لم يتم التسجيل",checkIn:null,checkOut:null}),name,phone,role,code,employeeId:code,passwordHash,salt};
   db.employees.push(employee);saveDB(db);
   rdError("rd-register-msg","");
   document.getElementById("rd-password").value="";
@@ -836,9 +851,11 @@ async function rdRegister(){
 async function rdLogin(){
  const selected=document.getElementById("rd-role").value;
  if(selected!=="Employee"){rdError("rd-login-msg","دخول الإدارة والمدير يحتاج ربط نظام التوثيق المركزي.");return;}
- const phone=rdDigits(document.getElementById("rd-login-phone").value).replace(/\s|-/g,"");
- const password=document.getElementById("rd-login-password").value;
- const employee=getDB().employees.find(e=>e.phone===phone);
+ const name=rdName(document.getElementById("rd-login-name").value);
+ const password=rdDigits(document.getElementById("rd-login-password").value);
+ if(!rdValidName(name)||!password){rdError("rd-login-msg","أدخل اسمك الثلاثي ورقم المرور.");return;}
+ const employee=getDB().employees.find(e=>rdName(e.name)===name);
+ if(employee&&employee.pinFormat==="five"&&!rdValidPin(password)){rdError("rd-login-msg","رقم المرور يجب أن يكون خمسة أرقام.");return;}
  if(!employee||!employee.passwordHash||!employee.salt){rdError("rd-login-msg","الحساب غير موجود في هذا المتصفح أو يحتاج تفعيلًا.");return;}
  try{
   const hash=await rdHash(password,employee.salt);
@@ -846,6 +863,7 @@ async function rdLogin(){
   document.getElementById("rd-login-password").value="";
   rdError("rd-login-msg","");
   loginSuccess({name:employee.name,phone:employee.phone,role:"Employee",code:employee.code});
+  if(employee.pinFormat!=="five")rdShowPinModal("لإكمال تحديث حسابك، اختر رقم مرور جديدًا من خمسة أرقام.");
  }catch(e){rdError("rd-login-msg","تعذر التحقق من الحساب.");}
 }
 function loginSuccess(user){
@@ -856,7 +874,7 @@ function loginSuccess(user){
  document.getElementById("dashWelcomeTitle").textContent="أهلاً بك، "+user.name;
  document.getElementById("dashRoleSubtitle").textContent="رقم الموظف: "+user.code+" · "+(getDB().employees.find(e=>e.code===user.code)?.role||"موظف");
  const nav=document.getElementById("headerUserNav");
- nav.innerHTML='<div class="flex items-center gap-3 bg-slate-50 rounded-xl px-3 py-2"><span class="text-xs font-bold text-navy">'+rdEscape(user.name)+'</span><button onclick="clearSession()" class="text-red-700 font-bold text-xs">خروج</button></div>';
+ nav.innerHTML='<div class="flex flex-wrap items-center gap-3 bg-slate-50 rounded-xl px-3 py-2"><span class="text-xs font-bold text-navy">'+rdEscape(user.name)+'</span><button onclick="rdShowPinModal()" class="text-teal-700 font-bold text-xs">تغيير رقم المرور</button><button onclick="clearSession()" class="text-red-700 font-bold text-xs">خروج</button></div>';
  document.getElementById("enterpriseModuleNav").classList.add("hidden");
  switchView("dashboard");
 }
@@ -882,6 +900,37 @@ function rdPrefillPrevious(){
   }
  }catch(e){}
 }
+
+function rdShowPinModal(message){
+ const modal=document.getElementById("rd-pin-modal");
+ document.getElementById("rd-pin-help").textContent=message||"الرقم الجديد من خمسة أرقام تختارها أنت.";
+ document.getElementById("rd-pin-msg").textContent="";
+ document.getElementById("rd-pin-old").value="";
+ document.getElementById("rd-pin-new").value="";
+ modal.classList.remove("hidden");
+}
+function rdClosePinModal(){document.getElementById("rd-pin-modal").classList.add("hidden");}
+async function rdSaveNewPin(){
+ const session=getSession(),db=getDB();
+ const employee=session&&db.employees.find(e=>e.code===session.code&&e.phone===session.phone);
+ const oldPassword=rdDigits(document.getElementById("rd-pin-old").value);
+ const newPin=rdDigits(document.getElementById("rd-pin-new").value);
+ if(!employee||!employee.salt||!employee.passwordHash){rdError("rd-pin-msg","الحساب غير متاح.");return;}
+ if(!rdValidPin(newPin)){rdError("rd-pin-msg","اختر خمسة أرقام فقط.");return;}
+ if(oldPassword===newPin){rdError("rd-pin-msg","اختر رقمًا جديدًا مختلفًا.");return;}
+ try{
+  const currentHash=await rdHash(oldPassword,employee.salt);
+  if(currentHash!==employee.passwordHash){rdError("rd-pin-msg","رقم المرور الحالي غير صحيح.");return;}
+  const salt=rdHex(crypto.getRandomValues(new Uint8Array(16)));
+  employee.passwordHash=await rdHash(newPin,salt);
+  employee.salt=salt;
+  employee.pinFormat="five";
+  saveDB(db);
+  rdClosePinModal();
+  notify("تم تغيير رقم المرور بنجاح.","success");
+ }catch(e){rdError("rd-pin-msg","تعذر تغيير رقم المرور في هذا المتصفح.");}
+}
+
 window.addEventListener("DOMContentLoaded",rdRoleChanged);
 </script>
 
