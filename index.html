@@ -270,7 +270,7 @@ function loginRoleChanged(){
  const role=input("login-role"),employee=role==="employee";
  const msg={employee:"رقم المستخدم يصدر تلقائيًا عند التسجيل ويُستخدم في كل دخول.",executive:"دخول المدير محمي باعتماد الإدارة العامة، وليس له صلاحيات قبل الاعتماد.",admin:"حساب الإدارة العامة خاص بالمالك ومؤسس برابط تفعيل شخصي."};
  $("role-privacy").textContent=msg[role];
- const entry=$("login-name"),label=document.querySelector('label:has(#login-name) span');
+ const entry=$("login-name"),label=$("login-name").closest("label")?.querySelector("span");
  if(label)label.textContent=employee?"رقم المستخدم (٥ أرقام)":"الاسم الثلاثي أو رقم الحساب";
  entry.placeholder=employee?"الرقم الوظيفي الخاص بك":"الاسم الثلاثي المسجل";
  entry.maxLength=employee?5:150;
