@@ -486,6 +486,31 @@ body.workspace-open .brand-masthead .workspace-art{
   .brand-session-actions{padding:7px 12px!important;min-height:34px!important}
 }
 </style>
+<style id="ruaad-public-intro-v14">
+.public-intro{max-width:1170px;margin:6px auto 55px;direction:rtl}
+.public-hero{background:linear-gradient(125deg,#092b42,#125a69);color:#fff;border-radius:26px;padding:clamp(26px,5vw,58px);position:relative;overflow:hidden;box-shadow:0 24px 54px #0c35451d}
+.public-hero:after{content:"";position:absolute;width:320px;height:320px;border:1px solid #ffffff24;border-radius:50%;left:-135px;top:-160px;pointer-events:none}
+.public-eyebrow{font-size:13px;color:#85e7dd;font-weight:900;margin:0 0 13px}
+.public-hero h1{font-size:clamp(28px,4.2vw,49px);line-height:1.35;margin:0 0 16px;color:#fff}
+.public-hero p{font-size:clamp(15px,1.8vw,18px);line-height:2;max-width:750px;color:#e0eff2;margin:0 0 24px}
+.public-cta{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.public-cta button{min-width:165px}
+.public-secondary{background:#ffffff!important;color:#103e56!important}
+.public-section{margin:37px 0}
+.public-section h2{font-size:26px;margin:0 0 9px;color:#0c3b54}
+.public-section>p{color:#537384;font-size:15px;line-height:1.9;margin:0 0 20px}
+.public-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.public-feature{background:#fff;border:1px solid #deebef;border-radius:19px;padding:23px;box-shadow:0 7px 20px #0f385a0a}
+.public-feature b{display:block;font-size:17px;color:#123f57;margin:0 0 9px}
+.public-feature p{font-size:14px;line-height:1.9;color:#577385;margin:0}
+.public-feature .public-num{display:inline-grid;place-items:center;background:#e7f7f5;color:#0a777a;width:37px;height:37px;border-radius:11px;margin-bottom:13px;font-size:16px;font-weight:900}
+.public-process{display:flex;gap:12px;flex-wrap:wrap}
+.public-step{background:#f0f8f9;border:1px solid #d4e8ea;border-radius:14px;padding:16px 20px;flex:1;min-width:200px;font-weight:800;color:#164b61}
+.public-final{text-align:center;padding:35px 20px;background:#fff;border:1px solid #dce9ed;border-radius:22px}
+.public-final p{line-height:1.9;color:#5e7888}
+@media(max-width:800px){.public-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.public-feature-grid{grid-template-columns:1fr}.public-hero{border-radius:20px}.public-cta button{width:100%}.public-section{margin:27px 0}.public-intro{margin-bottom:30px}}
+</style>
 </head>
 <body>
 <header id="brand-masthead" class="brand-masthead" role="banner">
@@ -497,7 +522,28 @@ body.workspace-open .brand-masthead .workspace-art{
 <div id="head-actions" class="brand-session-actions"><span>المنصة من أعمال جمعية رواد العطاء للتنمية الذاتية</span></div>
 </header>
 <main>
-<section id="auth" class="auth-layout approved-login-layout">
+<section id="public-intro" class="public-intro" aria-label="التعريف بمنصة روّاد">
+  <div class="public-hero">
+    <div class="public-eyebrow">من أعمال جمعية رواد العطاء للتنمية الذاتية</div>
+    <h1>منصة روّاد للإدارة والأداء المؤسسي</h1>
+    <p>مساحة عمل مؤسسية تجمع تنظيم المهام والإجراءات ومتابعة الأداء في تجربة رقمية واحدة، وتساعد فرق العمل والقيادات على وضوح المسؤوليات وسهولة المتابعة واتخاذ القرار.</p>
+    <div class="public-cta"><button type="button" class="btn teal" id="public-login">تسجيل الدخول</button><button type="button" class="btn public-secondary" id="public-register">إنشاء حساب موظف</button><button type="button" class="btn secondary" id="public-explore">استكشف المزايا ↓</button></div>
+  </div>
+  <div class="public-section" id="public-features">
+    <h2>ماذا تقدم المنصة؟</h2><p>أدوات رقمية مترابطة لدعم التشغيل اليومي وتحسين جودة الإدارة والأداء المؤسسي، بحسب الصلاحيات المعتمدة لكل مستخدم.</p>
+    <div class="public-feature-grid">
+      <article class="public-feature"><span class="public-num">01</span><b>إدارة المهام والمتابعة</b><p>تنظيم الأعمال وتحديث حالتها ومتابعة التقدم في إنجازها ضمن بيئة عمل واضحة.</p></article>
+      <article class="public-feature"><span class="public-num">02</span><b>الأداء والتقارير</b><p>عرض ملخصات وبيانات تساعد على متابعة سير العمل ودعم القرارات الإدارية.</p></article>
+      <article class="public-feature"><span class="public-num">03</span><b>إدارة الموظفين</b><p>تنظيم بيانات أعضاء الفريق وإدارة الحسابات وفق الصلاحيات ومسارات الاعتماد.</p></article>
+      <article class="public-feature"><span class="public-num">04</span><b>الحضور والإجراءات</b><p>متابعة الحضور والإجراءات التشغيلية التي تدعم الانضباط المؤسسي.</p></article>
+      <article class="public-feature"><span class="public-num">05</span><b>الطلبات والاعتمادات</b><p>تقديم الطلبات الإدارية ومتابعة مراحل مراجعتها واتخاذ القرار بشأنها.</p></article>
+      <article class="public-feature"><span class="public-num">06</span><b>خصوصية وصلاحيات</b><p>بوابات مخصصة للموظف والمدير التنفيذي والإدارة العامة، مع اختلاف نطاق الوصول بحسب الحساب.</p></article>
+    </div>
+  </div>
+  <div class="public-section"><h2>كيف تبدأ استخدام روّاد؟</h2><p>تجربة منظمة من التسجيل إلى ممارسة العمل داخل المنصة.</p><div class="public-process"><div class="public-step">١. إنشاء حساب أو تسجيل الدخول</div><div class="public-step">٢. مراجعة الحساب واعتماده عند الحاجة</div><div class="public-step">٣. الوصول إلى مساحة العمل المناسبة لصلاحياتك</div></div></div>
+  <div class="public-final"><h2>ابدأ رحلتك مع روّاد</h2><p>تعرّف على المنصة، ثم انتقل إلى بوابة الدخول المناسبة لدورك المؤسسي.</p><button type="button" class="btn teal" id="public-login-bottom">الانتقال إلى تسجيل الدخول</button></div>
+</section>
+<section id="auth" class="auth-layout approved-login-layout hidden">
 <div class="form-panel">
 <div id="login-box"><div class="smallcaps" style="color:#098f93">أهلاً بك في روّاد</div><h2>تسجيل الدخول</h2><p class="sub">اختر بوابتك للدخول إلى حسابك.</p>
 <label class="field"><span>البوابة</span><select id="login-role"><option value="employee">بوابة الموظف</option><option value="executive">المدير التنفيذي</option><option value="admin">الإدارة العامة والتطوير</option></select></label>
@@ -548,7 +594,7 @@ async function api(action,payload={}){
  if(!res.ok)throw new Error(body.error||"تعذّر تنفيذ العملية");
  return body
 }
-function showAuth(mode="login"){document.body.classList.remove("workspace-open");$("auth").classList.remove("hidden");$("app").classList.add("hidden");["login","register","owner","receipt"].forEach(x=>$(x+"-box").classList.toggle("hidden",x!==mode));}
+function showAuth(mode="login"){$("public-intro").classList.add("hidden");document.body.classList.remove("workspace-open");$("auth").classList.remove("hidden");$("app").classList.add("hidden");["login","register","owner","receipt"].forEach(x=>$(x+"-box").classList.toggle("hidden",x!==mode));}
 function input(id){return $(id).value.trim()}
 function submitBusy(button,busy){button.disabled=busy;button.dataset.old??=button.textContent;button.textContent=busy?"جارٍ التنفيذ...":button.dataset.old}
 const LOCAL_ID="ruaad_last_issued_employee_code";
@@ -639,7 +685,7 @@ const iconShapes={
 function navIcon(key){return '<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+(iconShapes[key]||iconShapes.overview)+'</svg></span>'}
 
 async function openApp(){
- document.body.classList.add("workspace-open");
+ $("public-intro").classList.add("hidden");document.body.classList.add("workspace-open");
  $("auth").classList.add("hidden");$("app").classList.remove("hidden");
  $("hello").textContent="مرحبًا، "+user.full_name.split(" ")[0];
  $("side-name").textContent=user.full_name;
@@ -835,6 +881,11 @@ async function dispatch(action,id){try{
  if(action==="leave_approve"||action==="leave_reject")await api("leave_decide",{id,status:action==="leave_approve"?"approved":"rejected"});
  await refresh();switchTo(view)
  }catch(e){stateNotice(e.message,true)}}
+function showPublicIntro(){document.body.classList.remove("workspace-open");$("auth").classList.add("hidden");$("app").classList.add("hidden");$("public-intro").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+$("public-login").onclick=()=>{showAuth("login");$("auth").scrollIntoView({behavior:"smooth",block:"start"})};
+$("public-login-bottom").onclick=()=>$("public-login").click();
+$("public-register").onclick=()=>{showAuth("login");$("go-register").click();$("auth").scrollIntoView({behavior:"smooth",block:"start"})};
+$("public-explore").onclick=()=>$("public-features").scrollIntoView({behavior:"smooth",block:"start"});
 $("login-go").onclick=doLogin;$("register-go").onclick=doRegister;$("owner-create").onclick=makeOwner;
 $("go-register").onclick=()=>{const role=$("login-role").value;if(role==="admin"){stateNotice("حساب الإدارة خاص بالمالك، ولا يُنشأ عبر التسجيل العام.",true);return}if(role==="executive"&&!executiveInvite){stateNotice("تسجيل المدير التنفيذي عبر رابط دعوة خاصة من الإدارة العامة.",true);return}$("register-role").disabled=false;$("register-role").value=role==="executive"?"executive":"employee";showAuth("register")};$("go-owner").onclick=()=>showAuth("owner");
 document.querySelectorAll(".back-login").forEach(b=>b.onclick=()=>showAuth("login"));
